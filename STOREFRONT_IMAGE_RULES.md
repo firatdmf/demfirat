@@ -7,7 +7,8 @@ they are agreed.
 
 - **Every image is square (1:1).** Product cards, the product page gallery and
   thumbnails all show square boxes, so a square photo is shown whole.
-- A photo that is not square is cropped to fill the box, around its centre.
+- A photo that is not square is cropped to fill the box. Its bottom edge is
+  kept and the extra height is cropped from the top.
   Fix such a photo by re-cropping or re-shooting it square, not by giving the
   page a different shape.
 
