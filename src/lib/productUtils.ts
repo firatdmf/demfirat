@@ -40,21 +40,26 @@ export const getLocalizedProductField = (product: Product, field: 'title' | 'des
 
         // Check for translations object
         if (parsed.translations && typeof parsed.translations === 'object') {
+            // The product's own title IS its English name (the ERP keeps the
+            // name in English only and translates from it), so English reads
+            // it directly and any language without its own name falls back to
+            // it, never to another translation.
+            if (field === 'title') {
+                const own = locale !== 'en' && parsed.translations[locale]?.title;
+                return own || defaultTitle;
+            }
+
             // 1. Try to get the field for current locale
             const localeData = parsed.translations[locale];
             if (localeData && localeData[field]) {
                 return localeData[field];
             }
 
-            // 2. Fallback to English if current locale not found
+            // 2. Fall back to English, the language the ERP writes in. Never
+            //    to another translation: an English page showing Turkish text
+            //    is worse than showing none.
             if (parsed.translations['en'] && parsed.translations['en'][field]) {
                 return parsed.translations['en'][field];
-            }
-
-            // 3. Fallback to first available translation
-            const firstLocale = Object.keys(parsed.translations)[0];
-            if (firstLocale && parsed.translations[firstLocale][field]) {
-                return parsed.translations[firstLocale][field];
             }
         }
 
