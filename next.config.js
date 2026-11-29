@@ -142,11 +142,14 @@ const nextConfig = {
       // One product per embroidery design (ERP catalog cleanup C139,
       // 2026-11-20): the crystal (T) and pearl (İ) versions became variants
       // of the plain design code. Kept 2026-11-21, so permanent (308).
+      // Other renamed product codes join the list: ŞANTUK became SHANTUNG
+      // (C162, 2026-11-29).
       ...[
         ['N1306T', 'N1306'],
         ['N1466T', 'N1466'],
         ['K25289%C4%B0', 'K25289'],
         ['K25318%C4%B0', 'K25318'],
+        ['%C5%9EANTUK', 'SHANTUNG'],
       ].flatMap(([from, to]) => [
         {
           source: `/:locale/product/:category/${from}`,
