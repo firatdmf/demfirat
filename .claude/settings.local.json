@@ -22,6 +22,10 @@
       "Bash(powershell -Command \"Stop-Process -Id 23860 -Force -ErrorAction SilentlyContinue\")",
       "Bash(python -c \"import sys, json; d=json.loads\\(sys.stdin.read\\(\\)\\); print\\('products count:', len\\(d.get\\('products', []\\)\\)\\); print\\('first product keys:', list\\(d['products'][0].keys\\(\\)\\) if d.get\\('products'\\) else 'NO PRODUCTS'\\)\")",
       "Bash(python -c ' *)"
+    ],
+    "deny": [
+      "Read(.env*)",
+      "Edit(.env*)"
     ]
   }
 }

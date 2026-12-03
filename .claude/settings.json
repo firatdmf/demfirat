@@ -33,6 +33,7 @@
       "Bash(sed -i \"s|brand: 'Belino'|brand: 'DEMFIRAT'|g\" data/products.ts)",
       "Bash(sed -i \"s|brand: 'Belino'|brand: 'DEMFIRAT'|g\" lib/mapper.ts)"
     ],
+    "deny": ["Read(.env*)", "Edit(.env*)"],
     "additionalDirectories": [
       "c:\\Users\\enes3\\erp\\erp\\operating\\templates\\operating"
     ]
