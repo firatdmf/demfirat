@@ -19,3 +19,14 @@ they are agreed.
 | Main | Product page gallery | 2000 × 2000 px |
 | Collection | Product cards in collection and category grids | 1200 × 1200 px |
 | Thumbnail | Gallery thumbnails, small previews | 600 × 600 px |
+
+## Format
+
+- **AVIF first, with a JPEG fallback.** Browsers that cannot show AVIF get the
+  JPEG. No WebP: JPEG covers every browser, and also works where WebP may not
+  (emails, link previews, marketplaces and feeds).
+- **AVIF quality: about 50–65** on most encoders (for example Squoosh or
+  Photoshop). AVIF's scale isn't the same as JPEG's: around 60 looks close to
+  JPEG at 85 while the file is much smaller.
+- **Expected file sizes:** a 2000 px image comes out around 150–350 KB, a
+  600 px thumbnail around 20–50 KB.
