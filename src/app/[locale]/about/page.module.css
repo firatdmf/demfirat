@@ -1,7 +1,7 @@
 /* About Page - Modern Design */
 .main {
   min-height: 100vh;
-  background: #faf8f3;
+  background: var(--ivory);
   font-family: 'Jost', sans-serif;
 }
 
@@ -97,7 +97,7 @@
   top: 3rem;
   bottom: 3rem;
   width: 1px;
-  background: #c9a961;
+  background: var(--gold);
   opacity: 0.35;
   transform: translateX(-50%);
 }
@@ -123,10 +123,10 @@
 .timelineDot {
   width: 14px;
   height: 14px;
-  background: #c9a961;
-  border: 3px solid #faf8f3;
+  background: var(--gold);
+  border: 3px solid var(--ivory);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px #c9a961;
+  box-shadow: 0 0 0 1px var(--gold);
   z-index: 10;
   justify-self: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -134,7 +134,7 @@
 
 .timelineItem:hover .timelineDot {
   transform: scale(1.4);
-  box-shadow: 0 0 0 4px rgba(201, 169, 97, 0.2);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 20%, transparent);
 }
 
 /* ========== Image Wrapper ========== */
@@ -211,7 +211,7 @@
   font-family: 'Jost', sans-serif;
   font-size: 3rem;
   font-weight: 300;
-  color: #c9a961;
+  color: var(--gold);
   margin-bottom: 0.5rem;
   letter-spacing: 0.08em;
   line-height: 1;
@@ -222,7 +222,7 @@
   font-family: 'Jost', sans-serif;
   font-size: 1.3rem;
   font-weight: 500;
-  color: #2c2c2c;
+  color: var(--text-dark);
   margin: 0.5rem 0 1rem 0;
   letter-spacing: 0.1em;
   text-transform: uppercase;

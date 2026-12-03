@@ -23,7 +23,7 @@
   background: rgb(250, 245, 235);
   border-radius: 16px;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
-  border: 1px solid var(--light-gray, #e0dcd2);
+  border: 1px solid var(--light-gray);
   position: sticky;
   top: 120px;
   max-height: calc(100vh - 140px);
@@ -38,8 +38,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem;
-  background: linear-gradient(135deg, var(--primary-beige, #f5f3ed) 0%, var(--ivory, #faf8f3) 100%);
-  border-bottom: 2px solid var(--light-gray, #e0dcd2);
+  background: linear-gradient(135deg, var(--primary-beige) 0%, var(--ivory) 100%);
+  border-bottom: 2px solid var(--light-gray);
   flex-shrink: 0;
 }
 
@@ -47,7 +47,7 @@
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   margin: 0;
 }
 
@@ -56,7 +56,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.5rem 1rem;
-  background: linear-gradient(135deg, var(--gold, #c9a961) 0%, var(--bronze, #b8956a) 100%);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
   color: white;
   text-decoration: none;
   border-radius: 20px;
@@ -65,13 +65,13 @@
   font-size: 0.8rem;
   text-align: center;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
   white-space: nowrap;
 }
 
 .ProductGrid .clearFiltersButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(201, 169, 97, 0.4);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
 /* Filter Actions Container */
@@ -84,7 +84,7 @@
 /* Catalog Button Wrapper - Desktop */
 .ProductGrid .catalogButtonWrapper {
   padding: 0.75rem 1rem;
-  border-top: 1px solid var(--light-gray, #e0dcd2);
+  border-top: 1px solid var(--light-gray);
   background: white;
 }
 
@@ -96,7 +96,7 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1rem;
-  background: linear-gradient(135deg, #2c2c2c 0%, #444444 100%);
+  background: linear-gradient(135deg, var(--text-dark) 0%, #444444 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -105,12 +105,12 @@
   font-size: 0.85rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(44, 44, 44, 0.2);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--text-dark) 20%, transparent);
 }
 
 .ProductGrid .catalogDownloadButtonDesktop:hover:not(:disabled) {
   background: linear-gradient(135deg, #444444 0%, #555555 100%);
-  box-shadow: 0 4px 12px rgba(44, 44, 44, 0.3);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--text-dark) 30%, transparent);
   transform: translateY(-1px);
 }
 
@@ -144,21 +144,21 @@
 }
 
 .ProductGrid .filterContent::-webkit-scrollbar-track {
-  background: var(--ivory, #faf8f3);
+  background: var(--ivory);
 }
 
 .ProductGrid .filterContent::-webkit-scrollbar-thumb {
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   border-radius: 3px;
 }
 
 .ProductGrid .filterContent::-webkit-scrollbar-thumb:hover {
-  background: var(--bronze, #b8956a);
+  background: var(--bronze);
 }
 
 /* Filter Section (Each Attribute) */
 .ProductGrid .filterSection {
-  border-bottom: 1px solid var(--light-gray, #e0dcd2);
+  border-bottom: 1px solid var(--light-gray);
 }
 
 .ProductGrid .filterSection:last-child {
@@ -175,11 +175,11 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-weight: 600;
   font-size: 0.875rem;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   cursor: pointer;
   user-select: none;
   transition: all 0.2s ease;
-  border-bottom: 1px solid var(--light-gray, #e0dcd2);
+  border-bottom: 1px solid var(--light-gray);
 }
 
 .ProductGrid .filterSectionHeader:hover {
@@ -189,7 +189,7 @@
 /* Chevron Icon */
 .ProductGrid .chevron {
   flex-shrink: 0;
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   transition: transform 0.3s ease;
 }
 
@@ -200,7 +200,7 @@
 /* Filter Section Content (Scrollable) - Compact */
 .ProductGrid .filterSectionContent {
   padding: 0.5rem 1rem 0.75rem;
-  background: var(--ivory, #faf8f3);
+  background: var(--ivory);
   max-height: 280px;
   overflow-y: auto;
   overflow-x: hidden;
@@ -212,11 +212,11 @@
 }
 
 .ProductGrid .filterSectionContent::-webkit-scrollbar-track {
-  background: rgba(201, 169, 97, 0.05);
+  background: color-mix(in srgb, var(--gold) 5%, transparent);
 }
 
 .ProductGrid .filterSectionContent::-webkit-scrollbar-thumb {
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   border-radius: 2px;
 }
 
@@ -231,7 +231,7 @@
   border: 1px solid transparent;
   border-radius: 6px;
   text-decoration: none;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   transition: all 0.2s ease;
   cursor: pointer;
 }
@@ -242,14 +242,14 @@
 
 .ProductGrid .filterOption:hover {
   background: rgb(250, 245, 235);
-  border-color: var(--gold, #c9a961);
+  border-color: var(--gold);
   transform: translateX(2px);
-  box-shadow: 0 2px 6px rgba(201, 169, 97, 0.12);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--gold) 12%, transparent);
 }
 
 .ProductGrid .checkbox {
   flex-shrink: 0;
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   font-size: 1rem;
   display: flex;
   align-items: center;
@@ -311,9 +311,9 @@
 .ProductGrid .sortSelect {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.85rem;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   background: #ffffff;
-  border: 1px solid #e0dcd2;
+  border: 1px solid var(--light-gray);
   border-radius: 6px;
   padding: 0.45rem 0.6rem;
   cursor: pointer;
@@ -321,7 +321,7 @@
 
 .ProductGrid .sortSelect:focus {
   outline: none;
-  border-color: #c9a961;
+  border-color: var(--gold);
 }
 
 /* ── Active filter chips (removable) ── */
@@ -338,37 +338,37 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.32rem 0.75rem;
-  background: var(--secondary-beige, #e8e3d8);
+  background: var(--secondary-beige);
   border-radius: 999px;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   text-decoration: none;
   transition: background 0.2s ease;
 }
 
 .ProductGrid .activeChip:hover {
-  background: var(--light-gray, #e0dcd2);
-  color: var(--text-dark, #2c2c2c);
+  background: var(--light-gray);
+  color: var(--text-dark);
 }
 
 .ProductGrid .activeChipX {
   font-weight: 700;
-  color: var(--brand-brown, #944f05);
+  color: var(--brand-brown);
 }
 
 .ProductGrid .clearAllChip {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--earth-muted, #8a7060);
+  color: var(--earth-muted);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .ProductGrid .clearAllChip:hover {
-  color: var(--brand-brown, #944f05);
+  color: var(--brand-brown);
 }
 
 /* ── Filter option extras: color swatch dot + per-option product count ── */
@@ -417,7 +417,7 @@
 
 .ProductGrid .searchTerm {
   width: 100%;
-  border: 2px solid var(--light-gray, #e0dcd2);
+  border: 2px solid var(--light-gray);
   border-right: none;
   padding: 1rem 1.5rem;
   height: 56px;
@@ -425,25 +425,25 @@
   outline: none;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 1rem;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   background: white;
   transition: all 0.3s ease;
 }
 
 .ProductGrid .searchTerm:focus {
-  border-color: var(--gold, #c9a961);
-  box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 .ProductGrid .searchTerm::placeholder {
-  color: rgba(44, 44, 44, 0.5);
+  color: color-mix(in srgb, var(--text-dark) 50%, transparent);
 }
 
 .ProductGrid .searchButton {
   width: 60px;
   height: 56px;
-  border: 2px solid var(--gold, #c9a961);
-  background: var(--gold, #c9a961);
+  border: 2px solid var(--gold);
+  background: var(--gold);
   text-align: center;
   color: white;
   border-radius: 0 50px 50px 0;
@@ -456,8 +456,8 @@
 }
 
 .ProductGrid .searchButton:hover {
-  background: var(--bronze, #b8956a);
-  border-color: var(--bronze, #b8956a);
+  background: var(--bronze);
+  border-color: var(--bronze);
   transform: scale(1.02);
   padding: 0;
 }
@@ -465,7 +465,7 @@
 /* Modern header section with Hero Image */
 .headerSection {
   position: relative;
-  background-color: var(--primary-beige, #f5f3ed);
+  background-color: var(--primary-beige);
   padding: 4rem 2rem;
   text-align: center;
   margin-bottom: 1.5rem;
@@ -528,7 +528,7 @@
   display: block;
   width: 100px;
   height: 4px;
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   margin: 0 auto 1.5rem;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
@@ -555,7 +555,7 @@
 /* Mobile Filter Button */
 .ProductGrid .mobileFilterButton {
   display: inline-flex;
-  background: linear-gradient(135deg, var(--gold, #c9a961) 0%, var(--bronze, #b8956a) 100%);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
   color: white;
   border: none;
   border-radius: 10px;
@@ -564,7 +564,7 @@
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(201, 169, 97, 0.4);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 40%, transparent);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   align-items: center;
   justify-content: center;
@@ -573,7 +573,7 @@
 
 .ProductGrid .mobileFilterButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(201, 169, 97, 0.5);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--gold) 50%, transparent);
 }
 
 .ProductGrid .mobileFilterButton:active {
@@ -587,7 +587,7 @@
 /* Catalog Download Button */
 .ProductGrid .catalogDownloadButton {
   display: inline-flex;
-  background: linear-gradient(135deg, #2c2c2c 0%, #444444 100%);
+  background: linear-gradient(135deg, var(--text-dark) 0%, #444444 100%);
   color: white;
   border: none;
   border-radius: 10px;
@@ -596,7 +596,7 @@
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(44, 44, 44, 0.3);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--text-dark) 30%, transparent);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   align-items: center;
   justify-content: center;
@@ -605,7 +605,7 @@
 
 .ProductGrid .catalogDownloadButton:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(44, 44, 44, 0.4);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--text-dark) 40%, transparent);
   background: linear-gradient(135deg, #444444 0%, #555555 100%);
 }
 
@@ -689,8 +689,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem;
-  border-bottom: 2px solid var(--light-gray, #e0dcd2);
-  background: linear-gradient(135deg, var(--primary-beige, #f5f3ed) 0%, var(--ivory, #faf8f3) 100%);
+  border-bottom: 2px solid var(--light-gray);
+  background: linear-gradient(135deg, var(--primary-beige) 0%, var(--ivory) 100%);
   flex-shrink: 0;
 }
 
@@ -698,7 +698,7 @@
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 1.5rem;
   font-weight: 600;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   margin: 0;
 }
 
@@ -707,8 +707,8 @@
   height: 40px;
   border-radius: 50%;
   background: white;
-  border: 1px solid var(--light-gray, #e0dcd2);
-  color: var(--text-dark, #2c2c2c);
+  border: 1px solid var(--light-gray);
+  color: var(--text-dark);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -718,9 +718,9 @@
 }
 
 .ProductGrid .closeDrawerButton:hover {
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   color: white;
-  border-color: var(--gold, #c9a961);
+  border-color: var(--gold);
   transform: rotate(90deg);
 }
 
@@ -737,7 +737,7 @@
   padding: 1.5rem;
   padding-bottom: calc(1.5rem + 80px + env(safe-area-inset-bottom, 0px));
   background: white;
-  border-top: 1px solid var(--light-gray, #e0dcd2);
+  border-top: 1px solid var(--light-gray);
   position: sticky;
   bottom: 0;
   z-index: 10;
@@ -748,7 +748,7 @@
 .ProductGrid .mobileApplyButton {
   width: 100%;
   padding: 1rem;
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   color: white;
   border: none;
   border-radius: 8px;
@@ -760,7 +760,7 @@
 }
 
 .ProductGrid .mobileApplyButton:hover {
-  background: #b8956a;
+  background: var(--bronze);
   transform: translateY(-2px);
 }
 
@@ -1018,7 +1018,7 @@
 .priceInput {
   flex: 1;
   padding: 0.5rem 0.625rem;
-  border: 1.5px solid #e0dcd2;
+  border: 1.5px solid var(--light-gray);
   border-radius: 8px;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.8rem;
@@ -1037,7 +1037,7 @@
 }
 
 .priceInput:focus {
-  border-color: var(--gold, #c9a961);
+  border-color: var(--gold);
 }
 
 .priceInput::placeholder {
@@ -1057,9 +1057,9 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  border: 1.5px solid var(--gold, #c9a961);
+  border: 1.5px solid var(--gold);
   border-radius: 8px;
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   color: white;
   cursor: pointer;
   flex-shrink: 0;
@@ -1067,8 +1067,8 @@
 }
 
 .priceApplyBtn:hover {
-  background: #b8956a;
-  border-color: #b8956a;
+  background: var(--bronze);
+  border-color: var(--bronze);
 }
 
 .priceRanges {
@@ -1093,11 +1093,11 @@
 }
 
 .priceRangeBtn:hover {
-  color: var(--gold, #c9a961);
+  color: var(--gold);
 }
 
 .priceRangeActive {
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   font-weight: 600;
 }
 
@@ -1122,7 +1122,7 @@
   color: #555;
   text-decoration: none;
   background: #fff;
-  border: 1.5px solid #e0dcd2;
+  border: 1.5px solid var(--light-gray);
   border-radius: 50px;
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   cursor: pointer;
@@ -1130,10 +1130,10 @@
 }
 
 .categoryTab:hover {
-  border-color: var(--gold, #c9a961);
-  color: var(--gold, #c9a961);
+  border-color: var(--gold);
+  color: var(--gold);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(201, 169, 97, 0.15);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 15%, transparent);
 }
 
 .categoryTab svg {
@@ -1142,15 +1142,15 @@
 }
 
 .categoryTabActive {
-  background: linear-gradient(135deg, #c9a961 0%, #d4b872 100%);
+  background: linear-gradient(135deg, var(--gold) 0%, #d4b872 100%);
   color: #fff !important;
-  border-color: #c9a961;
-  box-shadow: 0 4px 16px rgba(201, 169, 97, 0.35);
+  border-color: var(--gold);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--gold) 35%, transparent);
 }
 
 .categoryTabActive:hover {
   color: #fff !important;
-  box-shadow: 0 6px 20px rgba(201, 169, 97, 0.45);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 45%, transparent);
 }
 
 .categoryTabActive svg {

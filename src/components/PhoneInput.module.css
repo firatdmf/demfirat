@@ -16,8 +16,8 @@
 }
 
 .field:focus-within {
-  border-color: var(--gold, #c9a961);
-  box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 .disabled {
@@ -38,7 +38,7 @@
 }
 
 .country:focus-visible {
-  outline: 2px solid var(--gold, #c9a961);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
   border-radius: 3px;
 }
@@ -91,7 +91,7 @@
   padding: 6px;
   list-style: none;
   background: #fff;
-  border: 1px solid var(--light-gray, #e0dcd2);
+  border: 1px solid var(--light-gray);
   border-radius: 10px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
 }
@@ -110,7 +110,7 @@
 .optionCode {
   flex-shrink: 0;
   min-width: 3.2em;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   font-variant-numeric: tabular-nums;
 }
 
@@ -120,11 +120,11 @@
 }
 
 .active {
-  background: rgba(201, 169, 97, 0.1);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 .selected {
-  background: rgba(201, 169, 97, 0.2);
+  background: color-mix(in srgb, var(--gold) 20%, transparent);
 }
 
 .selected .optionCode,

@@ -114,7 +114,7 @@ export default function OrderConfirmationPage() {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: 'linear-gradient(135deg, #faf8f3 0%, #e0dcd2 100%)',
+      background: 'linear-gradient(135deg, var(--ivory) 0%, var(--light-gray) 100%)',
       padding: '2rem'
     }}>
       <div style={{
@@ -166,13 +166,13 @@ export default function OrderConfirmationPage() {
         <div style={{
           width: '80px',
           height: '3px',
-          background: 'linear-gradient(90deg, transparent, #c9a961, transparent)',
+          background: 'linear-gradient(90deg, transparent, var(--gold), transparent)',
           margin: '2rem auto'
         }} />
 
         {/* Order Info */}
         <div style={{
-          background: '#faf8f3',
+          background: 'var(--ivory)',
           padding: '1.5rem',
           borderRadius: '12px',
           marginBottom: '2rem'
@@ -208,7 +208,7 @@ export default function OrderConfirmationPage() {
               alignItems: 'center',
               gap: '0.5rem',
               padding: '1rem 2rem',
-              background: 'linear-gradient(135deg, #c9a961 0%, #b8956a 100%)',
+              background: 'linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%)',
               color: 'white',
               textDecoration: 'none',
               borderRadius: '10px',
@@ -238,16 +238,16 @@ export default function OrderConfirmationPage() {
               gap: '0.5rem',
               padding: '1rem 2rem',
               background: 'white',
-              color: '#c9a961',
+              color: 'var(--gold)',
               textDecoration: 'none',
               borderRadius: '10px',
               fontWeight: 600,
               fontSize: '1rem',
-              border: '2px solid #c9a961',
+              border: '2px solid var(--gold)',
               transition: 'all 0.3s ease'
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.background = '#faf8f3';
+              e.currentTarget.style.background = 'var(--ivory)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = 'white';

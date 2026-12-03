@@ -36,7 +36,7 @@
 .modalHeader h2 {
     margin: 0;
     font-size: 1.5rem;
-    color: #2c2c2c;
+    color: var(--text-dark);
     font-weight: 600;
 }
 
@@ -48,8 +48,8 @@
 .printBtn,
 .closeBtn {
     background: transparent;
-    border: 1px solid #c9a961;
-    color: #c9a961;
+    border: 1px solid var(--gold);
+    color: var(--gold);
     padding: 0.5rem 1rem;
     border-radius: 4px;
     cursor: pointer;
@@ -61,7 +61,7 @@
 }
 
 .printBtn:hover {
-    background: #c9a961;
+    background: var(--gold);
     color: white;
 }
 
@@ -92,8 +92,8 @@
     font-size: 1.1rem;
     font-weight: 700;
     margin-bottom: 1rem;
-    color: #2c2c2c;
-    border-bottom: 2px solid #c9a961;
+    color: var(--text-dark);
+    border-bottom: 2px solid var(--gold);
     padding-bottom: 0.5rem;
 }
 
@@ -114,7 +114,7 @@
 
 .sectionContent strong {
     font-weight: 600;
-    color: #2c2c2c;
+    color: var(--text-dark);
 }
 
 .sectionContent ul {

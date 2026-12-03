@@ -1,7 +1,7 @@
 .catalogSection {
     background: linear-gradient(180deg, #2c2520 0%, #1a1613 100%);
     padding: var(--section-py, 5.5rem) var(--section-px, 2rem);
-    border-top: 1px solid rgba(148, 79, 5, 0.18);
+    border-top: 1px solid color-mix(in srgb, var(--brand-brown) 18%, transparent);
 }
 
 .container {
@@ -27,7 +27,7 @@
     font-size: 2.75rem;
     font-weight: 500;
     line-height: 1.15;
-    color: #faf8f3;
+    color: var(--ivory);
     margin: 0 0 1.25rem 0;
 }
 
@@ -35,7 +35,7 @@
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 1.0625rem;
     line-height: 1.7;
-    color: rgba(250, 248, 243, 0.75);
+    color: color-mix(in srgb, var(--ivory) 75%, transparent);
     margin: 0 auto 2.25rem auto;
     max-width: 60ch;
 }
@@ -61,7 +61,7 @@
 }
 
 .cta:focus-visible {
-    outline: 2px solid #faf8f3;
+    outline: 2px solid var(--ivory);
     outline-offset: 3px;
 }
 

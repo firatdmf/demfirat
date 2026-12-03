@@ -100,8 +100,8 @@
 .spinner {
   width: 32px;
   height: 32px;
-  border: 3px solid var(--light-gray, #e0dcd2);
-  border-top: 3px solid var(--gold, #c9a961);
+  border: 3px solid var(--light-gray);
+  border-top: 3px solid var(--gold);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -131,7 +131,7 @@
   justify-content: center;
   cursor: pointer;
   font-size: 16px;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   transition: all 0.3s ease;
   z-index: 3;
   backdrop-filter: blur(8px);
@@ -139,7 +139,7 @@
 }
 
 .wishlistBtn:hover {
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   color: white;
   transform: scale(1.1);
 }
@@ -152,7 +152,7 @@
   width: 36px;
   height: 36px;
   border: none;
-  background: rgba(201, 169, 97, 0.95);
+  background: color-mix(in srgb, var(--gold) 95%, transparent);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -163,13 +163,13 @@
   transition: all 0.3s ease;
   z-index: 3;
   backdrop-filter: blur(8px);
-  box-shadow: 0 4px 12px rgba(201, 169, 97, 0.4);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
 .pdfBtn:hover {
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   transform: scale(1.1) rotate(-5deg);
-  box-shadow: 0 6px 16px rgba(201, 169, 97, 0.5);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--gold) 50%, transparent);
 }
 
 /* Ready Made Curtain Badge - bottom-left of card, outside image */
@@ -179,8 +179,8 @@
   gap: 5px;
   margin: 8px 4px 10px auto;
   padding: 3px 9px 3px 7px;
-  background: rgba(201, 169, 97, 0.08);
-  border: 1px solid rgba(201, 169, 97, 0.5);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
   color: #8a7438;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.6rem;
@@ -197,8 +197,8 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #c9a961;
-  box-shadow: 0 0 0 2px rgba(201, 169, 97, 0.18);
+  background: var(--gold);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 18%, transparent);
   flex-shrink: 0;
 }
 
@@ -267,14 +267,14 @@
   justify-content: center;
   cursor: pointer;
   font-size: 16px;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   transition: all 0.3s ease;
   backdrop-filter: blur(8px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .actionBtn:hover {
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   color: white;
   transform: scale(1.05);
 }
@@ -319,8 +319,8 @@
 
 .colorSwatch:hover {
   transform: scale(1.15);
-  border-color: var(--gold, #c9a961);
-  box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);
+  border-color: var(--gold);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .fabricSwatch {
@@ -339,8 +339,8 @@
 
 .fabricSwatch:hover {
   transform: scale(1.15);
-  border-color: var(--gold, #c9a961);
-  box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);
+  border-color: var(--gold);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .swatchesLabel {
@@ -369,9 +369,9 @@
 }
 
 .moreSwatches:hover {
-  border-color: var(--gold, #c9a961);
+  border-color: var(--gold);
   background: #fff;
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   transform: scale(1.15);
 }
 
@@ -406,8 +406,8 @@
 
 .colorSwatchSmall:hover {
   transform: scale(1.2);
-  border-color: var(--gold, #c9a961);
-  box-shadow: 0 2px 6px rgba(201, 169, 97, 0.25);
+  border-color: var(--gold);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--gold) 25%, transparent);
 }
 
 .fabricSwatchSmall {
@@ -430,8 +430,8 @@
 
 .fabricSwatchSmall:hover {
   transform: scale(1.2);
-  border-color: var(--gold, #c9a961);
-  box-shadow: 0 2px 6px rgba(201, 169, 97, 0.25);
+  border-color: var(--gold);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--gold) 25%, transparent);
 }
 
 .moreSwatchesSmall {
@@ -452,9 +452,9 @@
 }
 
 .moreSwatchesSmall:hover {
-  border-color: var(--gold, #c9a961);
+  border-color: var(--gold);
   background: #fff;
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   transform: scale(1.2);
 }
 
@@ -479,7 +479,7 @@
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 1.125rem;
   font-weight: 500;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   margin-bottom: 0.375rem;
   line-height: 1.3;
   min-height: calc(1.125rem * 1.3 * 2);
@@ -491,14 +491,14 @@
 }
 
 .cardContainer:hover .productTitle {
-  color: var(--gold, #c9a961);
+  color: var(--gold);
 }
 
 .productSku {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.8rem;
   font-weight: 400;
-  color: rgba(44, 44, 44, 0.6);
+  color: color-mix(in srgb, var(--text-dark) 60%, transparent);
   margin-bottom: 0.5rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -541,7 +541,7 @@
 }
 
 .filledStar {
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   line-height: 1;
 }
 
@@ -600,7 +600,7 @@
   font-size: 1.25rem;
   font-weight: 700;
   /* Price is information, not decoration — dark ink, not accent gold */
-  color: var(--ink, #26221c);
+  color: var(--ink);
   line-height: 1.2;
 }
 
@@ -616,7 +616,7 @@
 .discountBadge {
   display: inline-flex;
   align-items: center;
-  background: linear-gradient(135deg, #e53935 0%, #c62828 100%);
+  background: linear-gradient(135deg, #e53935 0%, var(--discount-red) 100%);
   color: white;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.65rem;
@@ -642,7 +642,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   font-style: italic;
 }
 
@@ -650,7 +650,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.875rem;
   font-weight: 500;
-  color: rgba(44, 44, 44, 0.6);
+  color: color-mix(in srgb, var(--text-dark) 60%, transparent);
   padding: 0.75rem 1rem;
   background: #f9f9f9;
   text-align: center;
@@ -681,7 +681,7 @@
 
 .trustBadge svg {
   flex-shrink: 0;
-  stroke: #b8956a;
+  stroke: var(--bronze);
 }
 
 /* Responsive Design */

@@ -28,7 +28,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #faf8f3;
+  background-color: var(--ivory);
 }
 
 .header h2 {
@@ -76,7 +76,7 @@
 }
 
 .icon {
-  color: #c9a961;
+  color: var(--gold);
 }
 
 .optionsGrid {
@@ -97,15 +97,15 @@
 }
 
 .optionBtn:hover {
-  border-color: #c9a961;
-  color: #c9a961;
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .optionBtn.selected {
-  background-color: #c9a961;
+  background-color: var(--gold);
   color: white;
-  border-color: #c9a961;
-  box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);
+  border-color: var(--gold);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 /* Image Options Grid - For Mounting & Pleat Types */
@@ -149,15 +149,15 @@
 }
 
 .imageOptionCard:hover {
-  border-color: #c9a961;
+  border-color: var(--gold);
   transform: translateY(-4px);
-  box-shadow: 0 6px 20px rgba(201, 169, 97, 0.25);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 25%, transparent);
 }
 
 .imageOptionCard.selected {
-  border-color: #c9a961;
+  border-color: var(--gold);
   border-width: 3px;
-  box-shadow: 0 4px 16px rgba(201, 169, 97, 0.35);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--gold) 35%, transparent);
 }
 
 .imageWrapper {
@@ -185,7 +185,7 @@
   right: 8px;
   width: 32px;
   height: 32px;
-  background: linear-gradient(135deg, #c9a961 0%, #b8956a 100%);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -220,8 +220,8 @@
 }
 
 .imageOptionCard.selected .optionLabel {
-  color: #c9a961;
-  background: #faf8f3;
+  color: var(--gold);
+  background: var(--ivory);
 }
 
 .select {
@@ -236,7 +236,7 @@
 }
 
 .select:focus {
-  border-color: #c9a961;
+  border-color: var(--gold);
 }
 
 .inputRow {
@@ -267,13 +267,13 @@
 }
 
 .input:focus {
-  border-color: #c9a961;
+  border-color: var(--gold);
 }
 
 .summary {
   margin-top: auto;
   padding: 1.5rem;
-  background-color: #faf8f3;
+  background-color: var(--ivory);
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -293,14 +293,14 @@
   font-weight: 700;
   font-size: 1.25rem;
   color: #2c3e50;
-  border-top: 1px solid #e0dcd2;
+  border-top: 1px solid var(--light-gray);
   padding-top: 0.75rem;
 }
 
 .addToCartBtn {
   width: 100%;
   padding: 1rem;
-  background: linear-gradient(135deg, #c9a961 0%, #b8956a 100%);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
   color: white;
   border: none;
   border-radius: 10px;
@@ -308,12 +308,12 @@
   font-size: 1.1rem;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 4px 15px rgba(201, 169, 97, 0.3);
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .addToCartBtn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(201, 169, 97, 0.4);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
 .addToCartBtn:disabled {

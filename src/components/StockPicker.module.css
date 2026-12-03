@@ -16,7 +16,7 @@
   margin: 0;
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--ink, #26221c);
+  color: var(--ink);
 }
 
 .intro {
@@ -37,15 +37,15 @@
   border: 1px solid #d6cfc2;
   border-radius: 999px;
   background: #fff;
-  color: var(--ink, #26221c);
+  color: var(--ink);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .placeOn {
-  border-color: var(--ink, #26221c);
-  background: var(--ink, #26221c);
+  border-color: var(--ink);
+  background: var(--ink);
   color: #fff;
 }
 
@@ -66,14 +66,14 @@
   padding: 0.55rem 0.75rem;
   border-top: 1px solid #f2eee6;
   font-size: 0.875rem;
-  color: var(--ink, #26221c);
+  color: var(--ink);
 }
 
 .headRow {
   position: sticky;
   top: 0;
   border-top: none;
-  background: var(--ivory, #faf8f3);
+  background: var(--ivory);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -82,7 +82,7 @@
 }
 
 .rowOn {
-  background: var(--ivory, #faf8f3);
+  background: var(--ivory);
 }
 
 .where {
@@ -111,7 +111,7 @@
   flex-wrap: wrap;
   padding: 0.75rem;
   border-radius: 10px;
-  background: var(--ivory, #faf8f3);
+  background: var(--ivory);
 }
 
 .foot > div {
@@ -127,16 +127,16 @@
 .total {
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--ink, #26221c);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
 .addBtn {
   min-height: 44px;
   padding: 0.7rem 1.2rem;
-  border: 1px solid var(--ink, #26221c);
+  border: 1px solid var(--ink);
   border-radius: 8px;
-  background: var(--ink, #26221c);
+  background: var(--ink);
   color: #fff;
   font-size: 0.95rem;
   font-weight: 600;
@@ -188,8 +188,8 @@
 }
 
 .tick:checked {
-  border-color: var(--ink, #26221c);
-  background: var(--ink, #26221c);
+  border-color: var(--ink);
+  background: var(--ink);
 }
 
 .tick:checked::after {
@@ -203,7 +203,7 @@
 }
 
 .tick:focus-visible {
-  outline: 2px solid var(--gold, #c9a961);
+  outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
 
@@ -229,7 +229,7 @@
 .picked {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--ink, #26221c);
+  color: var(--ink);
 }
 
 .scissors {
@@ -253,12 +253,12 @@
   width: 52px;
   min-height: 32px;
   padding: 0.25rem 0.4rem;
-  border: 1px solid var(--ink, #26221c);
+  border: 1px solid var(--ink);
   border-radius: 6px;
   font-size: 0.9rem;
   text-align: right;
   font-variant-numeric: tabular-nums;
-  color: var(--ink, #26221c);
+  color: var(--ink);
   background: #fff;
 }
 
@@ -309,7 +309,7 @@
 .needLabel {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--ink, #26221c);
+  color: var(--ink);
 }
 
 .needRow {
@@ -331,7 +331,7 @@
 
 .needInput:focus {
   outline: none;
-  border-color: var(--ink, #26221c);
+  border-color: var(--ink);
 }
 
 .units {
@@ -346,15 +346,15 @@
   border: 1px solid #d6cfc2;
   border-radius: 999px;
   background: #fff;
-  color: var(--ink, #26221c);
+  color: var(--ink);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
 }
 
 .unitOn {
-  border-color: var(--ink, #26221c);
-  background: var(--ink, #26221c);
+  border-color: var(--ink);
+  background: var(--ink);
   color: #fff;
 }
 
@@ -376,7 +376,7 @@
   margin: 0;
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--ink, #26221c);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
@@ -398,7 +398,7 @@
   padding: 0.3rem 0;
   border: 0;
   background: none;
-  color: var(--ink, #26221c);
+  color: var(--ink);
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: underline;

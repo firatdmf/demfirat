@@ -9,7 +9,7 @@
   font-weight: 400;
   text-align: center;
   margin-bottom: 1rem;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
 }
 
 .clientReviews h2::before {
@@ -17,7 +17,7 @@
   display: block;
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, var(--gold, #c9a961) 0%, var(--bronze, #b8956a) 100%);
+  background: linear-gradient(90deg, var(--gold) 0%, var(--bronze) 100%);
   margin: 0 auto 1.5rem;
 }
 

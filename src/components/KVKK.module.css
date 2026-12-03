@@ -4,13 +4,13 @@
     padding: 2rem;
     font-family: var(--font-body, 'Montserrat', sans-serif);
     line-height: 1.7;
-    color: #2c2c2c;
+    color: var(--text-dark);
 }
 
 .container h1 {
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
     font-size: 2.5rem;
-    color: var(--gold, #c9a961);
+    color: var(--gold);
     margin-bottom: 0.5rem;
     text-align: center;
 }
@@ -30,15 +30,15 @@
 .section h2 {
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
     font-size: 1.75rem;
-    color: #2c2c2c;
+    color: var(--text-dark);
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--light-gray, #e0dcd2);
+    border-bottom: 2px solid var(--light-gray);
 }
 
 .section h3 {
     font-size: 1.2rem;
-    color: var(--gold, #c9a961);
+    color: var(--gold);
     margin: 1.5rem 0 0.75rem;
     font-weight: 600;
 }
@@ -60,13 +60,13 @@
 }
 
 .section li strong {
-    color: var(--gold, #c9a961);
+    color: var(--gold);
     font-weight: 600;
 }
 
 .infoBox {
-    background: var(--ivory, #faf8f3);
-    border-left: 4px solid var(--gold, #c9a961);
+    background: var(--ivory);
+    border-left: 4px solid var(--gold);
     padding: 1.25rem;
     margin: 1.5rem 0;
     border-radius: 4px;
@@ -91,7 +91,7 @@
 }
 
 .contactMethod {
-    background: var(--ivory, #faf8f3);
+    background: var(--ivory);
     padding: 1.5rem;
     border-radius: 8px;
     margin-top: 1rem;
@@ -100,7 +100,7 @@
 .contactMethod h3 {
     font-size: 1.1rem;
     margin-bottom: 1rem;
-    color: #2c2c2c;
+    color: var(--text-dark);
 }
 
 .contactMethod ul {

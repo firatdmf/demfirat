@@ -19,7 +19,7 @@
 .container h1 {
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
     font-size: 2.5rem;
-    color: var(--gold, #c9a961);
+    color: var(--gold);
     margin-bottom: 0.5rem;
     text-align: center;
     font-weight: 500;
@@ -50,7 +50,7 @@
 .section h3 {
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
     font-size: 1.4rem;
-    color: var(--gold, #c9a961);
+    color: var(--gold);
     margin: 1.5rem 0 0.8rem;
     font-weight: 500;
 }
@@ -88,7 +88,7 @@
 
 .section ul li::before {
     content: "•";
-    color: var(--gold, #c9a961);
+    color: var(--gold);
     position: absolute;
     left: -1.2rem;
     font-size: 1.2rem;
@@ -115,7 +115,7 @@
 .deliveryTime {
     font-size: 1.5rem;
     font-weight: 500;
-    color: var(--gold, #c9a961);
+    color: var(--gold);
     margin: 0.5rem 0 1rem;
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
 }
@@ -129,7 +129,7 @@
 /* Refined Important Highlight instead of brutal gradient */
 .important {
     background: #fdfaf4;
-    border-left: 3px solid var(--gold, #c9a961);
+    border-left: 3px solid var(--gold);
     padding: 1.5rem 2rem;
     margin: 2rem 0;
 }
@@ -170,7 +170,7 @@
     background: #fdfaf4;
     padding: 1.5rem;
     margin: 1.5rem 0;
-    border-left: 3px solid var(--gold, #c9a961);
+    border-left: 3px solid var(--gold);
 }
 
 /* Elegant Timeline (Replaces the big circle numbers) */
@@ -195,7 +195,7 @@
     position: absolute;
     left: 0;
     top: -2px;
-    color: var(--gold, #c9a961);
+    color: var(--gold);
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
     font-size: 1.4rem;
     font-weight: 600;
@@ -203,7 +203,7 @@
 
 .contactBox {
     background: #ffffff;
-    border: 1px solid var(--gold, #c9a961);
+    border: 1px solid var(--gold);
     padding: 2rem;
     margin-top: 2rem;
 }
@@ -215,7 +215,7 @@
 
 .note {
     background: #fcfbf9;
-    border-left: 3px solid #c9a961;
+    border-left: 3px solid var(--gold);
     padding: 1.5rem;
     margin: 1.5rem 0;
     font-size: 0.9rem;
@@ -325,7 +325,7 @@
 .readMoreLink {
     display: inline-block;
     margin-top: 1rem;
-    color: var(--gold, #c9a961);
+    color: var(--gold);
     font-weight: 700;
     font-size: 0.9rem;
     text-decoration: underline;

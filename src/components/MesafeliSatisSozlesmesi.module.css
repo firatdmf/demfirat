@@ -4,13 +4,13 @@
     padding: 2rem;
     font-family: var(--font-body, 'Montserrat', sans-serif);
     line-height: 1.7;
-    color: #2c2c2c;
+    color: var(--text-dark);
 }
 
 .container h1 {
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
     font-size: 2.5rem;
-    color: var(--gold, #c9a961);
+    color: var(--gold);
     margin-bottom: 0.5rem;
     text-align: center;
 }
@@ -30,10 +30,10 @@
 .section h2 {
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
     font-size: 1.5rem;
-    color: #2c2c2c;
+    color: var(--text-dark);
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--light-gray, #e0dcd2);
+    border-bottom: 2px solid var(--light-gray);
 }
 
 .section h3 {
@@ -59,8 +59,8 @@
 }
 
 .infoBox {
-    background: var(--ivory, #faf8f3);
-    border-left: 4px solid var(--gold, #c9a961);
+    background: var(--ivory);
+    border-left: 4px solid var(--gold);
     padding: 1.25rem;
     margin: 1rem 0;
     border-radius: 4px;

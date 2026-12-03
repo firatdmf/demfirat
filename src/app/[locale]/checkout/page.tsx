@@ -1707,7 +1707,7 @@ export default function CheckoutPage() {
             </div>
 
             {/* Marketing Checkbox */}
-            <div className={classes.legalDocumentsSection} style={{ marginBottom: '1rem', borderBottom: '1px solid var(--ivory, #faf8f3)', paddingBottom: '1rem' }}>
+            <div className={classes.legalDocumentsSection} style={{ marginBottom: '1rem', borderBottom: '1px solid var(--ivory)', paddingBottom: '1rem' }}>
               <label className={classes.combinedLegalCheckbox}>
                 <input
                   type="checkbox"

@@ -196,7 +196,7 @@ export async function POST(request: NextRequest) {
         <!-- Header with Logo -->
         <tr>
           <td style="background:rgb(250,245,235);padding:28px 0;text-align:center;">
-            <span style="font-family:'Jost','Montserrat',Arial,sans-serif;font-size:28px;font-weight:500;color:#944f05;letter-spacing:2px;">DEMFIRAT</span>
+            <span style="font-family:'Jost','Montserrat',Arial,sans-serif;font-size:28px;font-weight:500;color:#3a2518;letter-spacing:2px;">DEMFIRAT</span>
           </td>
         </tr>
 

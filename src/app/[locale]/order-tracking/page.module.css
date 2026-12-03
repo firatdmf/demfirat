@@ -4,7 +4,7 @@
     max-width: 800px;
     margin: 0 auto;
     padding-top: 120px;
-    background-color: var(--ivory, #faf8f3);
+    background-color: var(--ivory);
 }
 
 .header {
@@ -15,7 +15,7 @@
 .title {
     font-size: 2.5rem;
     font-weight: 400;
-    color: var(--text-dark, #2c2c2c);
+    color: var(--text-dark);
     margin-bottom: 0.5rem;
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
 }
@@ -52,7 +52,7 @@
 
 .searchInput:focus {
     outline: none;
-    border-color: var(--gold, #c9a961);
+    border-color: var(--gold);
 }
 
 .searchInput::placeholder {
@@ -63,7 +63,7 @@
 
 .searchButton {
     padding: 1rem 2rem;
-    background: linear-gradient(135deg, var(--gold, #c9a961) 0%, var(--bronze, #b8956a) 100%);
+    background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
     color: #fff;
     border: none;
     border-radius: 8px;
@@ -71,12 +71,12 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .searchButton:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(201, 169, 97, 0.4);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
 .searchButton:active:not(:disabled) {

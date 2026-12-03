@@ -368,7 +368,7 @@ export default function CurtainWizard({
                         onClick={() => handleBasicPleatSelect('1x3')}>
                         <span style={{
                             position: 'absolute', top: '-8px', right: '-6px',
-                            background: 'linear-gradient(135deg, #c9a961, #b8956a)',
+                            background: 'linear-gradient(135deg, var(--gold), var(--bronze))',
                             color: 'white', fontSize: '0.55rem', fontWeight: 700,
                             padding: '2px 6px', borderRadius: '10px',
                             letterSpacing: '0.02em', whiteSpace: 'nowrap',
@@ -402,7 +402,7 @@ export default function CurtainWizard({
                             }}
                         >
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
-                                <div style={{ background: '#c9a961', color: 'white', borderRadius: '50%', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 'bold' }}>1</div>
+                                <div style={{ background: 'var(--gold)', color: 'white', borderRadius: '50%', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 'bold' }}>1</div>
                                 <span style={{ fontFamily: "var(--font-body, 'Montserrat', sans-serif)", fontSize: '0.9rem', fontWeight: 600 }}>{locale === 'tr' ? 'Pile Tipleri' : 'Pleat Types'}</span>
                             </div>
                             <div className={classes.imageGrid3}>
@@ -430,10 +430,10 @@ export default function CurtainWizard({
                         {/* 2. Montaj Tipi (Rustik Checkbox) */}
                         <div style={{ pointerEvents: 'auto', opacity: 1 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
-                                <div style={{ background: '#c9a961', color: 'white', borderRadius: '50%', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 'bold' }}>2</div>
+                                <div style={{ background: 'var(--gold)', color: 'white', borderRadius: '50%', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 'bold' }}>2</div>
                                 <span style={{ fontFamily: "var(--font-body, 'Montserrat', sans-serif)", fontSize: '0.9rem', fontWeight: 600 }}>{locale === 'tr' ? 'Montaj Tipi' : 'Mounting Type'}</span>
                             </div>
-                            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', background: '#f5f2ec', padding: '0.75rem', borderRadius: '8px', border: mountingType === 'rustic' ? '1px solid #c9a961' : '1px solid transparent' }}>
+                            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', background: '#f5f2ec', padding: '0.75rem', borderRadius: '8px', border: mountingType === 'rustic' ? '1px solid var(--gold)' : '1px solid transparent' }}>
                                 <label style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer', fontFamily: "var(--font-body, 'Montserrat', sans-serif)", fontSize: '0.85rem', fontWeight: 600, flex: 1 }}>
                                     <input
                                         type="checkbox"
@@ -445,13 +445,13 @@ export default function CurtainWizard({
                                                 setPleatType('flat');
                                             }
                                         }}
-                                        style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: '#c9a961' }}
+                                        style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: 'var(--gold)' }}
                                     />
                                     {locale === 'tr' ? 'Montaj Tipi Rustik Olsun' : 'Use Rustic Mounting'}
                                 </label>
 
                                 {/* Decorative Mini Rustic Image */}
-                                <div style={{ width: '80px', height: '80px', borderRadius: '4px', overflow: 'hidden', border: '1px solid #e8e3d8', flexShrink: 0 }}>
+                                <div style={{ width: '80px', height: '80px', borderRadius: '4px', overflow: 'hidden', border: '1px solid var(--secondary-beige)', flexShrink: 0 }}>
                                     <img src="/media/curtain-options/rustic-mounting.jpg" alt="Rustic Mounting" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                 </div>
                             </div>
@@ -478,7 +478,7 @@ export default function CurtainWizard({
                                 style={{
                                     fontFamily: "'Montserrat', sans-serif",
                                     fontSize: '0.75rem',
-                                    color: '#c9a961',
+                                    color: 'var(--gold)',
                                     textDecoration: 'underline',
                                     cursor: 'pointer',
                                     fontWeight: 500,

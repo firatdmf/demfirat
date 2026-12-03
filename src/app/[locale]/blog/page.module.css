@@ -5,7 +5,7 @@
     --blog-small: 0.9375rem;
 
     min-height: 100vh;
-    background: var(--ivory, #faf8f3);
+    background: var(--ivory);
 }
 
 /* Hero Section */
@@ -93,7 +93,7 @@
     position: absolute;
     top: 1rem;
     left: 1rem;
-    background: var(--gold, #c9a961);
+    background: var(--gold);
     color: white;
     padding: 0.4rem 1rem;
     border-radius: 20px;
@@ -140,12 +140,12 @@
     font-family: var(--font-blog-body, 'Lora', Georgia, serif);
     font-size: var(--blog-small);
     font-weight: 600;
-    color: var(--gold, #c9a961);
+    color: var(--gold);
     transition: color 0.2s;
 }
 
 .blogCard:hover .readMore {
-    color: var(--bronze, #b8956a);
+    color: var(--bronze);
 }
 
 /* Responsive */

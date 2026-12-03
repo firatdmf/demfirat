@@ -55,7 +55,7 @@ export default function LocaleSwitcher() {
           gap: 0.5rem;
         }
         .globe-icon {
-          color: #2c2c2c;
+          color: var(--text-dark);
           flex-shrink: 0;
         }
         .locale-select {
@@ -66,17 +66,17 @@ export default function LocaleSwitcher() {
           padding-right: 1.25rem;
           font-size: 0.95rem;
           font-weight: 500;
-          color: #2c2c2c;
+          color: var(--text-dark);
           cursor: pointer;
           transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
           font-family: var(--font-body, 'Montserrat', sans-serif);
         }
         .locale-select:hover {
-          color: #c9a961;
+          color: var(--gold);
         }
         .locale-select:focus {
           outline: none;
-          color: #c9a961;
+          color: var(--gold);
         }
         .locale-select:disabled {
           opacity: 0.5;
@@ -85,13 +85,13 @@ export default function LocaleSwitcher() {
         .arrow-icon {
           position: absolute;
           right: 0;
-          color: #2c2c2c;
+          color: var(--text-dark);
           pointer-events: none;
         }
         .locale-select option {
           padding: 0.5rem;
           background: #ffffff;
-          color: #2c2c2c;
+          color: var(--text-dark);
         }
       `}</style>
     </div>

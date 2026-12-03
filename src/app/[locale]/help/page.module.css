@@ -5,7 +5,7 @@
 
 /* Hero Section */
 .hero {
-    background: linear-gradient(180deg, #faf8f3 0%, #fff 100%);
+    background: linear-gradient(180deg, var(--ivory) 0%, #fff 100%);
     padding: 4rem 2rem;
     text-align: center;
 }
@@ -31,8 +31,8 @@
 }
 
 .searchContainer:focus-within {
-    border-color: #c9a961;
-    box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 .searchIcon {
@@ -136,7 +136,7 @@
 .formInput:focus,
 .formTextarea:focus {
     outline: none;
-    border-color: #c9a961;
+    border-color: var(--gold);
 }
 
 .formTextarea {
@@ -234,11 +234,11 @@
 }
 
 .categoryHeader:hover {
-    background: #faf8f3;
+    background: var(--ivory);
 }
 
 .categoryHeader.active {
-    background: #faf8f3;
+    background: var(--ivory);
     border-bottom: 1px solid #e5e5e5;
 }
 
@@ -296,11 +296,11 @@
 }
 
 .faqQuestion:hover {
-    background: #faf8f3;
+    background: var(--ivory);
 }
 
 .faqQuestion.active {
-    color: #c9a961;
+    color: var(--gold);
     font-weight: 500;
 }
 

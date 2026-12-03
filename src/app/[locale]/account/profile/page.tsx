@@ -1852,7 +1852,7 @@ export default function ProfilePage() {
                     </select>
                     {settings.currency !== 'USD' && (
                       <div className={classes.rateInfo} style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: '#666', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <FaClock style={{ color: '#c9a961' }} />
+                        <FaClock style={{ color: 'var(--gold)' }} />
                         <span>
                           1 USD = {
                             (() => {

@@ -211,7 +211,7 @@
     height: 64px;
     object-fit: cover;
     border-radius: 6px;
-    border: 1px solid #e8e3d8;
+    border: 1px solid var(--secondary-beige);
     cursor: pointer;
     transition: transform 0.2s;
 }
@@ -225,14 +225,14 @@
     height: 64px;
     border-radius: 6px;
     background: #f5f2ec;
-    border: 1px solid #e8e3d8;
+    border: 1px solid var(--secondary-beige);
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 0.85rem;
     font-weight: 700;
-    color: #c9a961;
+    color: var(--gold);
     cursor: pointer;
     transition: background 0.2s;
 }

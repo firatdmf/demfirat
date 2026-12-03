@@ -2,7 +2,7 @@
   background: linear-gradient(180deg, #ede3d5 0%, #faf8f5 100%);
   padding: var(--section-py, 5.5rem) var(--section-px, 2rem);
   overflow: hidden;
-  border-top: 1px solid rgba(148, 79, 5, 0.08);
+  border-top: 1px solid color-mix(in srgb, var(--brand-brown) 8%, transparent);
 }
 
 .container {
@@ -44,7 +44,7 @@
   font-size: 3.5rem;
   font-weight: 500;
   letter-spacing: 0.16em;
-  color: #944f05; /* DEMFIRAT brand logo color */
+  color: var(--brand-dark); /* DEMFIRAT brand logo color */
   text-transform: uppercase;
   margin: 0 0 1.5rem 0;
   line-height: 1.1;
@@ -79,7 +79,7 @@
   font-size: 2.1rem;
   font-weight: 600;
   line-height: 1.1;
-  color: var(--brand-brown, #944f05);
+  color: var(--brand-brown);
 }
 
 .statLabel {
@@ -88,7 +88,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--earth-muted, #8a7060);
+  color: var(--earth-muted);
 }
 
 .ctaWrapper {
@@ -115,9 +115,9 @@
 }
 
 .storyButton:hover {
-  background: #944f05;
+  background: var(--brand-brown);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(148, 79, 5, 0.25);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-brown) 25%, transparent);
   color: #fdf6ee;
 }
 

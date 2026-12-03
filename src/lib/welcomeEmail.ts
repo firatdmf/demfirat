@@ -88,7 +88,7 @@ export function welcomeEmail(email: string, locale: unknown, source: WelcomeSour
       <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:white;border-radius:12px;overflow:hidden;">
         <tr>
           <td style="background:rgb(250,245,235);padding:28px 0;text-align:center;">
-            <span style="font-family:'Jost',${sans};font-size:28px;font-weight:500;color:#944f05;letter-spacing:2px;">DEMFIRAT</span>
+            <span style="font-family:'Jost',${sans};font-size:28px;font-weight:500;color:#3a2518;letter-spacing:2px;">DEMFIRAT</span>
           </td>
         </tr>
         <tr>

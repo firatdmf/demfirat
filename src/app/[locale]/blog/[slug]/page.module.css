@@ -1,6 +1,6 @@
 .blogPost {
     min-height: 100vh;
-    background: var(--ivory, #faf8f3);
+    background: var(--ivory);
 }
 
 /* The article on the left, a narrow column beside it that stays in view. */
@@ -34,7 +34,7 @@
 }
 
 .backLink:hover {
-    color: var(--brand-brown, #944f05);
+    color: var(--brand-brown);
 }
 
 /* Date and author on the left, reading time on the right. */
@@ -85,7 +85,7 @@
 }
 
 .author a:hover {
-    color: var(--brand-brown, #944f05);
+    color: var(--brand-brown);
 }
 
 /* As wide as the text, never taller than a glance. */
@@ -141,7 +141,7 @@
 .ctaPrimary,
 .ctaSecondary {
     padding: 0.7rem 1.5rem;
-    border: 1px solid var(--brand-brown, #944f05);
+    border: 1px solid var(--brand-brown);
     border-radius: 6px;
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 0.875rem;
@@ -151,7 +151,7 @@
 }
 
 .ctaPrimary {
-    background: var(--brand-brown, #944f05);
+    background: var(--brand-brown);
     color: white;
 }
 
@@ -163,11 +163,11 @@
 
 .ctaSecondary {
     background: transparent;
-    color: var(--brand-brown, #944f05);
+    color: var(--brand-brown);
 }
 
 .ctaSecondary:hover {
-    background: rgba(148, 79, 5, 0.08);
+    background: color-mix(in srgb, var(--brand-brown) 8%, transparent);
 }
 
 /* Subscribe */
@@ -179,7 +179,7 @@
 .subscribeHeading {
     margin: 0 0 0.75rem;
     padding: 0.25rem 0.5rem;
-    background: rgba(201, 169, 97, 0.28);
+    background: color-mix(in srgb, var(--gold) 28%, transparent);
     font-size: 0.875rem;
     font-weight: 600;
     color: #1a1a1a;
@@ -199,7 +199,7 @@
 
 .subscribeInput:focus {
     outline: none;
-    border-color: var(--brand-brown, #944f05);
+    border-color: var(--brand-brown);
 }
 
 .subscribeButton {
@@ -208,7 +208,7 @@
     padding: 0.625rem 0.75rem;
     border: none;
     border-radius: 6px;
-    background: var(--brand-brown, #944f05);
+    background: var(--brand-brown);
     color: white;
     font-family: inherit;
     font-size: 0.875rem;
@@ -290,12 +290,12 @@
 .content a {
     color: inherit;
     text-decoration: underline;
-    text-decoration-color: var(--gold, #c9a961);
+    text-decoration-color: var(--gold);
     text-underline-offset: 3px;
 }
 
 .content a:hover {
-    color: var(--brand-brown, #944f05);
+    color: var(--brand-brown);
 }
 
 .content ul,
@@ -331,7 +331,7 @@
 }
 
 .content li::marker {
-    color: var(--gold, #c9a961);
+    color: var(--gold);
 }
 
 .content img {
@@ -358,7 +358,7 @@
 .content :global(.highlight) {
     margin: 2.25rem 0;
     padding: 0.25rem 0 0.25rem 1.25rem;
-    border-left: 2px solid var(--gold, #c9a961);
+    border-left: 2px solid var(--gold);
     font-family: var(--font-blog-heading, 'Lora', Georgia, serif);
     font-size: 1.3rem;
     font-style: italic;
@@ -440,7 +440,7 @@
 
 /* The column a post wants to draw the eye to. */
 .content :global(.ours) {
-    background: rgba(201, 169, 97, 0.12);
+    background: color-mix(in srgb, var(--gold) 12%, transparent);
 }
 
 .content thead :global(.ours) {

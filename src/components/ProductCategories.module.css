@@ -10,7 +10,7 @@
   font-size: 3rem;
   font-weight: 400;
   margin-bottom: 4rem;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
 }
 
 .componentTitle::before {
@@ -18,7 +18,7 @@
   display: block;
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, var(--gold, #c9a961) 0%, var(--bronze, #b8956a) 100%);
+  background: linear-gradient(90deg, var(--gold) 0%, var(--bronze) 100%);
   margin: 0 auto 1.5rem;
 }
 
@@ -51,7 +51,7 @@
 
 .categoryCard:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 48px rgba(201, 169, 97, 0.2);
+  box-shadow: 0 12px 48px color-mix(in srgb, var(--gold) 20%, transparent);
 }
 
 /* Image Container - Larger */
@@ -59,7 +59,7 @@
   position: relative;
   height: 400px;
   overflow: hidden;
-  background: linear-gradient(135deg, #faf8f3 0%, #f5f3ed 100%);
+  background: linear-gradient(135deg, var(--ivory) 0%, var(--primary-beige) 100%);
 }
 
 .categoryImage {
@@ -80,8 +80,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, var(--primary-beige, #f5f3ed) 0%, var(--ivory, #faf8f3) 100%);
-  color: var(--gold, #c9a961);
+  background: linear-gradient(135deg, var(--primary-beige) 0%, var(--ivory) 100%);
+  color: var(--gold);
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 2rem;
   font-weight: 400;
@@ -100,21 +100,21 @@
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 2.5rem;
   font-weight: 400;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   margin: 0;
   transition: color 0.4s ease;
   letter-spacing: 0.01em;
 }
 
 .categoryCard:hover .categoryName {
-  color: var(--gold, #c9a961);
+  color: var(--gold);
 }
 
 .categoryDescription {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 1.05rem;
   font-weight: 300;
-  color: rgba(44, 44, 44, 0.65);
+  color: color-mix(in srgb, var(--text-dark) 65%, transparent);
   line-height: 1.7;
   margin: 0;
   flex: 1;
@@ -124,7 +124,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   text-transform: uppercase;
   letter-spacing: 0.15em;
   display: inline-flex;
@@ -141,7 +141,7 @@
 }
 
 .categoryCard:hover .exploreLink {
-  color: var(--bronze, #b8956a);
+  color: var(--bronze);
 }
 
 .categoryCard:hover .exploreLink::after {

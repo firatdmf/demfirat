@@ -20,7 +20,7 @@
   font-size: 2.2rem;
   font-weight: 400;
   letter-spacing: 0.15em;
-  color: #c9a961;
+  color: var(--gold);
   animation: logoPulse 1.8s ease-in-out infinite;
   z-index: 2;
   user-select: none;
@@ -34,8 +34,8 @@
   width: 100%;
   height: 100%;
   border: 2px solid transparent;
-  border-top-color: #c9a961;
-  border-right-color: rgba(201, 169, 97, 0.3);
+  border-top-color: var(--gold);
+  border-right-color: color-mix(in srgb, var(--gold) 30%, transparent);
   border-radius: 50%;
   animation: logoSpin 1.2s linear infinite;
 }

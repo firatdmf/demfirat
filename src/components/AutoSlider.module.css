@@ -49,7 +49,7 @@
   border-radius: 50%;
   border: none;
   background: rgba(245, 237, 224, 0.88);
-  color: #3a2518;
+  color: var(--brand-dark);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -114,7 +114,7 @@
   min-height: 140px;
   padding: 2.25rem 2rem;
   background: linear-gradient(180deg, #faf6f0 0%, #f5ede0 100%);
-  border-top: 1px solid rgba(201, 169, 97, 0.15);
+  border-top: 1px solid color-mix(in srgb, var(--gold) 15%, transparent);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -146,7 +146,7 @@
   font-size: 2.2rem;
   font-style: italic;
   font-weight: 500;
-  color: var(--earth-bark, #3d2e22);
+  color: var(--earth-bark);
   margin: 0;
   letter-spacing: 0.03em;
   line-height: 1.25;
@@ -157,7 +157,7 @@
   display: block;
   width: 45px;
   height: 1.5px;
-  background: var(--earth-terracotta, #b5735a);
+  background: var(--earth-terracotta);
   margin: 0.75rem auto;
 }
 
@@ -165,7 +165,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.95rem;
   font-weight: 400;
-  color: var(--earth-muted, #8a7060);
+  color: var(--earth-muted);
   letter-spacing: 0.05em;
   line-height: 1.6;
   margin: 0;

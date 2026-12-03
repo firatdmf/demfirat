@@ -68,7 +68,7 @@
   font-weight: 500;
   letter-spacing: 0.35em;
   text-transform: uppercase;
-  color: #c9a961;
+  color: var(--gold);
   margin-bottom: 1.25rem;
   animation: fadeInDown 1s ease-out 0.3s both;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
@@ -100,11 +100,11 @@
 .heroDividerLine {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.6), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 60%, transparent), transparent);
 }
 
 .heroDividerIcon {
-  color: #c9a961;
+  color: var(--gold);
   font-size: 0.75rem;
   opacity: 0.8;
 }
@@ -124,8 +124,8 @@
 .primaryCta {
   position: relative;
   overflow: hidden;
-  background: rgba(250, 248, 243, 0.96);
-  color: #26221c;
+  background: color-mix(in srgb, var(--ivory) 96%, transparent);
+  color: var(--ink);
   padding: 1rem 2.25rem;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.9rem;
@@ -143,7 +143,7 @@
   transform: translateY(-2px);
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.3);
   background: #ffffff;
-  color: #26221c;
+  color: var(--ink);
 }
 
 .primaryCta:active {
@@ -221,11 +221,11 @@
   bottom: 6.5rem;
   right: 2.5rem;
   z-index: 5;
-  background: rgba(38, 34, 28, 0.72);
+  background: color-mix(in srgb, var(--ink) 72%, transparent);
   border: 1px solid rgba(255, 255, 255, 0.35);
   padding: 0.85rem 1.75rem;
   border-radius: 6px;
-  color: #faf8f3;
+  color: var(--ivory);
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.85rem;
   font-weight: 600;
@@ -245,7 +245,7 @@
 .watermarkCover:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
-  background: rgba(38, 34, 28, 0.88);
+  background: color-mix(in srgb, var(--ink) 88%, transparent);
   color: #ffffff;
 }
 
@@ -257,7 +257,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #faf8f3;
+  color: var(--ivory);
 }
 
 /* ── Responsive ── */

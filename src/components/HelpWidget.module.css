@@ -7,7 +7,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.875rem 1.25rem;
-    background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+    background: linear-gradient(135deg, #1a1a1a 0%, var(--text-dark) 100%);
     color: #fff;
     border: none;
     border-radius: 50px;
@@ -32,7 +32,7 @@
 
 .buttonIcon {
     font-size: 1.1rem;
-    color: #c9a961;
+    color: var(--gold);
 }
 
 .buttonText {
@@ -71,7 +71,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 1rem 1.25rem;
-    background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+    background: linear-gradient(135deg, #1a1a1a 0%, var(--text-dark) 100%);
     color: #fff;
 }
 
@@ -84,7 +84,7 @@
 }
 
 .headerIcon {
-    color: #c9a961;
+    color: var(--gold);
     font-size: 1.25rem;
 }
 
@@ -129,7 +129,7 @@
 .formInput:focus,
 .formTextarea:focus {
     outline: none;
-    border-color: #c9a961;
+    border-color: var(--gold);
 }
 
 .formTextarea {
@@ -165,7 +165,7 @@
     justify-content: center;
     gap: 0.5rem;
     padding: 0.875rem 1.5rem;
-    background: #c9a961;
+    background: var(--gold);
     color: #fff;
     border: none;
     border-radius: 10px;

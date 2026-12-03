@@ -93,7 +93,7 @@
 }
 
 .blog-body .compare-range:focus-visible + .compare-line::after {
-    outline: 2px solid var(--brand-brown, #944f05);
+    outline: 2px solid var(--brand-brown);
     outline-offset: 2px;
 }
 

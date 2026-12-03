@@ -236,7 +236,7 @@ function ReviewForm() {
                             type="checkbox"
                             checked={hideName}
                             onChange={e => setHideName(e.target.checked)}
-                            style={{ accentColor: '#c9a961', width: 16, height: 16 }}
+                            style={{ accentColor: 'var(--gold)', width: 16, height: 16 }}
                         />
                         <span style={{ fontSize: '0.82rem', color: '#666' }}>
                             {t.hideName}
@@ -320,7 +320,7 @@ function ReviewForm() {
                             )}
                         </div>
                         {submitting && images.length > 0 && (
-                            <p style={{ fontSize: '0.75rem', color: '#c9a961', margin: '4px 0 0' }}>
+                            <p style={{ fontSize: '0.75rem', color: 'var(--gold)', margin: '4px 0 0' }}>
                                 {t.uploading}
                             </p>
                         )}
@@ -350,7 +350,7 @@ function ReviewForm() {
 const styles: Record<string, React.CSSProperties> = {
     container: { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f5f2ec', padding: '2rem 1rem' },
     card: { background: 'white', borderRadius: 16, padding: '2.5rem 2rem', maxWidth: 520, width: '100%', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' },
-    logo: { fontFamily: "'Jost', 'Montserrat', sans-serif", fontSize: 26, fontWeight: 500, color: '#944f05', letterSpacing: 2, textAlign: 'center', marginBottom: 24 },
+    logo: { fontFamily: "'Jost', 'Montserrat', sans-serif", fontSize: 26, fontWeight: 500, color: 'var(--brand-dark)', letterSpacing: 2, textAlign: 'center', marginBottom: 24 },
     title: { fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', fontWeight: 700, color: '#1a1a1a', textAlign: 'center', margin: '0 0 4px' },
     subtitle: { fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', color: '#888', textAlign: 'center', margin: '0 0 24px' },
     form: { display: 'flex', flexDirection: 'column', gap: 0 },
@@ -359,9 +359,9 @@ const styles: Record<string, React.CSSProperties> = {
     label: { display: 'block', fontFamily: "'Montserrat', sans-serif", fontSize: '0.78rem', fontWeight: 600, color: '#444', marginBottom: 6 },
     input: { width: '100%', padding: '0.6rem 0.75rem', border: '1px solid #d1d5db', borderRadius: 8, fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', boxSizing: 'border-box', outline: 'none' },
     checkboxRow: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16, cursor: 'pointer' },
-    submitBtn: { width: '100%', padding: '0.85rem', background: 'linear-gradient(135deg, #c9a961, #b8956a)', color: 'white', border: 'none', borderRadius: 30, fontFamily: "'Montserrat', sans-serif", fontSize: '0.9rem', fontWeight: 600, letterSpacing: '0.02em' },
-    homeBtn: { display: 'inline-block', marginTop: 20, padding: '0.75rem 2rem', background: 'linear-gradient(135deg, #c9a961, #b8956a)', color: 'white', textDecoration: 'none', borderRadius: 30, fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', fontWeight: 600 },
-    productPreview: { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '20px 16px', background: '#faf8f3', borderRadius: 12, marginBottom: 20, textAlign: 'center' },
+    submitBtn: { width: '100%', padding: '0.85rem', background: 'linear-gradient(135deg, var(--gold), var(--bronze))', color: 'white', border: 'none', borderRadius: 30, fontFamily: "'Montserrat', sans-serif", fontSize: '0.9rem', fontWeight: 600, letterSpacing: '0.02em' },
+    homeBtn: { display: 'inline-block', marginTop: 20, padding: '0.75rem 2rem', background: 'linear-gradient(135deg, var(--gold), var(--bronze))', color: 'white', textDecoration: 'none', borderRadius: 30, fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', fontWeight: 600 },
+    productPreview: { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '20px 16px', background: 'var(--ivory)', borderRadius: 12, marginBottom: 20, textAlign: 'center' },
     productImage: { width: 160, height: 160, objectFit: 'cover', borderRadius: 12, flexShrink: 0 },
     productTitle: { fontFamily: "'Montserrat', sans-serif", fontSize: '0.95rem', fontWeight: 600, color: '#333', lineHeight: 1.4, textAlign: 'center' },
 };

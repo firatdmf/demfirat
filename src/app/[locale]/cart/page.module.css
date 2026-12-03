@@ -1,7 +1,7 @@
 /* Container */
 .container {
   min-height: 100vh;
-  background: var(--ivory, #faf8f3);
+  background: var(--ivory);
   padding: 3rem 2rem;
   overflow: visible;
 }
@@ -21,7 +21,7 @@
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 2.5rem;
   font-weight: 400;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -30,13 +30,13 @@
 
 .headerIcon {
   font-size: 2rem;
-  color: var(--gold, #c9a961);
+  color: var(--gold);
 }
 
 .itemCount {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 1rem;
-  color: rgba(44, 44, 44, 0.6);
+  color: color-mix(in srgb, var(--text-dark) 60%, transparent);
   background: white;
   padding: 0.5rem 1rem;
   border-radius: 20px;
@@ -52,8 +52,8 @@
 .spinner {
   width: 50px;
   height: 50px;
-  border: 4px solid var(--light-gray, #e0dcd2);
-  border-top-color: var(--gold, #c9a961);
+  border: 4px solid var(--light-gray);
+  border-top-color: var(--gold);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin: 0 auto 1rem;
@@ -78,7 +78,7 @@
 
 .emptyIcon {
   font-size: 5rem;
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   margin-bottom: 1.5rem;
   opacity: 0.6;
 }
@@ -87,7 +87,7 @@
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 2rem;
   font-weight: 400;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   margin-bottom: 1.5rem;
 }
 
@@ -96,7 +96,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 1rem 2rem;
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   color: white;
   text-decoration: none;
   border-radius: 12px;
@@ -105,13 +105,13 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 16px rgba(201, 169, 97, 0.3);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .startShoppingBtn:hover {
-  background: var(--bronze, #b8956a);
+  background: var(--bronze);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(201, 169, 97, 0.4);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
 /* Cart Grid */
@@ -171,7 +171,7 @@
   height: 120px;
   border-radius: 12px;
   overflow: hidden;
-  background: var(--ivory, #faf8f3);
+  background: var(--ivory);
   position: relative;
 }
 
@@ -191,7 +191,7 @@
   position: absolute;
   top: 6px;
   right: 6px;
-  background: linear-gradient(135deg, rgba(201, 169, 97, 0.95), rgba(184, 149, 106, 0.95));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 95%, transparent), color-mix(in srgb, var(--bronze) 95%, transparent));
   backdrop-filter: blur(8px);
   padding: 0.35rem 0.6rem;
   border-radius: 6px;
@@ -221,14 +221,14 @@
 }
 
 .itemTitleLink:hover h3 {
-  color: var(--gold, #c9a961);
+  color: var(--gold);
 }
 
 .itemDetails h3 {
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 1.5rem;
   font-weight: 400;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   margin: 0 0 1rem 0;
   transition: color 0.2s ease;
 }
@@ -244,15 +244,15 @@
 .variantAttr {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.8rem;
-  background: rgba(201, 169, 97, 0.1);
-  color: var(--text-dark, #2c2c2c);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  color: var(--text-dark);
   padding: 0.35rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid rgba(201, 169, 97, 0.2);
+  border: 1px solid color-mix(in srgb, var(--gold) 20%, transparent);
 }
 
 .variantAttr strong {
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   font-weight: 600;
   margin-right: 0.25rem;
 }
@@ -262,13 +262,13 @@
 .itemCategory {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.875rem;
-  color: rgba(44, 44, 44, 0.6);
+  color: color-mix(in srgb, var(--text-dark) 60%, transparent);
   margin: 0.25rem 0;
 }
 
 .itemCategory {
   display: inline-block;
-  background: var(--ivory, #faf8f3);
+  background: var(--ivory);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.75rem;
@@ -276,14 +276,14 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-top: 0.5rem;
-  color: var(--gold, #c9a961);
+  color: var(--gold);
 }
 
 /* Custom Curtain Badge */
 .customCurtainBadge {
   display: block;
   width: fit-content;
-  background: linear-gradient(135deg, #c9a961, #b8956a);
+  background: linear-gradient(135deg, var(--gold), var(--bronze));
   color: white;
   padding: 0.4rem 0.9rem;
   border-radius: 8px;
@@ -293,7 +293,7 @@
   letter-spacing: 0.05em;
   margin-top: 0;
   margin-bottom: 0.75rem;
-  box-shadow: 0 2px 8px rgba(201, 169, 97, 0.3);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 /* Custom Curtain Attributes */
@@ -307,15 +307,15 @@
 .customAttr {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.8rem;
-  background: rgba(201, 169, 97, 0.15);
-  color: var(--text-dark, #2c2c2c);
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
+  color: var(--text-dark);
   padding: 0.4rem 0.8rem;
   border-radius: 6px;
-  border: 1px solid rgba(201, 169, 97, 0.3);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .customAttr strong {
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   font-weight: 600;
   margin-right: 0.25rem;
 }
@@ -331,14 +331,14 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.875rem;
   font-weight: 600;
-  color: rgba(44, 44, 44, 0.8);
+  color: color-mix(in srgb, var(--text-dark) 80%, transparent);
 }
 
 .quantityControls {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--ivory, #faf8f3);
+  background: var(--ivory);
   border-radius: 8px;
   padding: 0.25rem;
 }
@@ -347,21 +347,21 @@
   width: 32px;
   height: 32px;
   background: white;
-  border: 1px solid var(--light-gray, #e0dcd2);
+  border: 1px solid var(--light-gray);
   border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   font-size: 0.875rem;
 }
 
 .quantityBtn:hover:not(:disabled) {
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   color: white;
-  border-color: var(--gold, #c9a961);
+  border-color: var(--gold);
 }
 
 .quantityBtn:disabled {
@@ -377,7 +377,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 1rem;
   font-weight: 600;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
 }
 
 .quantityInput:focus {
@@ -392,7 +392,7 @@
 .priceLabel {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.75rem;
-  color: rgba(44, 44, 44, 0.6);
+  color: color-mix(in srgb, var(--text-dark) 60%, transparent);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 0.25rem;
@@ -402,14 +402,14 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
 }
 
 .contactPrice {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--gold, #c9a961);
+  color: var(--gold);
   font-style: italic;
 }
 
@@ -417,7 +417,7 @@
   width: 40px;
   height: 40px;
   background: white;
-  border: 1px solid var(--light-gray, #e0dcd2);
+  border: 1px solid var(--light-gray);
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -458,7 +458,7 @@
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 1.75rem;
   font-weight: 400;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
   margin: 0 0 1.5rem 0;
 }
 
@@ -469,39 +469,39 @@
   margin-bottom: 1rem;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 1rem;
-  color: rgba(44, 44, 44, 0.8);
+  color: color-mix(in srgb, var(--text-dark) 80%, transparent);
 }
 
 .summaryValue {
   font-weight: 700;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
 }
 
 .summaryDivider {
   height: 1px;
-  background: var(--light-gray, #e0dcd2);
+  background: var(--light-gray);
   margin: 1.5rem 0;
 }
 
 .summaryTotal {
   font-size: 1.25rem;
   margin-top: 1.5rem;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
 }
 
 .summaryTotal .summaryValue {
   font-size: 1.5rem;
-  color: var(--gold, #c9a961);
+  color: var(--gold);
 }
 
 .summaryNote {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.875rem;
-  color: rgba(44, 44, 44, 0.7);
+  color: color-mix(in srgb, var(--text-dark) 70%, transparent);
   font-style: italic;
   text-align: center;
   padding: 1rem;
-  background: var(--ivory, #faf8f3);
+  background: var(--ivory);
   border-radius: 8px;
   margin: 1rem 0;
 }
@@ -509,7 +509,7 @@
 .checkoutBtn {
   width: 100%;
   padding: 1rem;
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   color: white;
   border: none;
   border-radius: 12px;
@@ -525,15 +525,15 @@
   justify-content: center;
   gap: 0.75rem;
   margin-top: 2rem;
-  box-shadow: 0 4px 16px rgba(201, 169, 97, 0.3);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--gold) 30%, transparent);
   text-decoration: none;
 }
 
 .checkoutBtn:hover:not(:disabled) {
-  background: var(--bronze, #b8956a);
+  background: var(--bronze);
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(201, 169, 97, 0.4);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
 .checkoutBtn:disabled {
@@ -547,8 +547,8 @@
   width: 100%;
   padding: 0.875rem;
   background: transparent;
-  color: var(--gold, #c9a961);
-  border: 2px solid var(--gold, #c9a961);
+  color: var(--gold);
+  border: 2px solid var(--gold);
   border-radius: 12px;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.9rem;
@@ -563,7 +563,7 @@
 }
 
 .continueBtn:hover {
-  background: var(--gold, #c9a961);
+  background: var(--gold);
   color: white;
 }
 
@@ -656,9 +656,9 @@
   gap: 0.5rem;
   padding: 0.35rem 0.5rem;
   border-radius: 6px;
-  background: var(--ivory, #faf8f3);
+  background: var(--ivory);
   font-size: 0.8rem;
-  color: var(--text-dark, #2c2c2c);
+  color: var(--text-dark);
 }
 
 .pickedRolls li em {

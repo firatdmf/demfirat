@@ -1,7 +1,7 @@
 /* Style the navbar */
 .MenuPage .navbar {
   overflow: hidden;
-  background: linear-gradient(135deg, #faf8f3 0%, #f5f3ed 100%);
+  background: linear-gradient(135deg, var(--ivory) 0%, var(--primary-beige) 100%);
   border-radius: 0;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   font-size: 1.1rem;
@@ -18,7 +18,7 @@
 /* Navbar links */
 .MenuPage .navbar .a {
   display: inline-block;
-  color: #2c2c2c;
+  color: var(--text-dark);
   text-align: center;
   padding: 1rem 2rem;
   text-decoration: none;
@@ -38,13 +38,13 @@
   transform: translateX(-50%);
   width: 0;
   height: 2px;
-  background: linear-gradient(90deg, #c9a961 0%, #b8956a 100%);
+  background: linear-gradient(90deg, var(--gold) 0%, var(--bronze) 100%);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Navbar links on mouse-over */
 .MenuPage .navbar .a:hover {
-  color: #c9a961;
+  color: var(--gold);
 }
 
 .MenuPage .navbar .a:hover::after {
@@ -56,7 +56,7 @@
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 1.1rem;
   font-style: italic;
-  color: #4a4a4a;
+  color: var(--dark-gray);
   font-weight: 400;
 }
 

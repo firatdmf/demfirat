@@ -91,7 +91,7 @@ function UnsubscribeContent() {
                     fontFamily: "'Jost', 'Montserrat', Arial, sans-serif",
                     fontSize: '28px',
                     fontWeight: 500,
-                    color: '#944f05',
+                    color: 'var(--brand-dark)',
                     letterSpacing: '2px',
                     marginBottom: '2rem',
                 }}>
@@ -109,7 +109,7 @@ function UnsubscribeContent() {
                         </p>
                         <button type="button" onClick={unsubscribe} style={{
                             padding: '0.8rem 2rem',
-                            background: '#944f05',
+                            background: 'var(--brand-brown)',
                             color: 'white',
                             border: 'none',
                             borderRadius: '6px',
@@ -163,7 +163,7 @@ function UnsubscribeContent() {
                 <Link href={lang === 'en' ? '/' : `/${lang}`} style={{
                     display: 'block',
                     marginTop: '1.75rem',
-                    color: '#944f05',
+                    color: 'var(--brand-brown)',
                     textDecoration: 'underline',
                     fontFamily: "'Montserrat', sans-serif",
                     fontSize: '0.85rem',

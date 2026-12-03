@@ -30,7 +30,7 @@
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 2.25rem;
   font-weight: 400;
-  color: #3a2518;
+  color: var(--brand-dark);
   letter-spacing: 0.02em;
   text-align: left;
   line-height: 1.25;
@@ -151,7 +151,7 @@
 }
 
 .ctaButton:hover {
-  color: #3a2518;
+  color: var(--brand-dark);
 }
 
 /* ══════════════════════════════════════

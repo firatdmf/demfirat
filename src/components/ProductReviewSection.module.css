@@ -174,7 +174,7 @@
 
 .message.error {
     background: #ffebee;
-    color: #c62828;
+    color: var(--discount-red);
 }
 
 /* Submit button - Modern minimal */

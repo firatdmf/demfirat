@@ -28,7 +28,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: linear-gradient(135deg, #faf8f3 0%, #f5f3ed 100%);
+    background: linear-gradient(135deg, var(--ivory) 0%, var(--primary-beige) 100%);
 }
 
 .header h2 {
@@ -98,25 +98,25 @@
 }
 
 .uploadBtn {
-    background: linear-gradient(135deg, #c9a961 0%, #b8956a 100%);
+    background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
     color: white;
     border: none;
-    box-shadow: 0 4px 15px rgba(201, 169, 97, 0.3);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .uploadBtn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(201, 169, 97, 0.4);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
 .cameraBtn {
     background: white;
-    color: #c9a961;
-    border: 2px solid #c9a961;
+    color: var(--gold);
+    border: 2px solid var(--gold);
 }
 
 .cameraBtn:hover {
-    background: rgba(201, 169, 97, 0.1);
+    background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 .previewSection {
@@ -130,7 +130,7 @@
     max-height: 300px;
     object-fit: contain;
     border-radius: 12px;
-    border: 2px solid #e0dcd2;
+    border: 2px solid var(--light-gray);
 }
 
 .previewActions {
@@ -143,9 +143,9 @@
     align-items: center;
     gap: 1rem;
     padding: 1rem;
-    background: #faf8f3;
+    background: var(--ivory);
     border-radius: 12px;
-    border: 1px solid #e0dcd2;
+    border: 1px solid var(--light-gray);
 }
 
 .productPreview img {
@@ -173,7 +173,7 @@
     height: 50px;
     object-fit: cover;
     border-radius: 8px;
-    border: 1px solid #e0dcd2;
+    border: 1px solid var(--light-gray);
 }
 
 .generateBtn {
@@ -299,8 +299,8 @@
 }
 
 .resetBtn:hover {
-    border-color: #c9a961;
-    color: #c9a961;
+    border-color: var(--gold);
+    color: var(--gold);
 }
 
 @keyframes fadeIn {

@@ -12,7 +12,7 @@
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
     font-size: 1.75rem;
     font-weight: 500;
-    color: var(--text-dark, #2c2c2c);
+    color: var(--text-dark);
     margin: 0 0 1.5rem;
 }
 
@@ -27,7 +27,7 @@
     text-decoration: none;
     border-radius: 10px;
     overflow: hidden;
-    background: var(--ivory, #faf8f3);
+    background: var(--ivory);
     border: 1px solid rgba(0, 0, 0, 0.05);
     transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
@@ -63,7 +63,7 @@
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
     font-size: 1.15rem;
     font-weight: 600;
-    color: var(--text-dark, #2c2c2c);
+    color: var(--text-dark);
 }
 
 .labelCta {
@@ -75,12 +75,12 @@
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--earth-muted, #8a7060);
+    color: var(--earth-muted);
     transition: color 0.3s ease, gap 0.3s ease;
 }
 
 .card:hover .labelCta {
-    color: var(--brand-brown, #944f05);
+    color: var(--brand-brown);
     gap: 0.6rem;
 }
 

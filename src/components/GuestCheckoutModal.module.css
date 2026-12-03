@@ -97,14 +97,14 @@
 }
 
 .optionPrimary {
-    background: linear-gradient(135deg, #c9a961 0%, #b8956a 100%);
-    border: 1.5px solid #c9a961;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+    border: 1.5px solid var(--gold);
     color: #fff;
 }
 
 .optionPrimary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(201, 169, 97, 0.35);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 35%, transparent);
 }
 
 .optionPrimary .optionContent h3 {
@@ -120,16 +120,16 @@
 }
 
 .optionSecondary {
-    background: #faf8f3;
-    border: 1.5px solid #e8e3d8;
+    background: var(--ivory);
+    border: 1.5px solid var(--secondary-beige);
     color: #1a1a1a;
 }
 
 .optionSecondary:hover {
-    border-color: #c9a961;
+    border-color: var(--gold);
     background: #f5f2ec;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(201, 169, 97, 0.12);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 12%, transparent);
 }
 
 .optionIcon {
@@ -142,7 +142,7 @@
     font-size: 1rem;
     flex-shrink: 0;
     background: #f0ece3;
-    color: #c9a961;
+    color: var(--gold);
 }
 
 .optionPrimary .optionIcon {
@@ -152,7 +152,7 @@
 
 .optionSecondary .optionIcon {
     background: #f0ece3;
-    color: #c9a961;
+    color: var(--gold);
 }
 
 .optionContent {
@@ -180,7 +180,7 @@
 
 .optionPrimary:hover .arrowIcon,
 .optionSecondary:hover .arrowIcon {
-    color: #c9a961;
+    color: var(--gold);
 }
 
 .membersOnlyNote {
@@ -190,7 +190,7 @@
     font-size: 0.8rem;
     font-style: italic;
     color: #888;
-    background: #faf8f3;
+    background: var(--ivory);
     border-radius: 12px;
     font-family: 'Montserrat', sans-serif;
 }

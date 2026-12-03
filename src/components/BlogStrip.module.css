@@ -1,7 +1,7 @@
 .blogStrip {
-    background: var(--ivory, #faf8f3);
+    background: var(--ivory);
     padding: var(--section-py, 5.5rem) var(--section-px, 2rem);
-    border-top: 1px solid rgba(148, 79, 5, 0.08);
+    border-top: 1px solid color-mix(in srgb, var(--brand-brown) 8%, transparent);
 }
 
 .container {
@@ -43,11 +43,11 @@
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.08em;
-    color: #944f05;
+    color: var(--brand-brown);
     text-decoration: none;
     white-space: nowrap;
     padding-bottom: 0.35rem;
-    border-bottom: 1px solid rgba(148, 79, 5, 0.35);
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-brown) 35%, transparent);
     transition: border-color 0.25s ease, color 0.25s ease;
 }
 
@@ -103,7 +103,7 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #2c2520;
-    background: rgba(250, 248, 243, 0.92);
+    background: color-mix(in srgb, var(--ivory) 92%, transparent);
     padding: 0.35rem 0.75rem;
     border-radius: 2px;
 }

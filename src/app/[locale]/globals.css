@@ -29,6 +29,8 @@
   --earth-terracotta: #b5735a;
   --earth-muted: #8a7060;
   --brand-brown: #944f05;
+  /* Deepest brand brown: announcement bar and header wordmark. */
+  --brand-dark: #3a2518;
 
   /* Typography */
   --font-heading: var(--font-cormorant, 'Cormorant Garamond'), Georgia, serif;

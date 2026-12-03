@@ -850,7 +850,7 @@ function ProductCard({ product, locale = 'en', variant_price, allVariantPrices, 
               <div className={classes.reviewRating}>
                 <div className={classes.reviewStars}>
                   {[1, 2, 3, 4, 5].map(i => (
-                    <span key={i} style={{ color: i <= Math.round(reviewData.avg) ? '#f59e0b' : '#e0dcd2', fontSize: '0.7rem' }}>★</span>
+                    <span key={i} style={{ color: i <= Math.round(reviewData.avg) ? '#f59e0b' : 'var(--light-gray)', fontSize: '0.7rem' }}>★</span>
                   ))}
                 </div>
                 <span className={classes.reviewCount}>({reviewData.count})</span>

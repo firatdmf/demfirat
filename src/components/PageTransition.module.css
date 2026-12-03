@@ -5,13 +5,13 @@
     right: 0;
     height: 3px;
     z-index: 9999;
-    background: rgba(201, 169, 97, 0.2);
+    background: color-mix(in srgb, var(--gold) 20%, transparent);
 }
 
 .progressBar {
     height: 100%;
     width: 0;
-    background: linear-gradient(90deg, #c9a961 0%, #e0c07a 50%, #c9a961 100%);
+    background: linear-gradient(90deg, var(--gold) 0%, #e0c07a 50%, var(--gold) 100%);
     animation: progress 0.3s ease-out forwards;
 }
 

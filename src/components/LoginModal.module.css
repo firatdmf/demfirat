@@ -85,7 +85,7 @@
     font-size: 2rem;
     font-weight: 500;
     letter-spacing: 0.15em;
-    color: #944f05;
+    color: var(--brand-brown);
     margin-bottom: 20px;
     display: inline-block;
 }
@@ -93,7 +93,7 @@
 .title {
     font-size: 26px;
     font-weight: 700;
-    color: #2c2c2c;
+    color: var(--text-dark);
     margin: 0 0 8px 0;
     letter-spacing: -0.5px;
 }
@@ -147,7 +147,7 @@
     border-radius: 12px;
     font-size: 15px;
     font-weight: 600;
-    color: #2c2c2c;
+    color: var(--text-dark);
     cursor: pointer;
     transition: all 0.2s ease;
     margin-bottom: 20px;
@@ -155,9 +155,9 @@
 
 .googleButton:hover:not(:disabled) {
     background: #f8f8f8;
-    border-color: #c9a961;
+    border-color: var(--gold);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(201, 169, 97, 0.2);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 20%, transparent);
 }
 
 .googleButton:disabled {
@@ -225,7 +225,7 @@
     border: 2px solid #e0e0e0;
     border-radius: 12px;
     font-size: 15px;
-    color: #2c2c2c;
+    color: var(--text-dark);
     background: #fafafa;
     transition: all 0.2s ease;
     font-family: inherit;
@@ -233,13 +233,13 @@
 
 .input:focus {
     outline: none;
-    border-color: #c9a961;
+    border-color: var(--gold);
     background: #ffffff;
-    box-shadow: 0 0 0 4px rgba(201, 169, 97, 0.1);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 .inputWrapper:focus-within .inputIcon {
-    color: #c9a961;
+    color: var(--gold);
 }
 
 .input::placeholder {
@@ -267,7 +267,7 @@
 }
 
 .togglePassword:hover {
-    color: #c9a961;
+    color: var(--gold);
 }
 
 /* Forgot Password Link */
@@ -278,7 +278,7 @@
 
 .forgotLink a {
     font-size: 13px;
-    color: #c9a961;
+    color: var(--gold);
     text-decoration: none;
     font-weight: 500;
     transition: color 0.2s ease;
@@ -293,7 +293,7 @@
 .submitButton {
     width: 100%;
     padding: 16px 20px;
-    background: linear-gradient(135deg, #c9a961 0%, #b89550 100%);
+    background: linear-gradient(135deg, var(--gold) 0%, #b89550 100%);
     border: none;
     border-radius: 12px;
     font-size: 16px;
@@ -304,13 +304,13 @@
     margin-top: 8px;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    box-shadow: 0 4px 12px rgba(201, 169, 97, 0.3);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .submitButton:hover:not(:disabled) {
     background: linear-gradient(135deg, #b89550 0%, #a68540 100%);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(201, 169, 97, 0.4);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 40%, transparent);
 }
 
 .submitButton:disabled {
@@ -333,7 +333,7 @@
 }
 
 .registerLink a {
-    color: #c9a961;
+    color: var(--gold);
     text-decoration: none;
     font-weight: 600;
     transition: color 0.2s ease;

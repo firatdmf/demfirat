@@ -13,7 +13,7 @@
     display: flex;
     align-items: center;
     background: white;
-    border: 2px solid var(--light-gray, #e0dcd2);
+    border: 2px solid var(--light-gray);
     border-radius: 50px;
     padding: 0.5rem 1.5rem;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
@@ -21,12 +21,12 @@
 }
 
 .searchWrapper:focus-within {
-    border-color: var(--gold, #c9a961);
-    box-shadow: 0 8px 30px rgba(201, 169, 97, 0.15);
+    border-color: var(--gold);
+    box-shadow: 0 8px 30px color-mix(in srgb, var(--gold) 15%, transparent);
 }
 
 .searchIcon {
-    color: var(--gold, #c9a961);
+    color: var(--gold);
     font-size: 1.2rem;
     margin-right: 1rem;
 }
@@ -38,7 +38,7 @@
     padding: 0.75rem 0;
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 1rem;
-    color: var(--text-dark, #2c2c2c);
+    color: var(--text-dark);
     background: transparent;
 }
 
@@ -59,7 +59,7 @@
 }
 
 .clearButton:hover {
-    color: var(--text-dark, #2c2c2c);
+    color: var(--text-dark);
 }
 
 @media (max-width: 768px) {
