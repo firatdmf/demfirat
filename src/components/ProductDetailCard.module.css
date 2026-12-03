@@ -3213,28 +3213,29 @@
   color: var(--gold);
 }
 
-/* Attributes every variant shares: one line of facts, not choices. */
+/* The facts every variant shares, not choices: a two-column list,
+   label | value. One fact per row, so a long value wraps within its own
+   column. */
 .variant_menu .fixed_attributes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0;
-  font-size: 0.8rem;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: 0.45rem 1.25rem;
+  font-size: 0.85rem;
   color: var(--text-dark);
   line-height: 1.4;
 }
 
-.variant_menu .fixed_attributes span + span::before {
-  content: '·';
-  margin: 0 0.5rem;
-  color: #94a3b8;
+.variant_menu .fixed_attributes b {
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
 }
 
-.variant_menu .fixed_attributes b {
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  color: #475569;
-  margin-right: 0.25rem;
+.fixed_attributes .fact_value {
+  min-width: 0;
 }
 
 /* Swatches drawn as cut fabric samples, as in a swatch book: a portrait
@@ -3318,9 +3319,10 @@
    beside its name, and the larger photo on hover as among the choices. */
 .fixed_attributes .fabric_fact {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.4rem;
+  justify-self: start;
   cursor: zoom-in;
 }
 

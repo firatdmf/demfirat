@@ -74,9 +74,13 @@ function ProductDetailCardView({
   locale = 'en'
 }: ProductDetailCardPageProps) {
 
-  // Filter out non-featured variants — they should be hidden from customers
-  const product_variants = (all_product_variants || []).filter(
-    v => v.variant_featured !== false
+  // Filter out non-featured variants — they should be hidden from customers.
+  // Kept as one list across renders: everything worked out from the
+  // variants (choices, the chosen variant) would otherwise be redone on
+  // every render.
+  const product_variants = useMemo(
+    () => (all_product_variants || []).filter(v => v.variant_featured !== false),
+    [all_product_variants]
   );
 
   const t = useTranslations('ProductDetailCard');
@@ -700,8 +704,13 @@ function ProductDetailCardView({
       }
     }
 
-    if (hasChanges) {
-      // console.log('Updated attributes:', updatedAttributes);
+    // Only a choice that really differs is saved. The rules above can undo
+    // each other (an option with one value is picked, then no variant has
+    // it and the nearest one drops it again); saving the same choice as a
+    // new object would run this again, endlessly.
+    const sameChoice = (a: { [k: string]: string }, b: { [k: string]: string }) =>
+      Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(k => a[k] === b[k]);
+    if (hasChanges && !sameChoice(updatedAttributes, selectedAttributes)) {
       setSelectedAttributes(updatedAttributes);
     }
   }, [groupedAttributeValues, disabledValues]);
@@ -1118,10 +1127,11 @@ function ProductDetailCardView({
   const quantityLabel = isFabricProduct ? t('quantityMeters') : t('quantityPieces');
 
   // Prepare image files for display (fallback to placeholder)
-  const imageFiles: string[] =
+  const imageFiles: string[] = useMemo(() =>
     filteredImages.length > 0
       ? filteredImages.map(img => img.file)
-      : [(placeholder_image_link)];
+      : [(placeholder_image_link)],
+    [filteredImages]);
 
   // Preload first 3 gallery images directly from CDN (no /_next/image proxy)
   useEffect(() => {
@@ -1541,8 +1551,9 @@ function ProductDetailCardView({
                       const isFabric = ['fabric', 'kumaş'].includes(name.toLowerCase());
                       const photo = isFabric ? fabricPhotoUrl(value) : null;
                       return (
-                        <span key={name} className={photo ? classes.fabric_fact : undefined}>
-                          <b>{translateAttributeName(name)}</b>
+                        <React.Fragment key={name}>
+                        <b>{translateAttributeName(name)}</b>
+                        <span className={`${classes.fact_value} ${photo ? classes.fabric_fact : ''}`}>
                           {photo && (
                             <span className={classes.fabric_fact_swatch} style={{ backgroundImage: `url(${photo})` }} aria-hidden="true" />
                           )}
@@ -1551,6 +1562,7 @@ function ProductDetailCardView({
                             <span className={classes.fabric_preview} style={{ backgroundImage: `url(${photo})` }} aria-hidden="true" />
                           )}
                         </span>
+                        </React.Fragment>
                       );
                     })}
                   </li>

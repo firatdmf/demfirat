@@ -11,8 +11,6 @@ interface ImageZoomProps {
 }
 
 export default function ImageZoom({ src, alt, onLoad }: ImageZoomProps) {
-    const [isZoomed, setIsZoomed] = useState(false);
-    const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 50 });
     const imageWrapperRef = useRef<HTMLDivElement>(null);
 
     // Crossfade: keep previous image visible until new one loads
@@ -45,37 +43,34 @@ export default function ImageZoom({ src, alt, onLoad }: ImageZoomProps) {
         onLoad?.();
     };
 
-    const toggleZoom = () => {
-        if (window.innerWidth >= 1024) {
-            setIsZoomed(!isZoomed);
-        }
-    };
+    // Hover zoom, as on large shop sites: a lens follows the pointer over
+    // the photo and a pane beside it shows that part magnified. Only where
+    // there is a mouse and room for the pane beside the photo.
+    const ZOOM = 2.5;
+    const LENS = 1 / ZOOM; // the lens covers this fraction of each side
+    const [lens, setLens] = useState<{ x: number; y: number } | null>(null);
+
+    const canZoom = () =>
+        typeof window !== 'undefined' &&
+        window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)').matches;
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-        if (!isZoomed || !imageWrapperRef.current) return;
+        if (!imageWrapperRef.current || !canZoom()) return;
         const rect = imageWrapperRef.current.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        setZoomPosition({
-            x: Math.max(0, Math.min(100, x)),
-            y: Math.max(0, Math.min(100, y))
-        });
+        const px = (e.clientX - rect.left) / rect.width;
+        const py = (e.clientY - rect.top) / rect.height;
+        // Lens top-left corner, kept inside the photo
+        const clamp = (v: number) => Math.max(0, Math.min(1 - LENS, v - LENS / 2));
+        setLens({ x: clamp(px), y: clamp(py) });
     };
 
-    const handleMouseLeave = () => {
-        if (isZoomed) setIsZoomed(false);
-    };
-
-    const zoomStyle = {
-        transformOrigin: isZoomed ? `${zoomPosition.x}% ${zoomPosition.y}%` : '50% 50%',
-        transform: isZoomed ? 'scale(2.5)' : 'scale(1)',
-    };
+    const handleMouseLeave = () => setLens(null);
 
     return (
+        <div className={styles.zoomContainer}>
             <div
                 ref={imageWrapperRef}
-                className={`${styles.imageWrapper} ${isZoomed ? styles.zoomedIn : styles.zoomedOut}`}
-                onClick={toggleZoom}
+                className={`${styles.imageWrapper} ${lens ? styles.zooming : ''}`}
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
             >
@@ -90,7 +85,6 @@ export default function ImageZoom({ src, alt, onLoad }: ImageZoomProps) {
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 640px"
                     priority
-                    style={zoomStyle}
                 />
                 {/* Next image loading on top - hidden until loaded, then replaces current */}
                 {nextSrc && nextSrc !== displayedSrc && (
@@ -105,12 +99,35 @@ export default function ImageZoom({ src, alt, onLoad }: ImageZoomProps) {
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 640px"
                         priority
                         style={{
-                            ...zoomStyle,
                             opacity: nextReady ? 1 : 0,
                             transition: 'opacity 0.15s ease',
                         }}
                     />
                 )}
+                {lens && (
+                    <span
+                        className={styles.lens}
+                        style={{
+                            left: `${lens.x * 100}%`,
+                            top: `${lens.y * 100}%`,
+                            width: `${LENS * 100}%`,
+                            height: `${LENS * 100}%`,
+                        }}
+                        aria-hidden="true"
+                    />
+                )}
             </div>
+            {lens && (
+                <div
+                    className={styles.zoomPane}
+                    style={{
+                        backgroundImage: `url(${displayedSrc})`,
+                        backgroundSize: `${ZOOM * 100}% ${ZOOM * 100}%`,
+                        backgroundPosition: `${(lens.x / (1 - LENS)) * 100}% ${(lens.y / (1 - LENS)) * 100}%`,
+                    }}
+                    aria-hidden="true"
+                />
+            )}
+        </div>
     );
 }
