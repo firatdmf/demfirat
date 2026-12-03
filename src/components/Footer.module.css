@@ -197,18 +197,24 @@
   border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 
+/* Three columns with equal outer sides, so the copyright sits in the
+   true centre of the page: (empty) | © DEMFIRAT | certificates */
 .bottomContent {
   padding: 1.25rem 2rem;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: '. copyright certs';
   align-items: center;
-  justify-content: space-between;
   gap: 1.5rem;
-  flex-wrap: wrap;
 }
 
 .bottomContent .copyright {
-  flex: 1;
-  text-align: center;
+  grid-area: copyright;
+}
+
+.bottomContent .certRow {
+  grid-area: certs;
+  justify-self: end;
 }
 
 .copyright {
@@ -219,14 +225,6 @@
   color: rgba(0, 0, 0, 0.45);
   margin: 0;
   text-align: center;
-}
-
-.etbisImage {
-  height: 36px !important;
-  width: auto !important;
-  opacity: 0.7;
-  border-radius: 4px;
-  flex-shrink: 0;
 }
 
 .certRow {
@@ -316,15 +314,17 @@
     font-size: 0.82rem;
   }
 
+  /* Stacked and centred: certificates, then copyright */
   .bottomContent {
     padding: 1.25rem 1.5rem;
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: 1fr;
+    grid-template-areas: 'certs' 'copyright';
+    justify-items: center;
     gap: 1rem;
   }
 
-  .copyright {
-    width: 100%;
+  .bottomContent .certRow {
+    justify-self: center;
   }
 }
 
@@ -340,10 +340,6 @@
 
   .columnTitle {
     margin-bottom: 1rem;
-  }
-
-  .etbisImage {
-    height: 36px !important;
   }
 
   .bottomLeft {

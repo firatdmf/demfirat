@@ -2,7 +2,6 @@
 import { memo, useState } from "react";
 import classes from "@/components/Footer.module.css";
 import Link from "next/link";
-import Image from "next/image";
 import { FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
 
 interface FooterProps {
@@ -202,14 +201,6 @@ function Footer({ StayConnected, OurStory, ContactUs, AllRightsReserved, locale 
       {/* Bottom Bar */}
       <div className={classes.bottomBar}>
         <div className={classes.bottomContent}>
-          <Image
-            src="/image/etbis.jpg"
-            alt="ETBİS'e Kayıtlıdır"
-            width={48}
-            height={48}
-            style={{ objectFit: 'contain' }}
-            className={classes.etbisImage}
-          />
           <div className={classes.certRow}>
             <span>ISO 9001</span>
             <span>NFPA 701</span>
