@@ -124,7 +124,7 @@
 }
 .ProductDetailCardPage .product-rating span {
   font-weight: 600;
-  color: #252525;
+  color: var(--text-dark);
 }
 .ProductDetailCardPage .product-price {
   margin: 1rem 0;

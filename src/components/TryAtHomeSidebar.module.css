@@ -158,7 +158,7 @@
 .productPreview span {
     font-family: 'Montserrat', sans-serif;
     font-size: 0.85rem;
-    color: #333;
+    color: var(--text-dark);
     font-weight: 500;
 }
 

@@ -4,7 +4,7 @@
     padding: 2rem;
     font-family: var(--font-body, 'Montserrat', sans-serif);
     line-height: 1.8;
-    color: #333;
+    color: var(--text-dark);
     text-align: left;
     /* Ensure all text inside is left-aligned to fix the previous centering bug */
 }
@@ -41,7 +41,7 @@
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
     font-size: 1.8rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--text-dark);
     margin-bottom: 1.2rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid #eaeaea;
@@ -106,7 +106,7 @@
 }
 
 .deliveryBox h3 {
-    color: #1a1a1a;
+    color: var(--text-dark);
     margin-top: 0;
     margin-bottom: 0.5rem;
     font-size: 1.2rem;
@@ -137,7 +137,7 @@
 .important p:first-child {
     font-size: 1.5rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--text-dark);
     margin-bottom: 0.5rem;
     font-family: var(--font-heading, 'Cormorant Garamond', serif);
 }
@@ -276,7 +276,7 @@
 .simpleLayout .section h2 {
     border-bottom: none;
     font-size: 1.1rem;
-    color: #1a1a1a;
+    color: var(--text-dark);
     margin-bottom: 1rem;
     padding-bottom: 0;
     font-weight: 600;
@@ -286,7 +286,7 @@
 
 .simpleLayout .section h3 {
     font-size: 1rem;
-    color: #1a1a1a;
+    color: var(--text-dark);
     margin-top: 1.5rem;
     margin-bottom: 0.5rem;
     font-weight: 600;
@@ -345,7 +345,7 @@
 
 .simpleLayout .deliveryTime {
     font-size: 1rem;
-    color: #333;
+    color: var(--text-dark);
     margin: 0 0 0.5rem 0;
     font-weight: 600;
 }
@@ -361,7 +361,7 @@
 
 .simpleLayout .timeline li::before {
     font-size: 1rem;
-    color: #333;
+    color: var(--text-dark);
     top: 0;
 }
 

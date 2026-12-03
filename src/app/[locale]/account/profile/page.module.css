@@ -25,7 +25,7 @@
   gap: 1.5rem;
   position: relative;
   z-index: 10;
-  color: #333;
+  color: var(--text-dark);
 }
 
 .spinner {
@@ -204,7 +204,7 @@
 .userInfo h1 {
   font-size: 1.75rem;
   font-weight: 700;
-  color: #2d2d2d;
+  color: var(--text-dark);
   margin: 0 0 0.25rem;
   letter-spacing: -0.5px;
 }
@@ -328,7 +328,7 @@
 .cardTitle h3 {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #2d2d2d;
+  color: var(--text-dark);
   margin: 0;
 }
 
@@ -365,7 +365,7 @@
   background: #fafaf9;
   border: 1px solid color-mix(in srgb, var(--gold) 20%, transparent);
   border-radius: 12px;
-  color: #333;
+  color: var(--text-dark);
   font-size: 1rem;
   min-height: 48px;
   display: flex;
@@ -401,7 +401,7 @@
   background: white;
   border: 2px solid color-mix(in srgb, var(--gold) 25%, transparent);
   border-radius: 12px;
-  color: #333;
+  color: var(--text-dark);
   font-size: 1rem;
   font-family: inherit;
   transition: all 0.3s ease;
@@ -545,7 +545,7 @@
 .addressHeader h4 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #2d2d2d;
+  color: var(--text-dark);
   margin: 0;
 }
 
@@ -713,7 +713,7 @@
 
 .toastText {
   flex: 1;
-  color: #2d2d2d;
+  color: var(--text-dark);
   margin-bottom: 1.5rem;
 }
 
@@ -740,7 +740,7 @@
 .addressHeader h4 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #2d2d2d;
+  color: var(--text-dark);
   margin: 0;
 }
 
@@ -908,7 +908,7 @@
 
 .toastText {
   flex: 1;
-  color: #2d2d2d;
+  color: var(--text-dark);
   margin-bottom: 1.5rem;
 }
 
@@ -935,7 +935,7 @@
 .addressHeader h4 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #2d2d2d;
+  color: var(--text-dark);
   margin: 0;
 }
 
@@ -1103,7 +1103,7 @@
 
 .toastText {
   flex: 1;
-  color: #2d2d2d;
+  color: var(--text-dark);
   margin-bottom: 1.5rem;
 }
 
@@ -1130,7 +1130,7 @@
 .addressHeader h4 {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #2d2d2d;
+  color: var(--text-dark);
   margin: 0;
 }
 
@@ -1298,7 +1298,7 @@
 
 .toastText {
   flex: 1;
-  color: #2d2d2d;
+  color: var(--text-dark);
   font-weight: 500;
   font-size: 0.95rem;
 }
@@ -1655,7 +1655,7 @@
 .orderTotal {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #2d2d2d;
+  color: var(--text-dark);
 }
 
 .trackingInfo {
@@ -1731,7 +1731,7 @@
   margin: 0;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #2d2d2d;
+  color: var(--text-dark);
 }
 
 .closeBtn {
@@ -1857,7 +1857,7 @@
 .productTitle {
   display: block;
   font-weight: 500;
-  color: #2d2d2d;
+  color: var(--text-dark);
   font-size: 0.9rem;
   white-space: nowrap;
   overflow: hidden;
@@ -1903,13 +1903,13 @@
 .addressBox strong {
   display: block;
   margin-bottom: 0.5rem;
-  color: #2d2d2d;
+  color: var(--text-dark);
 }
 
 .totalPrice {
   font-size: 1.15rem !important;
   font-weight: 700 !important;
-  color: #2d2d2d !important;
+  color: var(--text-dark) !important;
   margin-top: 0.5rem !important;
 }
 
@@ -2018,7 +2018,7 @@
 .settingsTitle {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #333;
+  color: var(--text-dark);
   display: flex;
   align-items: center;
   gap: 0.75rem;

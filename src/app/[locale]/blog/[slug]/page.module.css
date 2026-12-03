@@ -64,7 +64,7 @@
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.01em;
-    color: #1a1a1a;
+    color: var(--text-dark);
     text-wrap: balance;
 }
 
@@ -118,7 +118,7 @@
     font-size: 1.4rem;
     font-weight: 600;
     line-height: 1.3;
-    color: #1a1a1a;
+    color: var(--text-dark);
     text-wrap: balance;
 }
 
@@ -182,7 +182,7 @@
     background: color-mix(in srgb, var(--gold) 28%, transparent);
     font-size: 0.875rem;
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--text-dark);
 }
 
 .subscribeInput {
@@ -194,7 +194,7 @@
     font-family: inherit;
     font-size: 0.875rem;
     text-align: center;
-    color: #1a1a1a;
+    color: var(--text-dark);
 }
 
 .subscribeInput:focus {
@@ -235,7 +235,7 @@
 .subscribeDone {
     margin: 0;
     font-size: 0.875rem;
-    color: #1a1a1a;
+    color: var(--text-dark);
 }
 
 .subscribeError {
@@ -249,7 +249,7 @@
     font-family: var(--font-blog-body, 'Lora', Georgia, serif);
     font-size: 1.125rem;
     line-height: 1.7;
-    color: #2e2e2e;
+    color: var(--text-dark);
 }
 
 .content p {
@@ -263,7 +263,7 @@
     font-family: var(--font-blog-heading, 'Lora', Georgia, serif);
     font-weight: 600;
     line-height: 1.3;
-    color: #1a1a1a;
+    color: var(--text-dark);
 }
 
 .content h1,
@@ -284,7 +284,7 @@
 
 .content strong {
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--text-dark);
 }
 
 .content a {
@@ -363,12 +363,12 @@
     font-size: 1.3rem;
     font-style: italic;
     line-height: 1.5;
-    color: #1a1a1a;
+    color: var(--text-dark);
 }
 
 .content :global(.brand) {
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--text-dark);
 }
 
 .content hr {
@@ -421,7 +421,7 @@
 
 .content th {
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--text-dark);
 }
 
 .content thead th {
@@ -435,7 +435,7 @@
 /* A table written without a header row: its first row stands in for one. */
 .content table:not(:has(thead)) tr:first-child td {
     font-weight: 600;
-    color: #1a1a1a;
+    color: var(--text-dark);
 }
 
 /* The column a post wants to draw the eye to. */
@@ -444,7 +444,7 @@
 }
 
 .content thead :global(.ours) {
-    color: #1a1a1a;
+    color: var(--text-dark);
 }
 
 /* No room for a side column: the subscribe box follows the article. */

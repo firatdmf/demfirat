@@ -100,12 +100,12 @@ function UnsubscribeContent() {
 
                 {status === 'confirm' && (
                     <>
-                        <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: '#1a1a1a', marginBottom: '0.75rem' }}>
+                        <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: 'var(--text-dark)', marginBottom: '0.75rem' }}>
                             {text.confirmTitle[lang]}
                         </h2>
                         <p style={{ color: '#888', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
                             {text.confirmText[lang]}<br />
-                            <strong style={{ color: '#1a1a1a', wordBreak: 'break-all' }}>{email}</strong>
+                            <strong style={{ color: 'var(--text-dark)', wordBreak: 'break-all' }}>{email}</strong>
                         </p>
                         <button type="button" onClick={unsubscribe} style={{
                             padding: '0.8rem 2rem',
@@ -136,7 +136,7 @@ function UnsubscribeContent() {
                         }}>
                             &#10003;
                         </div>
-                        <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: '#1a1a1a', marginBottom: '0.75rem' }}>
+                        <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: 'var(--text-dark)', marginBottom: '0.75rem' }}>
                             {text.doneTitle[lang]}
                         </h2>
                         <p style={{ color: '#888', fontSize: '0.9rem', lineHeight: 1.6 }}>

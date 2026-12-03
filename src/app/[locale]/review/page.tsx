@@ -172,7 +172,7 @@ function ReviewForm() {
                         <div style={{ width: 60, height: 60, background: '#27ae60', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
                             <span style={{ color: 'white', fontSize: 28 }}>✓</span>
                         </div>
-                        <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: '#1a1a1a', marginBottom: 8 }}>
+                        <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: 'var(--text-dark)', marginBottom: 8 }}>
                             {t.successTitle}
                         </h2>
                         <p style={{ color: '#888', fontSize: '0.9rem', lineHeight: 1.6 }}>
@@ -351,7 +351,7 @@ const styles: Record<string, React.CSSProperties> = {
     container: { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f5f2ec', padding: '2rem 1rem' },
     card: { background: 'white', borderRadius: 16, padding: '2.5rem 2rem', maxWidth: 520, width: '100%', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' },
     logo: { fontFamily: "'Jost', 'Montserrat', sans-serif", fontSize: 26, fontWeight: 500, color: 'var(--brand-dark)', letterSpacing: 2, textAlign: 'center', marginBottom: 24 },
-    title: { fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', fontWeight: 700, color: '#1a1a1a', textAlign: 'center', margin: '0 0 4px' },
+    title: { fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center', margin: '0 0 4px' },
     subtitle: { fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', color: '#888', textAlign: 'center', margin: '0 0 24px' },
     form: { display: 'flex', flexDirection: 'column', gap: 0 },
     row: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 },
@@ -363,7 +363,7 @@ const styles: Record<string, React.CSSProperties> = {
     homeBtn: { display: 'inline-block', marginTop: 20, padding: '0.75rem 2rem', background: 'linear-gradient(135deg, var(--gold), var(--bronze))', color: 'white', textDecoration: 'none', borderRadius: 30, fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', fontWeight: 600 },
     productPreview: { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, padding: '20px 16px', background: 'var(--ivory)', borderRadius: 12, marginBottom: 20, textAlign: 'center' },
     productImage: { width: 160, height: 160, objectFit: 'cover', borderRadius: 12, flexShrink: 0 },
-    productTitle: { fontFamily: "'Montserrat', sans-serif", fontSize: '0.95rem', fontWeight: 600, color: '#333', lineHeight: 1.4, textAlign: 'center' },
+    productTitle: { fontFamily: "'Montserrat', sans-serif", fontSize: '0.95rem', fontWeight: 600, color: 'var(--text-dark)', lineHeight: 1.4, textAlign: 'center' },
 };
 
 export default function ReviewPage() {

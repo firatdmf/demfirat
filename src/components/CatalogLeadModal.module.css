@@ -52,7 +52,7 @@
 }
 
 .closeButton:hover {
-    color: #333;
+    color: var(--text-dark);
     background: #f5f5f5;
 }
 

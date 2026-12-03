@@ -6,7 +6,7 @@
 .title {
     font-size: 1.125rem;
     font-weight: 600;
-    color: #111;
+    color: var(--text-dark);
     margin-bottom: 1rem;
     padding-bottom: 0.75rem;
     border-bottom: 1px solid #eee;
@@ -36,7 +36,7 @@
 .averageNumber {
     font-size: 1.75rem;
     font-weight: 700;
-    color: #111;
+    color: var(--text-dark);
 }
 
 .starsContainer {
@@ -51,7 +51,7 @@
 
 /* Stars */
 .filledStar {
-    color: #111 !important;
+    color: var(--text-dark) !important;
     font-size: 1rem !important;
 }
 
@@ -234,7 +234,7 @@
     align-items: center;
     gap: 0.5rem;
     font-weight: 500;
-    color: #111;
+    color: var(--text-dark);
     font-size: 0.875rem;
 }
 

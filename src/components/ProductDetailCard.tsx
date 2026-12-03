@@ -2147,7 +2147,7 @@ function ProductDetailCardView({
               <div className={`${classes.accordionPanel} ${activeTab === 'delivery' ? classes.accordionPanelOpen : ''}`}>
                 <div className={classes.accordionContent}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1rem' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', color: '#333', fontWeight: 600 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--text-dark)', fontWeight: 600 }}>
                       <span>🇹🇷</span>
                       <span>{locale === 'tr' ? 'Türkiye\'den gönderilir' : locale === 'ru' ? 'Отправляется из Турции' : locale === 'pl' ? 'Wysyłka z Turcji' : 'Ships From Turkey'}</span>
                     </div>

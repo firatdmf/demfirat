@@ -58,7 +58,7 @@
     border-radius: 50%;
     background: white;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-    color: #1a1a1a;
+    color: var(--text-dark);
     font: 600 15px/40px var(--font-body, 'Montserrat', sans-serif);
     text-align: center;
 }

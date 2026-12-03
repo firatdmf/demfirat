@@ -1,7 +1,7 @@
 /* Footer Container */
 .footer {
   background: rgb(250, 245, 235);
-  color: #3a3a3a;
+  color: var(--text-dark);
   font-family: var(--font-body, 'Montserrat', sans-serif);
 }
 
@@ -27,7 +27,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.85rem;
   font-weight: 800;
-  color: #111;
+  color: var(--text-dark);
   margin: 0 0 1.25rem 0;
   padding-bottom: 0;
   border-bottom: none;
@@ -128,7 +128,7 @@
   background: white;
   border: 1.5px solid rgba(0, 0, 0, 0.15);
   border-radius: 30px;
-  color: #3a3a3a;
+  color: var(--text-dark);
   font-family: inherit;
   font-size: 0.85rem;
   outline: none;

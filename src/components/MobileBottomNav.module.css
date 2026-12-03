@@ -43,7 +43,7 @@
 }
 
 .navItem:hover {
-    color: #333;
+    color: var(--text-dark);
     background: rgba(0, 0, 0, 0.03);
 }
 
@@ -172,7 +172,7 @@
 .submenuHeader span {
     font-size: 18px;
     font-weight: 600;
-    color: #333;
+    color: var(--text-dark);
 }
 
 .closeButton {
@@ -204,7 +204,7 @@
     display: flex;
     align-items: center;
     padding: 15px;
-    color: #333;
+    color: var(--text-dark);
     text-decoration: none;
     font-size: 15px;
     font-weight: 500;

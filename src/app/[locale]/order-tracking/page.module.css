@@ -135,7 +135,7 @@
 
 .orderInfo h2 {
     font-size: 1.25rem;
-    color: #1a1a1a;
+    color: var(--text-dark);
     margin: 0 0 0.25rem 0;
 }
 
@@ -192,7 +192,7 @@
 
 .timelineSection h3 {
     font-size: 1rem;
-    color: #333;
+    color: var(--text-dark);
     margin: 0 0 1.5rem 0;
 }
 
@@ -242,7 +242,7 @@
 
 .timelineItem.completed .timelineLabel,
 .timelineItem.current .timelineLabel {
-    color: #333;
+    color: var(--text-dark);
     font-weight: 500;
 }
 
@@ -268,7 +268,7 @@
 
 .trackingSection h3 {
     font-size: 1rem;
-    color: #333;
+    color: var(--text-dark);
     margin: 0 0 1rem 0;
 }
 
@@ -295,7 +295,7 @@
 }
 
 .trackingValue {
-    color: #1a1a1a;
+    color: var(--text-dark);
     font-weight: 500;
     font-size: 0.875rem;
 }
@@ -308,7 +308,7 @@
 
 .itemsSection h3 {
     font-size: 1rem;
-    color: #333;
+    color: var(--text-dark);
     margin: 0 0 1rem 0;
 }
 
@@ -329,7 +329,7 @@
 
 .itemInfo h4 {
     font-size: 0.95rem;
-    color: #1a1a1a;
+    color: var(--text-dark);
     margin: 0 0 0.25rem 0;
 }
 
@@ -354,7 +354,7 @@
 
 .addressSection h3 {
     font-size: 1rem;
-    color: #333;
+    color: var(--text-dark);
     margin: 0 0 1rem 0;
 }
 
@@ -366,7 +366,7 @@
 
 .addressCard p {
     margin: 0 0 0.5rem 0;
-    color: #333;
+    color: var(--text-dark);
     font-size: 0.9rem;
 }
 
@@ -390,7 +390,7 @@
 .totalAmount {
     font-size: 1.3rem;
     font-weight: 700;
-    color: #1a1a1a;
+    color: var(--text-dark);
 }
 
 /* Responsive */

@@ -70,7 +70,7 @@
 
 .closeButton:hover {
     background: #e0e0e0;
-    color: #333;
+    color: var(--text-dark);
     transform: scale(1.1);
 }
 
