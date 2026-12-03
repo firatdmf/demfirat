@@ -103,7 +103,7 @@ function UnsubscribeContent() {
                         <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: 'var(--text-dark)', marginBottom: '0.75rem' }}>
                             {text.confirmTitle[lang]}
                         </h2>
-                        <p style={{ color: '#888', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>
                             {text.confirmText[lang]}<br />
                             <strong style={{ color: 'var(--text-dark)', wordBreak: 'break-all' }}>{email}</strong>
                         </p>
@@ -124,7 +124,7 @@ function UnsubscribeContent() {
                 )}
 
                 {status === 'loading' && (
-                    <p style={{ color: '#666', fontSize: '1rem' }}>{text.working[lang]}</p>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>{text.working[lang]}</p>
                 )}
 
                 {status === 'success' && (
@@ -139,7 +139,7 @@ function UnsubscribeContent() {
                         <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: 'var(--text-dark)', marginBottom: '0.75rem' }}>
                             {text.doneTitle[lang]}
                         </h2>
-                        <p style={{ color: '#888', fontSize: '0.9rem', lineHeight: 1.6 }}>
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6 }}>
                             {text.doneText[lang]}
                         </p>
                     </>
@@ -150,14 +150,14 @@ function UnsubscribeContent() {
                         <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: '#e74c3c', marginBottom: '0.75rem' }}>
                             {text.errorTitle[lang]}
                         </h2>
-                        <p style={{ color: '#888', fontSize: '0.9rem' }}>
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                             {text.errorText[lang]}
                         </p>
                     </>
                 )}
 
                 {status === 'no-email' && (
-                    <p style={{ color: '#888', fontSize: '0.9rem' }}>{text.badLink[lang]}</p>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{text.badLink[lang]}</p>
                 )}
 
                 <Link href={lang === 'en' ? '/' : `/${lang}`} style={{

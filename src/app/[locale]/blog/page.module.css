@@ -114,7 +114,7 @@
 .date {
     font-family: var(--font-blog-body, 'Lora', Georgia, serif);
     font-size: var(--blog-small);
-    color: #888;
+    color: var(--text-muted);
     margin-bottom: 0.5rem;
 }
 
@@ -130,7 +130,7 @@
 .cardContent p {
     font-family: var(--font-blog-body, 'Lora', Georgia, serif);
     font-size: var(--blog-small);
-    color: #666;
+    color: var(--text-muted);
     line-height: 1.6;
     margin: 0 0 1rem 0;
     flex: 1;

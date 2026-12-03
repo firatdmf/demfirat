@@ -36,7 +36,7 @@
 }
 
 .searchIcon {
-    color: #999;
+    color: var(--text-muted);
     font-size: 1rem;
     margin-right: 1rem;
 }
@@ -111,7 +111,7 @@
 
 .contactSubtitle {
     font-size: 0.9rem;
-    color: #666;
+    color: var(--text-muted);
     margin: 0 0 1.5rem;
 }
 
@@ -262,7 +262,7 @@
 }
 
 .categoryArrow {
-    color: #999;
+    color: var(--text-muted);
     font-size: 0.875rem;
     transition: transform 0.2s ease;
 }
@@ -305,7 +305,7 @@
 }
 
 .faqArrow {
-    color: #999;
+    color: var(--text-muted);
     font-size: 0.75rem;
     flex-shrink: 0;
     margin-left: 1rem;
@@ -314,7 +314,7 @@
 .faqAnswer {
     padding: 0 1.5rem 1.25rem 5rem;
     font-size: 0.9rem;
-    color: #666;
+    color: var(--text-muted);
     line-height: 1.7;
     animation: slideDown 0.2s ease;
 }

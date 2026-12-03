@@ -49,7 +49,7 @@
 .clearButton {
     background: none;
     border: none;
-    color: #999;
+    color: var(--text-muted);
     cursor: pointer;
     padding: 0.5rem;
     display: flex;

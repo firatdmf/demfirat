@@ -150,7 +150,7 @@ function ReviewForm() {
         return (
             <div style={styles.container}>
                 <div style={styles.card}>
-                    <p style={{ color: '#888', textAlign: 'center' as const }}>{t.invalidLink}</p>
+                    <p style={{ color: 'var(--text-muted)', textAlign: 'center' as const }}>{t.invalidLink}</p>
                 </div>
             </div>
         );
@@ -175,7 +175,7 @@ function ReviewForm() {
                         <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: 'var(--text-dark)', marginBottom: 8 }}>
                             {t.successTitle}
                         </h2>
-                        <p style={{ color: '#888', fontSize: '0.9rem', lineHeight: 1.6 }}>
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: 1.6 }}>
                             {t.successDesc}
                         </p>
                         <Link href={`/${locale}`} style={styles.homeBtn}>{t.backHome}</Link>
@@ -238,7 +238,7 @@ function ReviewForm() {
                             onChange={e => setHideName(e.target.checked)}
                             style={{ accentColor: 'var(--gold)', width: 16, height: 16 }}
                         />
-                        <span style={{ fontSize: '0.82rem', color: '#666' }}>
+                        <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                             {t.hideName}
                         </span>
                     </label>
@@ -352,7 +352,7 @@ const styles: Record<string, React.CSSProperties> = {
     card: { background: 'white', borderRadius: 16, padding: '2.5rem 2rem', maxWidth: 520, width: '100%', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' },
     logo: { fontFamily: "'Jost', 'Montserrat', sans-serif", fontSize: 26, fontWeight: 500, color: 'var(--brand-dark)', letterSpacing: 2, textAlign: 'center', marginBottom: 24 },
     title: { fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center', margin: '0 0 4px' },
-    subtitle: { fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', color: '#888', textAlign: 'center', margin: '0 0 24px' },
+    subtitle: { fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', color: 'var(--text-muted)', textAlign: 'center', margin: '0 0 24px' },
     form: { display: 'flex', flexDirection: 'column', gap: 0 },
     row: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 },
     field: { marginBottom: 16 },

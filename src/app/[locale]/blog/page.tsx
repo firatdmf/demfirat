@@ -102,7 +102,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
             <section className={classes.blogSection}>
                 <div className={classes.container}>
                     {blogPosts.length === 0 ? (
-                        <p style={{ textAlign: 'center', padding: '3rem', color: '#666' }}>
+                        <p style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-muted)' }}>
                             {t.noPosts[lang]}
                         </p>
                     ) : (

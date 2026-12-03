@@ -42,7 +42,7 @@
     background: none;
     border: none;
     font-size: 1.5rem;
-    color: #999;
+    color: var(--text-muted);
     cursor: pointer;
     width: 32px;
     height: 32px;
@@ -72,7 +72,7 @@
 }
 
 .header p {
-    color: #888;
+    color: var(--text-muted);
     font-size: 0.88rem;
     margin: 0;
     font-family: 'Montserrat', sans-serif;
@@ -169,7 +169,7 @@
 .optionContent p {
     font-size: 0.75rem;
     margin: 0;
-    color: #888;
+    color: var(--text-muted);
 }
 
 .arrowIcon {
@@ -189,7 +189,7 @@
     text-align: center;
     font-size: 0.8rem;
     font-style: italic;
-    color: #888;
+    color: var(--text-muted);
     background: var(--ivory);
     border-radius: 12px;
     font-family: 'Montserrat', sans-serif;

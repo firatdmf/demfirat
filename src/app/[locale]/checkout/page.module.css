@@ -1222,7 +1222,7 @@ select.input:disabled {
 .loadingSpinner p {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.9rem;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .freePrice {

@@ -93,7 +93,7 @@
   cursor: pointer;
   transition: all 0.2s;
   font-size: 0.9rem;
-  color: #555;
+  color: var(--text-muted);
 }
 
 .optionBtn:hover {

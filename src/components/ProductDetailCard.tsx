@@ -1564,13 +1564,13 @@ function ProductDetailCardView({
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
                         <label style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
                           {['en', 'width', 'genişlik'].includes(attribute.name?.toLowerCase() || '') ? (
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, color: '#666' }}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, color: 'var(--text-muted)' }}>
                               <line x1="2" y1="12" x2="22" y2="12"></line>
                               <polygon points="6,8 2,12 6,16"></polygon>
                               <polygon points="18,8 22,12 18,16"></polygon>
                             </svg>
                           ) : ['boy', 'height', 'yükseklik', 'uzunluk'].includes(attribute.name?.toLowerCase() || '') ? (
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, color: '#666' }}>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, color: 'var(--text-muted)' }}>
                               <line x1="12" y1="2" x2="12" y2="22"></line>
                               <polygon points="8,6 12,2 16,6"></polygon>
                               <polygon points="8,18 12,22 16,18"></polygon>
@@ -2354,7 +2354,7 @@ function ProductDetailCardView({
 
             if (rows.length === 0) {
               return (
-                <p style={{ color: '#888', fontFamily: "'Montserrat', sans-serif", fontSize: '0.9rem' }}>
+                <p style={{ color: 'var(--text-muted)', fontFamily: "'Montserrat', sans-serif", fontSize: '0.9rem' }}>
                   {locale === 'tr' ? 'Bu ürün için ölçü bilgisi henüz eklenmemiştir.' : 'Size information is not yet available for this product.'}
                 </p>
               );

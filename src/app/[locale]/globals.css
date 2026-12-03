@@ -13,6 +13,8 @@
   --light-gray: #e0dcd2;
   --dark-gray: #4a4a4a;
   --text-dark: #2c2c2c;
+  /* Secondary text: captions, dates, labels, hints. */
+  --text-muted: #666666;
   --gold: #c9a961;
   --bronze: #b8956a;
   --white: #ffffff;

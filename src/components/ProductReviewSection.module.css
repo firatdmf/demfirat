@@ -15,7 +15,7 @@
 .loading {
     text-align: center;
     padding: 1.5rem;
-    color: #999;
+    color: var(--text-muted);
     font-size: 0.875rem;
 }
 
@@ -45,7 +45,7 @@
 }
 
 .ratingCount {
-    color: #666;
+    color: var(--text-muted);
     font-size: 0.8rem;
 }
 
@@ -80,7 +80,7 @@
     padding: 0.625rem 0.875rem;
     background: #f5f5f5;
     border-radius: 4px;
-    color: #666;
+    color: var(--text-muted);
     font-size: 0.8rem;
 }
 
@@ -110,7 +110,7 @@
 .ratingInput label {
     font-size: 0.75rem;
     font-weight: 500;
-    color: #666;
+    color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -136,7 +136,7 @@
 .commentInput label {
     font-size: 0.75rem;
     font-weight: 500;
-    color: #666;
+    color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -209,7 +209,7 @@
 
 .noReviews {
     padding: 2rem 0;
-    color: #999;
+    color: var(--text-muted);
     font-size: 0.875rem;
 }
 
@@ -239,7 +239,7 @@
 }
 
 .userIcon {
-    color: #999;
+    color: var(--text-muted);
     font-size: 0.875rem;
 }
 
@@ -262,7 +262,7 @@
 
 .reviewDate {
     font-size: 0.7rem;
-    color: #999;
+    color: var(--text-muted);
 }
 
 /* Responsive */

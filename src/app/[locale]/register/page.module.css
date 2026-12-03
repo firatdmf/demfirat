@@ -69,7 +69,7 @@
 
 .subtitle {
   font-size: 15px;
-  color: #666666;
+  color: var(--text-muted);
   margin: 0;
   font-weight: 400;
 }
@@ -135,7 +135,7 @@
   align-items: center;
   text-align: center;
   margin: 24px 0;
-  color: #999;
+  color: var(--text-muted);
   font-size: 13px;
   font-weight: 500;
 }
@@ -185,7 +185,7 @@
 .inputIcon {
   position: absolute;
   left: 16px;
-  color: #999;
+  color: var(--text-muted);
   font-size: 18px;
   pointer-events: none;
   transition: color 0.2s ease;
@@ -229,7 +229,7 @@
   right: 16px;
   background: none;
   border: none;
-  color: #999;
+  color: var(--text-muted);
   cursor: pointer;
   padding: 8px;
   display: flex;
@@ -284,7 +284,7 @@
 
 .loginLink {
   margin: 0 0 16px 0;
-  color: #666;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -301,7 +301,7 @@
 }
 
 .backLink {
-  color: #666;
+  color: var(--text-muted);
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;

@@ -129,7 +129,7 @@ export default function EmbroideryClient({ locale, searchParams }: EmbroideryCli
           height: '50px',
           animation: 'spin 1s linear infinite'
         }}></div>
-        <p style={{ color: '#666', fontSize: '16px' }}>
+        <p style={{ color: 'var(--text-muted)', fontSize: '16px' }}>
           {locale === 'tr' ? 'Ürünler yükleniyor...' :
             locale === 'ru' ? 'Загрузка продуктов...' :
               locale === 'pl' ? 'Ładowanie produktów...' :

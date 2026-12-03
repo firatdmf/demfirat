@@ -1046,7 +1046,7 @@
 }
 
 .priceDash {
-  color: #999;
+  color: var(--text-muted);
   font-weight: 500;
   flex-shrink: 0;
 }
@@ -1086,7 +1086,7 @@
   border: none;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.8rem;
-  color: #555;
+  color: var(--text-muted);
   cursor: pointer;
   transition: color 0.2s ease;
   text-align: left;
@@ -1119,7 +1119,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.875rem;
   font-weight: 600;
-  color: #555;
+  color: var(--text-muted);
   text-decoration: none;
   background: #fff;
   border: 1.5px solid var(--light-gray);

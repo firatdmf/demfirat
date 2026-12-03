@@ -1851,7 +1851,7 @@ export default function ProfilePage() {
                       <option value="EUR">EUR (€)</option>
                     </select>
                     {settings.currency !== 'USD' && (
-                      <div className={classes.rateInfo} style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: '#666', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                      <div className={classes.rateInfo} style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                         <FaClock style={{ color: 'var(--gold)' }} />
                         <span>
                           1 USD = {

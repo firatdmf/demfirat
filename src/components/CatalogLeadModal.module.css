@@ -43,7 +43,7 @@
     background: none;
     border: none;
     font-size: 28px;
-    color: #999;
+    color: var(--text-muted);
     cursor: pointer;
     line-height: 1;
     padding: 4px 8px;
@@ -69,7 +69,7 @@
 }
 
 .header p {
-    color: #666;
+    color: var(--text-muted);
     font-size: 14px;
     line-height: 1.5;
     margin: 0;

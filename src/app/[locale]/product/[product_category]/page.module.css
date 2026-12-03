@@ -28,7 +28,7 @@
 
 .loadingText {
   font-size: 18px;
-  color: #666;
+  color: var(--text-muted);
   font-family: var(--font-body, 'Montserrat', sans-serif);
 }
 

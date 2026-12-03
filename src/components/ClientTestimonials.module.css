@@ -84,7 +84,7 @@
 .reviewDate {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.7rem;
-  color: #999;
+  color: var(--text-muted);
 }
 
 /* Responsive */

@@ -51,7 +51,7 @@
 
 .chevron {
   font-size: 0.75rem;
-  color: #555;
+  color: var(--text-muted);
   transition: transform 0.15s ease;
 }
 
@@ -115,7 +115,7 @@
 }
 
 .optionName {
-  color: #888;
+  color: var(--text-muted);
   overflow-wrap: anywhere;
 }
 

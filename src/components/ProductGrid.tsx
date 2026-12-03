@@ -1331,7 +1331,7 @@ function ProductGridView({ products, product_variants, product_variant_attribute
             <div style={{
               textAlign: 'center',
               padding: '40px',
-              color: '#666',
+              color: 'var(--text-muted)',
               fontSize: '16px'
             }}>
               {locale === 'tr' ? 'Tüm ürünler yüklendi' :
