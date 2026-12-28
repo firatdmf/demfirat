@@ -275,7 +275,7 @@ export default async function Home(props: PageProps<'/[locale]'>) {
       <div className="HomePage">
         <div>
           <HeroVideo
-            videoSrc="https://demfiratkarven.b-cdn.net/website-videos/new_hero.mp4"
+            videoSrc="https://demfiratkarven.b-cdn.net/Marketing/website-videos/new_hero.mp4"
             subtitle={locale === 'tr' ? 'Premium Tekstil Koleksiyonu' :
               locale === 'ru' ? 'Премиальная текстильная коллекция' :
                 locale === 'pl' ? 'Kolekcja Premium Tekstyliów' :

@@ -158,7 +158,7 @@ function About() {
       {/* Video Background Hero Section */}
       <section className={classes.hero}>
         <video autoPlay loop muted playsInline className={classes.heroVideo}>
-          <source src="https://demfiratkarven.b-cdn.net/website-videos/karven.mp4" type="video/mp4" />
+          <source src="https://demfiratkarven.b-cdn.net/Marketing/website-videos/karven.mp4" type="video/mp4" />
         </video>
         <div className={classes.heroOverlay}></div>
         <div className={classes.heroContent}>
