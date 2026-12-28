@@ -1466,18 +1466,6 @@ function ProductDetailCardView({
               </button>
             </div>
           </div>
-          {/* Additional info (small text under product name) */}
-          {(() => {
-            const extra = getLocalizedProductField(product, 'additional_info', locale);
-            if (!extra) return null;
-            return (
-              <div
-                className={classes.additionalInfo}
-                dangerouslySetInnerHTML={{ __html: extra }}
-              />
-            );
-          })()}
-
           {/* SKU under product name */}
           <div className={classes.skuCode}>
             {locale === 'tr' ? 'Ürün Kodu' :
