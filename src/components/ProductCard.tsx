@@ -19,7 +19,6 @@ import { useCurrency } from '@/contexts/CurrencyContext';
 import { getColorCode, isTwoToneColor, splitTwoToneColor } from '@/lib/colorMap';
 import { getLocalizedProductField, imageAltText } from '@/lib/productUtils';
 import { CUSTOM_CURTAIN_ENABLED } from '@/lib/featureFlags';
-import { isCategoryGroup } from '@/lib/productCategories';
 
 interface ProductCardProps {
   product: Product;
@@ -331,11 +330,10 @@ function ProductCard({ product, locale = 'en', variant_price, allVariantPrices, 
   const pathname = usePathname();
   const urlCategoryName = pathname.split("/").at(-1);
   const productOwnCategory = (product as any).product_category as string | undefined;
-  // Use product's own category when on a multi-category page (e.g. /product/curtain)
-  // so links go to the correct /product/<actualCategory>/<sku> path.
-  const actualCategory = isCategoryGroup(urlCategoryName)
-    ? (productOwnCategory || urlCategoryName)
-    : urlCategoryName;
+  // The product's own group when it carries one, so cards on a page of
+  // several groups (/product/curtain) or none (/collections/<slug>) link to
+  // /product/<its group>/<sku>; else the group the address names.
+  const actualCategory = productOwnCategory || urlCategoryName;
   let product_category_name = actualCategory;
   const isReadyMadeCurtain = pathname.includes('ready-made_curtain') || productOwnCategory === 'ready-made_curtain';
   const isFabricProduct = productOwnCategory === 'fabric' || pathname.includes('/product/fabric');
