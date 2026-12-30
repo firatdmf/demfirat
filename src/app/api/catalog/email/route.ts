@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
         const htmlContent = `
         <div style="font-family: 'Montserrat', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: ${BRAND.ivory};">
             <div style="text-align: center; margin-bottom: 30px;">
-                <img src="https://www.demfirat.com/logo/logo-dark.png" alt="Karven Home Collection" style="height: 60px;" />
+                <img src="https://www.demfirat.com/media/brand/demfirat-email-logo.png" alt="DEMFIRAT" width="131" height="60" style="width: 131px; height: 60px;" />
             </div>
             
             <div style="background: white; border-radius: 16px; padding: 40px; box-shadow: 0 4px 24px rgba(0,0,0,0.08);">
