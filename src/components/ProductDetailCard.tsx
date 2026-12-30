@@ -20,6 +20,7 @@ import { useCurrency } from '@/contexts/CurrencyContext';
 import ProductReviewsList from './ProductReviewsList';
 import SimilarProducts from './SimilarProducts';
 import { translateTextSync } from '@/lib/translate';
+import { featureBadgeLabel, featureValueLabel } from '@/lib/featureLabels';
 import { visitorCountry } from '@/lib/visitorCountry';
 import { getLocalizedProductField, imageAltText } from '@/lib/productUtils';
 import { trackViewItem, trackAddToCart, trackSelectFabric, trackRequestSample } from '@/lib/tracking';
@@ -1251,7 +1252,7 @@ function ProductDetailCardView({
     return Array.from(new Map(allVideos.filter(v => v.file).map(v => [normalizeUrl(v.file), v])).values());
   }, [product_files]);
 
-  // Shared helpers for curtain feature icons and localized labels
+  // The picture for a feature, if it has one; its words are in lib/featureLabels.ts.
   const getFeatureIcon = (name: string, value: string): string | null => {
     const n = name.toLowerCase();
     const v = value.toLowerCase();
@@ -1269,44 +1270,6 @@ function ProductDetailCardView({
     if (n === 'fast_shipping' && v === 'yes') return '/media/curtain_features/fast_shipping.avif';
     if (n === 'warranty' && v === '2') return '/media/curtain_features/warranty_en.avif';
     return null;
-  };
-
-  const getSheernessLabel = (value: string): string => {
-    const level = parseInt(value);
-    if (!isNaN(level)) {
-      const key = level === 1 ? 'sheer' : level === 2 ? 'semi-sheer' : level === 3 ? 'light filtering' : level === 4 ? 'blackout' : null;
-      if (key) return translateAttributeName(key);
-    }
-    return translateAttributeName(value.toLowerCase());
-  };
-
-  const getPanelTypeLabel = (value: string, short?: boolean): string => {
-    // "rod pocket", or "rod_pocket" as older values spell it.
-    const v = value.toLowerCase().trim().replace(/\s+/g, '_');
-    if (locale === 'tr') return v === 'grommet' ? (short ? 'Halkalı' : 'Halkalı (Grommet)') : v === 'rod_pocket' ? (short ? 'Büzgülü' : 'Büzgülü (Rod Pocket)') : translateAttributeName(value);
-    if (locale === 'ru') return v === 'grommet' ? 'Люверсы' : v === 'rod_pocket' ? 'Кулиска' : translateAttributeName(value);
-    if (locale === 'pl') return v === 'grommet' ? (short ? 'Oczka' : 'Oczka (Grommet)') : v === 'rod_pocket' ? (short ? 'Tunel' : 'Tunel (Rod Pocket)') : translateAttributeName(value);
-    return v === 'grommet' ? 'Grommet' : v === 'rod_pocket' ? 'Rod Pocket' : translateAttributeName(value);
-  };
-
-  const getNumberOfPanelsLabel = (value: string, short?: boolean): string => {
-    if (value === '2') {
-      if (short) return locale === 'tr' ? '2 Kanat' : locale === 'ru' ? '2 панели' : locale === 'pl' ? '2 panele' : '2 Panels';
-      return locale === 'tr' ? '2 Kanat' : locale === 'ru' ? '2 панели (пара)' : locale === 'pl' ? '2 panele (para)' : '2 Panels (Pair)';
-    }
-    return translateAttributeName(value);
-  };
-
-  const getFeatureLabel = (name: string, value: string, short?: boolean): string => {
-    const n = name.toLowerCase();
-    if (n === 'sheerness_level') return getSheernessLabel(value);
-    if (n === 'panel_type' || n === 'header') return getPanelTypeLabel(value, short);
-    if (n === 'number_of_panels' || n === 'number_of_panel') return getNumberOfPanelsLabel(value, short);
-    if (n === 'care' && value.toLowerCase().includes('none iron')) return locale === 'tr' ? 'Ütü Gerektirmez' : locale === 'ru' ? 'Не требует глажки' : locale === 'pl' ? 'Nie wymaga prasowania' : 'No Iron Needed';
-    if (n === 'wrinkle_resistance') return locale === 'tr' ? 'Kırışmaz' : locale === 'ru' ? 'Не мнётся' : locale === 'pl' ? 'Nie gniecie się' : 'Wrinkle Free';
-    if (n === 'fast_shipping') return locale === 'tr' ? 'Ertesi Gün Kargoda' : locale === 'ru' ? 'Отправка за 24 часа' : locale === 'pl' ? 'Wysyłka w 24h' : 'Ships in 24h';
-    if (n === 'warranty') return locale === 'tr' ? '2 Yıl Garanti' : locale === 'ru' ? '2 года гарантии' : locale === 'pl' ? '2 lata gwarancji' : '2 Year Warranty';
-    return value;
   };
 
   if (!product) {
@@ -1510,7 +1473,7 @@ function ProductDetailCardView({
 
                 // Apply special labels for known attributes
                 if (attrNameLower === 'sheerness_level' || attrNameLower === 'panel_type' || attrNameLower === 'header' || attrNameLower === 'number_of_panels') {
-                  displayValue = getFeatureLabel(attr.name || '', attr.value);
+                  displayValue = featureValueLabel(attr.name || '', attr.value, locale);
                 }
 
                 // Feature icon attributes are shown below price, skip them here
@@ -1894,8 +1857,8 @@ function ProductDetailCardView({
                     {featureAttrs.map((attr, i) => (
                       <div key={`feat-${i}`} className={classes.featureBadge}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={getFeatureIcon(attr.name || '', attr.value)!} alt={getFeatureLabel(attr.name || '', attr.value, true)} className={classes.featureIcon} />
-                        <span className={classes.featureLabel}>{getFeatureLabel(attr.name || '', attr.value, true)}</span>
+                        <img src={getFeatureIcon(attr.name || '', attr.value)!} alt={featureBadgeLabel(attr.name || '', attr.value, locale)} className={classes.featureIcon} />
+                        <span className={classes.featureLabel}>{featureBadgeLabel(attr.name || '', attr.value, locale)}</span>
                       </div>
                     ))}
                     {isReadyMadeCurtain && (
@@ -2122,14 +2085,7 @@ function ProductDetailCardView({
                             <td className={classes.detailTableLabel}>
                               {attr.name?.toLowerCase() !== 'property' ? translateAttributeName(attr.name || '') : ''}
                             </td>
-                            <td className={classes.detailTableValue}>{(() => {
-                              const n = (attr.name || '').toLowerCase();
-                              if (['sheerness_level', 'panel_type', 'header', 'number_of_panels', 'number_of_panel'].includes(n)) return getFeatureLabel(attr.name || '', attr.value);
-                              if (n === 'warranty') return locale === 'tr' ? `${attr.value} Yıl` : locale === 'ru' ? `${attr.value} года` : locale === 'pl' ? `${attr.value} lata` : `${attr.value} Year${attr.value === '1' ? '' : 's'}`;
-                              if (n === 'fast_shipping' && attr.value.toLowerCase() === 'yes') return locale === 'tr' ? 'Ertesi Gün Kargoda' : locale === 'ru' ? 'Отправка за 24 часа' : locale === 'pl' ? 'Wysyłka w 24h' : 'Ships in 24h';
-                              if (n === 'wrinkle_resistance' && attr.value.toLowerCase() === 'yes') return locale === 'tr' ? 'Kırışmaz' : locale === 'ru' ? 'Не мнётся' : locale === 'pl' ? 'Nie gniecie się' : 'Wrinkle Free';
-                              return translateAttributeName(attr.value);
-                            })()}</td>
+                            <td className={classes.detailTableValue}>{featureValueLabel(attr.name || '', attr.value, locale)}</td>
                           </tr>
                         ));
                       })()}

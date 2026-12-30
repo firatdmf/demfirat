@@ -1,5 +1,6 @@
 import path from 'path';
 import { BRAND } from '@/lib/brandColors';
+import { featureValueLabel } from '@/lib/featureLabels';
 import { htmlToText } from '@/lib/htmlToText';
 import { withoutPrice, withoutVariantPrices } from '@/lib/noPrices';
 import jsPDF from 'jspdf';
@@ -321,7 +322,7 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
         // Translate Attributes
         productAttributes = productAttributes.map(attr => ({
             name: translateTextSync(attr.name, locale),
-            values: attr.values.map(v => translateTextSync(v, locale))
+            values: attr.values.map(v => featureValueLabel(attr.name, v, locale))
         }));
 
         // Translate Product Colors
