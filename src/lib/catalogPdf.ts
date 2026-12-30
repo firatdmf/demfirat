@@ -309,7 +309,7 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
                     name: a.name,
                     values: [a.value]
                 }));
-                const filteredExtra = extraAttrs.filter(a => a.name.toLowerCase() !== 'color' && a.name.toLowerCase() !== 'renk');
+                const filteredExtra = extraAttrs.filter(a => a.name.toLowerCase() !== 'color' && a.name.toLowerCase() !== 'renk' && a.name.toLowerCase() !== 'discount_rate');
                 const existingNames = new Set(productAttributes.map(a => a.name.toLowerCase()));
                 for (const ea of filteredExtra) {
                     if (!existingNames.has(ea.name.toLowerCase())) {
@@ -458,8 +458,7 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
             doc.text(t('attributes'), margin + 6, currentY + 4);
             currentY += 8;
 
-            // Display up to 5 attributes
-            for (const attr of productAttributes.slice(0, 5)) {
+            for (const attr of productAttributes) {
                 doc.setFontSize(8);
                 doc.setFont('Roboto', 'bold');
                 doc.setTextColor(80, 80, 80);
