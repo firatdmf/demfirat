@@ -18,7 +18,7 @@
   display: block;
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, var(--gold) 0%, var(--bronze) 100%);
+  background: var(--brand-dark);
   margin: 0 auto 1.5rem;
 }
 
@@ -51,7 +51,7 @@
 
 .categoryCard:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 48px color-mix(in srgb, var(--gold) 20%, transparent);
+  box-shadow: 0 12px 48px color-mix(in srgb, var(--brand-dark) 20%, transparent);
 }
 
 /* Image Container - Larger */
@@ -81,7 +81,7 @@
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, var(--primary-beige) 0%, var(--ivory) 100%);
-  color: var(--gold);
+  color: var(--brand-dark);
   font-family: var(--font-heading, 'Cormorant Garamond', serif);
   font-size: 2rem;
   font-weight: 400;
@@ -107,7 +107,7 @@
 }
 
 .categoryCard:hover .categoryName {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .categoryDescription {
@@ -124,7 +124,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--brand-dark);
   text-transform: uppercase;
   letter-spacing: 0.15em;
   display: inline-flex;
@@ -141,7 +141,7 @@
 }
 
 .categoryCard:hover .exploreLink {
-  color: var(--bronze);
+  color: var(--brand-dark);
 }
 
 .categoryCard:hover .exploreLink::after {

@@ -154,7 +154,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
 
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, i) => (
-      <span key={i} style={{ color: i < rating ? '#f59e0b' : '#d1d5db', fontSize: '1rem' }}>★</span>
+      <span key={i} style={{ color: i < rating ? 'var(--brand-dark)' : '#d1d5db', fontSize: '1rem' }}>★</span>
     ));
   };
 
@@ -1852,7 +1852,7 @@ export default function ProfilePage() {
                     </select>
                     {settings.currency !== 'USD' && (
                       <div className={classes.rateInfo} style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                        <FaClock style={{ color: 'var(--gold)' }} />
+                        <FaClock style={{ color: 'var(--brand-dark)' }} />
                         <span>
                           1 USD = {
                             (() => {

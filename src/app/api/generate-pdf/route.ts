@@ -82,7 +82,7 @@ export async function GET(request: NextRequest) {
     const helvetica = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
     // Renkler
-    const goldColor = rgb(0.788, 0.663, 0.38); // #c9a961
+    const brandColor = rgb(0.227, 0.145, 0.094); // #3a2518
     const darkColor = rgb(0.172, 0.172, 0.172); // #2c2c2c
     const grayColor = rgb(0.4, 0.4, 0.4); // #666666
 
@@ -95,7 +95,7 @@ export async function GET(request: NextRequest) {
       y: yPosition,
       size: 32,
       font: helveticaBold,
-      color: goldColor,
+      color: brandColor,
     });
 
     yPosition -= 40;
@@ -117,7 +117,7 @@ export async function GET(request: NextRequest) {
       y: yPosition,
       size: 12,
       font: helvetica,
-      color: goldColor,
+      color: brandColor,
     });
 
     yPosition -= 30;
@@ -127,7 +127,7 @@ export async function GET(request: NextRequest) {
       start: { x: 50, y: yPosition },
       end: { x: width - 50, y: yPosition },
       thickness: 2,
-      color: goldColor,
+      color: brandColor,
     });
 
     yPosition -= 40;
@@ -192,7 +192,7 @@ export async function GET(request: NextRequest) {
         y: yPosition,
         size: 12,
         font: helveticaBold,
-        color: goldColor,
+        color: brandColor,
       });
 
       page.drawText(toPdfText(value, helvetica), {
@@ -268,7 +268,7 @@ export async function GET(request: NextRequest) {
       y: yPosition,
       size: 13,
       font: helveticaBold,
-      color: goldColor,
+      color: brandColor,
     });
 
     yPosition -= 30;
@@ -364,7 +364,7 @@ export async function GET(request: NextRequest) {
       y: footerY - 50,
       size: 9,
       font: helvetica,
-      color: goldColor,
+      color: brandColor,
     });
 
     // PDF'i kaydet

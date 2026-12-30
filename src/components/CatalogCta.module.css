@@ -1,7 +1,7 @@
 .catalogSection {
     background: linear-gradient(180deg, #2c2520 0%, #1a1613 100%);
     padding: var(--section-py, 5.5rem) var(--section-px, 2rem);
-    border-top: 1px solid color-mix(in srgb, var(--brand-brown) 18%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--brand-dark) 18%, transparent);
 }
 
 .container {
@@ -15,7 +15,7 @@
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 0.8rem;
     font-weight: 600;
-    color: #c9a227;
+    color: var(--primary-beige);
     letter-spacing: 0.22em;
     text-transform: uppercase;
     display: inline-block;
@@ -47,7 +47,7 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #1a1613;
-    background: #c9a227;
+    background: var(--primary-beige);
     border: none;
     border-radius: 2px;
     padding: 1.0625rem 2.75rem;
@@ -56,7 +56,7 @@
 }
 
 .cta:hover {
-    background: #e0b52c;
+    background: #ffffff;
     transform: translateY(-2px);
 }
 

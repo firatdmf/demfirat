@@ -50,9 +50,9 @@ export default function RateProductButton({
             {variant === 'button' && (
                 <button
                     onClick={() => setIsModalOpen(true)}
-                    className={`flex items-center gap-2 bg-yellow-50 hover:bg-yellow-100 text-yellow-700 font-medium px-3 py-1.5 rounded-lg transition-colors text-sm ${className}`}
+                    className={`flex items-center gap-2 bg-[#f5f3ed] hover:bg-[#e8e3d8] text-[#3a2518] font-medium px-3 py-1.5 rounded-lg transition-colors text-sm ${className}`}
                 >
-                    <FaStar className="text-yellow-500" />
+                    <FaStar className="text-[#3a2518]" />
                     <span>{t('evaluate')}</span>
                 </button>
             )}

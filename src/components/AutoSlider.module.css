@@ -60,10 +60,10 @@
 }
 
 .navBtn:hover {
-  background: #9a5c3a;
+  background: var(--brand-dark-hover);
   color: #fdf6ee;
   transform: translateY(-50%) scale(1.08);
-  box-shadow: 0 4px 18px rgba(154, 92, 58, 0.35);
+  box-shadow: 0 4px 18px rgba(58, 37, 24, 0.35);
 }
 
 .navLeft {
@@ -102,8 +102,8 @@
 }
 
 .dot.activeDot {
-  background: #9a5c3a;
-  border-color: #9a5c3a;
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
   width: 24px;
   border-radius: 4px;
 }
@@ -114,7 +114,7 @@
   min-height: 140px;
   padding: 2.25rem 2rem;
   background: linear-gradient(180deg, #faf6f0 0%, #f5ede0 100%);
-  border-top: 1px solid color-mix(in srgb, var(--gold) 15%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--brand-dark) 15%, transparent);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -157,7 +157,7 @@
   display: block;
   width: 45px;
   height: 1.5px;
-  background: var(--earth-terracotta);
+  background: var(--brand-dark);
   margin: 0.75rem auto;
 }
 

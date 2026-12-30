@@ -41,11 +41,11 @@
   flex-shrink: 0;
   padding-right: 4px;
   scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--gold) 20%, transparent) transparent;
+  scrollbar-color: color-mix(in srgb, var(--brand-dark) 20%, transparent) transparent;
 }
 
 .thumbs:hover {
-  scrollbar-color: var(--gold) transparent;
+  scrollbar-color: var(--brand-dark) transparent;
 }
 
 /* Custom scrollbar for WebKit */
@@ -58,12 +58,12 @@
 }
 
 .thumbs::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  background: color-mix(in srgb, var(--brand-dark) 5%, transparent);
   border-radius: 10px;
 }
 
 .thumbs:hover::-webkit-scrollbar-thumb {
-  background: var(--gold);
+  background: var(--brand-dark-hover);
 }
 
 .thumb {
@@ -79,13 +79,13 @@
 }
 
 .thumb:hover {
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
   transform: scale(1.05);
 }
 
 .thumb_selected {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 20%, transparent);
+  border-color: var(--brand-dark);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-dark) 20%, transparent);
 }
 
 .thumb .img {
@@ -202,7 +202,7 @@
 
 .prevButton:hover,
 .nextButton:hover {
-  background: var(--gold);
+  background: var(--brand-dark-hover);
   color: white;
   transform: translateY(-50%) scale(1.1);
 }
@@ -211,7 +211,7 @@
   position: fixed;
   width: 200px;
   height: 200px;
-  border: 3px solid var(--gold);
+  border: 3px solid var(--brand-dark);
   border-radius: 50%;
   background-repeat: no-repeat;
   background-size: 500%;
@@ -266,7 +266,7 @@
 }
 
 .titleFavoriteBtn:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
   transform: scale(1.1);
 }
 
@@ -295,7 +295,7 @@
 }
 
 .titlePdfBtn:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
   transform: scale(1.1);
 }
 
@@ -329,13 +329,13 @@
   display: inline-flex;
   align-items: center;
   padding: 0.4rem 0.65rem;
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  background: color-mix(in srgb, var(--brand-dark) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-dark) 30%, transparent);
   border-radius: 4px;
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .attributeBadge {
@@ -419,7 +419,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.6rem;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--brand-dark);
   white-space: nowrap;
 }
 
@@ -450,7 +450,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.7rem;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--brand-dark);
   margin: 0;
 }
 
@@ -641,25 +641,25 @@
 }
 
 .variant_links .link:hover {
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
   background: #fffbf5;
   color: var(--text-dark);
   transform: translateY(-1px);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 15%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 15%, transparent);
 }
 
 .variant_links .checked_variant_link {
-  background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
-  border-color: var(--gold);
-  color: var(--text-dark);
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+  color: #ffffff;
   font-weight: 700;
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--gold) 25%, transparent);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--brand-dark) 25%, transparent);
 }
 
 .variant_links .checked_variant_link:hover {
-  color: var(--text-dark);
+  color: #ffffff;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--gold) 35%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-dark) 35%, transparent);
 }
 
 .disabled_variant_link.disabled_variant_link {
@@ -816,7 +816,7 @@
 
 .checked_color_swatch {
   border: 3px solid white;
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--brand-dark);
   box-shadow: none;
   transform: scale(1.05);
 }
@@ -899,8 +899,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 8%, transparent) 0%, color-mix(in srgb, var(--gold) 15%, transparent) 100%);
-  border: 2px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand-dark) 4%, transparent) 0%, color-mix(in srgb, var(--brand-dark) 7%, transparent) 100%);
+  border: 2px solid color-mix(in srgb, var(--brand-dark) 30%, transparent);
   border-radius: 12px;
   padding: 1rem 1.25rem;
   margin-top: 1rem;
@@ -915,7 +915,7 @@
 
 .ctaIcon {
   font-size: 1.75rem;
-  color: var(--gold);
+  color: var(--brand-dark);
   flex-shrink: 0;
 }
 
@@ -939,7 +939,7 @@
 }
 
 .ctaButton {
-  background: linear-gradient(135deg, var(--gold) 0%, #d4b06a 100%);
+  background: var(--brand-dark);
   color: white;
   border: none;
   padding: 0.65rem 1.25rem;
@@ -950,12 +950,12 @@
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 .ctaButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 40%, transparent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-dark) 40%, transparent);
 }
 
 /* Cart Actions - Clean & Modern */
@@ -994,7 +994,7 @@
 }
 
 .actionFavoriteBtn:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
   transform: scale(1.05);
 }
 
@@ -1038,7 +1038,7 @@
 }
 
 .accordionHeader:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .accordionPanel {
@@ -1151,7 +1151,7 @@
 }
 
 .reviewStarFilled {
-  color: #f59e0b;
+  color: var(--brand-dark);
 }
 
 .reviewStarEmpty {
@@ -1171,7 +1171,7 @@
 
 .reviewSummary:hover .reviewSummaryText {
   text-decoration-color: currentColor;
-  color: var(--brand-brown);
+  color: var(--brand-dark);
 }
 
 .priceWrapper {
@@ -1340,7 +1340,7 @@
 }
 .checked_fabric_swatch {
   border: 3px solid white;
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--brand-dark);
   box-shadow: none;
   transform: scale(1.05);
 }
@@ -1389,13 +1389,13 @@
 }
 
 .quantitySelector:hover {
-  border-color: var(--gold);
-  box-shadow: 0 3px 12px color-mix(in srgb, var(--gold) 15%, transparent);
+  border-color: var(--brand-dark);
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--brand-dark) 15%, transparent);
 }
 
 .quantitySelector:focus-within {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 10%, transparent);
+  border-color: var(--brand-dark);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
 
 .quantityBtn {
@@ -1413,7 +1413,7 @@
 }
 
 .quantityBtn:hover {
-  background: var(--gold);
+  background: var(--brand-dark-hover);
   color: white;
 }
 
@@ -1504,8 +1504,8 @@
 }
 
 .quantityBtn:hover {
-  color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 5%, transparent);
+  color: var(--brand-dark);
+  background: color-mix(in srgb, var(--brand-dark) 3%, transparent);
 }
 
 .quantityInput {
@@ -1562,32 +1562,32 @@
   flex: 1;
   min-width: 150px;
   background: white;
-  color: var(--gold);
-  border: 2px solid var(--gold);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 10%, transparent);
+  color: var(--brand-dark);
+  border: 2px solid var(--brand-dark);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
 
 .customCurtainBtn:hover {
   background: #fffbf5;
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--gold) 20%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-dark) 20%, transparent);
 }
 
 .tryAtHomeBtn {
   flex: 1;
   min-width: 150px;
   background: white;
-  color: var(--gold);
-  border: 2px solid var(--gold);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 10%, transparent);
+  color: var(--brand-dark);
+  border: 2px solid var(--brand-dark);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
 
 .tryAtHomeBtn:hover {
-  background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+  background: var(--brand-dark-hover);
   color: white;
   border-color: transparent;
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--gold) 30%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 .favoriteBtn {
@@ -1602,15 +1602,15 @@
 
 .favoriteBtn:hover {
   background: #fffbf5;
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--brand-dark);
+  color: var(--brand-dark);
   transform: translateY(-2px);
 }
 
 .favoriteBtn.favorited {
-  background: var(--gold);
+  background: var(--brand-dark);
   color: white;
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
 }
 
 .favoriteBtn svg {
@@ -1663,7 +1663,7 @@
   left: 0;
   width: 50px;
   height: 2.5px;
-  background: linear-gradient(90deg, var(--gold) 0%, var(--bronze) 100%);
+  background: var(--brand-dark);
   border-radius: 2px;
 }
 
@@ -1774,7 +1774,7 @@
   }
 
   .thumbs::-webkit-scrollbar-thumb {
-    background: var(--gold);
+    background: var(--brand-dark);
     border-radius: 4px;
   }
 
@@ -2194,11 +2194,11 @@
 }
 
 .tabButton:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .tabButtonActive {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .tabButtonActive::after {
@@ -2208,7 +2208,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, var(--gold) 0%, var(--bronze) 100%);
+  background: var(--brand-dark);
 }
 
 /* Tab Content */
@@ -2482,20 +2482,20 @@
     padding: 1rem 1.25rem;
     font-size: 0.9rem;
     background: linear-gradient(135deg, #f8f6f1 0%, #f0ebe0 100%);
-    color: var(--gold);
-    border: 2px solid var(--gold);
+    color: var(--brand-dark);
+    border: 2px solid var(--brand-dark);
     border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
     font-weight: 600;
-    box-shadow: 0 3px 12px color-mix(in srgb, var(--gold) 15%, transparent);
+    box-shadow: 0 3px 12px color-mix(in srgb, var(--brand-dark) 15%, transparent);
   }
 
   .tryAtHomeBtn:hover,
   .tryAtHomeBtn:active {
-    background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+    background: var(--brand-dark-hover);
     color: white;
     border-color: transparent;
   }
@@ -2532,8 +2532,8 @@
   height: 52px;
   border-radius: 8px;
   background: white;
-  color: var(--gold);
-  border: 1px solid var(--gold);
+  color: var(--brand-dark);
+  border: 1px solid var(--brand-dark);
   font-size: 1rem;
   font-weight: 500;
   display: flex;
@@ -2546,7 +2546,7 @@
 }
 
 .sampleBtn:hover {
-  background: var(--gold);
+  background: var(--brand-dark-hover);
   color: white;
 }
 
@@ -2700,7 +2700,7 @@
 /* PERDE DİKTİR CARD — inline section */
 .customCurtainCard {
   background: white;
-  border: 1.5px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--brand-dark) 35%, transparent);
   border-radius: 12px;
   padding: 1rem 1.1rem 1rem;
   display: flex;
@@ -2716,7 +2716,7 @@
 
 .customCurtainCardIcon {
   font-size: 1.35rem;
-  color: var(--gold);
+  color: var(--brand-dark);
   flex-shrink: 0;
 }
 
@@ -2758,7 +2758,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--brand-dark);
   color: white;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.68rem;
@@ -2779,14 +2779,14 @@
 
 .stepArrow {
   font-size: 0.75rem;
-  color: var(--gold);
+  color: var(--brand-dark);
   flex-shrink: 0;
 }
 
 .customCurtainCardBtn {
   width: 100%;
   padding: 0.72rem 1rem;
-  background: linear-gradient(135deg, var(--gold) 0%, #d4b574 100%);
+  background: var(--brand-dark);
   color: white;
   border: none;
   border-radius: 8px;
@@ -2796,12 +2796,12 @@
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: all 0.22s ease;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 .customCurtainCardBtn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--gold) 42%, transparent);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-dark) 42%, transparent);
 }
 
 /* SAMPLE HINT — small centred text link */
@@ -2814,7 +2814,7 @@
 }
 
 .sampleHintIcon {
-  color: var(--gold);
+  color: var(--brand-dark);
   font-size: 0.75rem;
   flex-shrink: 0;
 }
@@ -2831,7 +2831,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.75rem;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--brand-dark);
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -2840,7 +2840,7 @@
 }
 
 .sampleHintBtn:hover {
-  color: #b8922e;
+  color: var(--brand-dark);
 }
 
 /* STANDALONE SAMPLE BLOCK (FOR CUSTOM CURTAINS) */
@@ -2885,7 +2885,7 @@
   flex-shrink: 0;
   padding: 0;
   background: transparent;
-  color: var(--gold);
+  color: var(--brand-dark);
   border: none;
   font-size: 0.8rem;
   font-weight: 500;
@@ -2895,7 +2895,7 @@
 }
 
 .standaloneSampleBtn:hover {
-  color: #b59550;
+  color: var(--brand-dark);
   background: transparent;
 }
 
@@ -2919,7 +2919,7 @@
   width: 100%;
   padding: 1.1rem 1.5rem;
   margin-top: 1.25rem;
-  background: linear-gradient(135deg, var(--gold) 0%, #d4b872 100%);
+  background: var(--brand-dark);
   color: #fff;
   border: none;
   border-radius: 14px;
@@ -2928,7 +2928,7 @@
   font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.02em;
-  box-shadow: 0 6px 24px color-mix(in srgb, var(--gold) 45%, transparent);
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--brand-dark) 45%, transparent);
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   position: relative;
   overflow: hidden;
@@ -2939,18 +2939,18 @@
 
   0%,
   100% {
-    box-shadow: 0 6px 24px color-mix(in srgb, var(--gold) 45%, transparent);
+    box-shadow: 0 6px 24px color-mix(in srgb, var(--brand-dark) 45%, transparent);
   }
 
   50% {
-    box-shadow: 0 8px 32px color-mix(in srgb, var(--gold) 70%, transparent);
+    box-shadow: 0 8px 32px color-mix(in srgb, var(--brand-dark) 70%, transparent);
   }
 }
 
 .wizardCtaBtn:hover {
-  background: linear-gradient(135deg, #b8922e 0%, var(--gold) 100%);
+  background: var(--brand-dark-hover);
   transform: translateY(-2px);
-  box-shadow: 0 10px 36px color-mix(in srgb, var(--gold) 60%, transparent);
+  box-shadow: 0 10px 36px color-mix(in srgb, var(--brand-dark) 60%, transparent);
   animation: none;
 }
 
@@ -3018,9 +3018,9 @@
   }
 
   .mobileStickyCtaCustom {
-    background: linear-gradient(135deg, var(--gold) 0%, #d4b872 100%);
+    background: var(--brand-dark);
     color: white;
-    box-shadow: 0 4px 15px color-mix(in srgb, var(--gold) 45%, transparent);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--brand-dark) 45%, transparent);
   }
 
   .mobileStickyCta svg {
@@ -3195,7 +3195,7 @@
 }
 
 .sizeGuideLink:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 /* The facts every variant shares, not choices: a two-column list,
@@ -3271,9 +3271,9 @@
 
 .checked_color_swatch ~ .color_label,
 .checked_fabric_swatch ~ .color_label {
-  color: #8a6d2f;
+  color: var(--brand-dark);
   font-weight: 700;
-  border-top: 2px solid var(--gold);
+  border-top: 2px solid var(--brand-dark);
   padding-top: 2px;
 }
 

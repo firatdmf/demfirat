@@ -50,8 +50,8 @@
 .printBtn,
 .closeBtn {
     background: transparent;
-    border: 1px solid var(--gold);
-    color: var(--gold);
+    border: 1px solid var(--brand-dark);
+    color: var(--brand-dark);
     padding: 0.5rem 1rem;
     border-radius: 4px;
     cursor: pointer;
@@ -63,7 +63,7 @@
 }
 
 .printBtn:hover {
-    background: var(--gold);
+    background: var(--brand-dark-hover);
     color: white;
 }
 
@@ -97,7 +97,7 @@
     font-weight: 700;
     margin-bottom: 1rem;
     color: var(--text-dark);
-    border-bottom: 2px solid var(--gold);
+    border-bottom: 2px solid var(--brand-dark);
     padding-bottom: 0.5rem;
 }
 

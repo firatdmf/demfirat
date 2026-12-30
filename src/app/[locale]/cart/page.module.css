@@ -30,7 +30,7 @@
 
 .headerIcon {
   font-size: 2rem;
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .itemCount {
@@ -53,7 +53,7 @@
   width: 50px;
   height: 50px;
   border: 4px solid var(--light-gray);
-  border-top-color: var(--gold);
+  border-top-color: var(--brand-dark);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin: 0 auto 1rem;
@@ -78,7 +78,7 @@
 
 .emptyIcon {
   font-size: 5rem;
-  color: var(--gold);
+  color: var(--brand-dark);
   margin-bottom: 1.5rem;
   opacity: 0.6;
 }
@@ -96,7 +96,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 1rem 2rem;
-  background: var(--gold);
+  background: var(--brand-dark);
   color: white;
   text-decoration: none;
   border-radius: 12px;
@@ -105,13 +105,13 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 16px color-mix(in srgb, var(--gold) 30%, transparent);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 .startShoppingBtn:hover {
-  background: var(--bronze);
+  background: var(--brand-dark-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 40%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-dark) 40%, transparent);
 }
 
 /* Cart Grid */
@@ -191,7 +191,7 @@
   position: absolute;
   top: 6px;
   right: 6px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 95%, transparent), color-mix(in srgb, var(--bronze) 95%, transparent));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand-dark) 95%, transparent), color-mix(in srgb, var(--brand-dark) 95%, transparent));
   backdrop-filter: blur(8px);
   padding: 0.35rem 0.6rem;
   border-radius: 6px;
@@ -221,7 +221,7 @@
 }
 
 .itemTitleLink:hover h3 {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .itemDetails h3 {
@@ -244,15 +244,15 @@
 .variantAttr {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.8rem;
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  background: color-mix(in srgb, var(--brand-dark) 5%, transparent);
   color: var(--text-dark);
   padding: 0.35rem 0.75rem;
   border-radius: 6px;
-  border: 1px solid color-mix(in srgb, var(--gold) 20%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-dark) 20%, transparent);
 }
 
 .variantAttr strong {
-  color: var(--gold);
+  color: var(--brand-dark);
   font-weight: 600;
   margin-right: 0.25rem;
 }
@@ -276,14 +276,14 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-top: 0.5rem;
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 /* Custom Curtain Badge */
 .customCurtainBadge {
   display: block;
   width: fit-content;
-  background: linear-gradient(135deg, var(--gold), var(--bronze));
+  background: var(--brand-dark);
   color: white;
   padding: 0.4rem 0.9rem;
   border-radius: 8px;
@@ -293,7 +293,7 @@
   letter-spacing: 0.05em;
   margin-top: 0;
   margin-bottom: 0.75rem;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 /* Custom Curtain Attributes */
@@ -307,15 +307,15 @@
 .customAttr {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.8rem;
-  background: color-mix(in srgb, var(--gold) 15%, transparent);
+  background: color-mix(in srgb, var(--brand-dark) 7%, transparent);
   color: var(--text-dark);
   padding: 0.4rem 0.8rem;
   border-radius: 6px;
-  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 .customAttr strong {
-  color: var(--gold);
+  color: var(--brand-dark);
   font-weight: 600;
   margin-right: 0.25rem;
 }
@@ -354,14 +354,14 @@
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
-  color: var(--gold);
+  color: var(--brand-dark);
   font-size: 0.875rem;
 }
 
 .quantityBtn:hover:not(:disabled) {
-  background: var(--gold);
+  background: var(--brand-dark-hover);
   color: white;
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
 }
 
 .quantityBtn:disabled {
@@ -409,7 +409,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--brand-dark);
   font-style: italic;
 }
 
@@ -491,7 +491,7 @@
 
 .summaryTotal .summaryValue {
   font-size: 1.5rem;
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .summaryNote {
@@ -509,7 +509,7 @@
 .checkoutBtn {
   width: 100%;
   padding: 1rem;
-  background: var(--gold);
+  background: var(--brand-dark);
   color: white;
   border: none;
   border-radius: 12px;
@@ -525,15 +525,15 @@
   justify-content: center;
   gap: 0.75rem;
   margin-top: 2rem;
-  box-shadow: 0 4px 16px color-mix(in srgb, var(--gold) 30%, transparent);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--brand-dark) 30%, transparent);
   text-decoration: none;
 }
 
 .checkoutBtn:hover:not(:disabled) {
-  background: var(--bronze);
+  background: var(--brand-dark-hover);
   color: white;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 40%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-dark) 40%, transparent);
 }
 
 .checkoutBtn:disabled {
@@ -547,8 +547,8 @@
   width: 100%;
   padding: 0.875rem;
   background: transparent;
-  color: var(--gold);
-  border: 2px solid var(--gold);
+  color: var(--brand-dark);
+  border: 2px solid var(--brand-dark);
   border-radius: 12px;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.9rem;
@@ -563,7 +563,7 @@
 }
 
 .continueBtn:hover {
-  background: var(--gold);
+  background: var(--brand-dark-hover);
   color: white;
 }
 

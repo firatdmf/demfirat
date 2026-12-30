@@ -31,8 +31,8 @@
 }
 
 .searchContainer:focus-within {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 10%, transparent);
+    border-color: var(--brand-dark);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
 
 .searchIcon {
@@ -136,7 +136,7 @@
 .formInput:focus,
 .formTextarea:focus {
     outline: none;
-    border-color: var(--gold);
+    border-color: var(--brand-dark);
 }
 
 .formTextarea {
@@ -300,7 +300,7 @@
 }
 
 .faqQuestion.active {
-    color: var(--gold);
+    color: var(--brand-dark);
     font-weight: 500;
 }
 

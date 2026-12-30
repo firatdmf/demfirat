@@ -53,7 +53,7 @@
 }
 
 .linkList a:hover {
-  color: var(--brand-brown);
+  color: var(--brand-dark);
 }
 
 /* Contact List */
@@ -74,7 +74,7 @@
 }
 
 .contactIcon {
-  color: var(--brand-brown);
+  color: var(--brand-dark);
   font-size: 0.85rem;
   margin-top: 0.15rem;
   flex-shrink: 0;
@@ -88,7 +88,7 @@
 }
 
 .contactList a:hover {
-  color: var(--brand-brown);
+  color: var(--brand-dark);
 }
 
 /* ========== Newsletter Column (right side) ========== */
@@ -141,7 +141,7 @@
 }
 
 .newsletterInput:focus {
-  border-color: var(--brand-brown);
+  border-color: var(--brand-dark);
 }
 
 .newsletterBtn {
@@ -164,8 +164,8 @@
 }
 
 .newsletterBtn:hover {
-  background: var(--brand-brown);
-  border-color: var(--brand-brown);
+  background: var(--brand-dark-hover);
+  border-color: var(--brand-dark);
   color: white;
 }
 

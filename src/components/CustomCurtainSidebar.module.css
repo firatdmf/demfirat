@@ -76,7 +76,7 @@
 }
 
 .icon {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .optionsGrid {
@@ -97,15 +97,15 @@
 }
 
 .optionBtn:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--brand-dark);
+  color: var(--brand-dark);
 }
 
 .optionBtn.selected {
-  background-color: var(--gold);
+  background-color: var(--brand-dark);
   color: white;
-  border-color: var(--gold);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
+  border-color: var(--brand-dark);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 /* Image Options Grid - For Mounting & Pleat Types */
@@ -149,15 +149,15 @@
 }
 
 .imageOptionCard:hover {
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
   transform: translateY(-4px);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 25%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-dark) 25%, transparent);
 }
 
 .imageOptionCard.selected {
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
   border-width: 3px;
-  box-shadow: 0 4px 16px color-mix(in srgb, var(--gold) 35%, transparent);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--brand-dark) 35%, transparent);
 }
 
 .imageWrapper {
@@ -185,7 +185,7 @@
   right: 8px;
   width: 32px;
   height: 32px;
-  background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+  background: var(--brand-dark);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -220,7 +220,7 @@
 }
 
 .imageOptionCard.selected .optionLabel {
-  color: var(--gold);
+  color: var(--brand-dark);
   background: var(--ivory);
 }
 
@@ -236,7 +236,7 @@
 }
 
 .select:focus {
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
 }
 
 .inputRow {
@@ -267,7 +267,7 @@
 }
 
 .input:focus {
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
 }
 
 .summary {
@@ -300,7 +300,7 @@
 .addToCartBtn {
   width: 100%;
   padding: 1rem;
-  background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+  background: var(--brand-dark);
   color: white;
   border: none;
   border-radius: 10px;
@@ -308,12 +308,12 @@
   font-size: 1.1rem;
   cursor: pointer;
   transition: all 0.3s;
-  box-shadow: 0 4px 15px color-mix(in srgb, var(--gold) 30%, transparent);
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 .addToCartBtn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 40%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-dark) 40%, transparent);
 }
 
 .addToCartBtn:disabled {

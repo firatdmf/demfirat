@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
     header: {
         marginBottom: 20,
         borderBottomWidth: 2,
-        borderBottomColor: '#c9a961',
+        borderBottomColor: '#3a2518',
         borderBottomStyle: 'solid',
         paddingBottom: 15,
     },
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     price: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: '#c9a961',
+        color: '#3a2518',
     },
     productName: {
         fontSize: 20,
@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
     variantPrice: {
         fontSize: 9,
         fontWeight: 'bold',
-        color: '#c9a961',
+        color: '#3a2518',
     },
     footer: {
         position: 'absolute',

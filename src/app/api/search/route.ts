@@ -5,15 +5,27 @@ import { withoutPrice, withoutVariantPrices } from '@/lib/noPrices';
 let cachedProducts: any[] = [];
 let cacheTimestamp: number = 0;
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes cache
+let loading: Promise<any[]> | null = null;
 
+// Every page asks for this list a second after it opens, and reading it is
+// the ERP's heaviest answer, so visitors share one read. Without that, a
+// restarted storefront sent one per visitor until the first came back, and
+// the ERP stopped answering anybody. An old list is served while the new
+// one is read.
 async function getProductsWithDetails(): Promise<any[]> {
-    const now = Date.now();
-
-    // Return cached products if still valid
-    if (cachedProducts.length > 0 && (now - cacheTimestamp) < CACHE_DURATION) {
+    const held = cachedProducts.length > 0;
+    if (held && (Date.now() - cacheTimestamp) < CACHE_DURATION) {
         return cachedProducts;
     }
+    loading ??= readProducts().finally(() => { loading = null; });
+    if (held) {
+        loading.catch((error) => console.error('[SEARCH API] Refresh failed:', error));
+        return cachedProducts;
+    }
+    return loading;
+}
 
+async function readProducts(): Promise<any[]> {
     // Fetch fresh products from both categories
     const baseUrl = process.env.NEXT_PUBLIC_NEJUM_API_URL;
 
@@ -23,11 +35,12 @@ async function getProductsWithDetails(): Promise<any[]> {
     const allVariants: any[] = [];
     const allVariantAttributes: any[] = [];
     const allVariantAttributeValues: any[] = [];
+    let complete = true;
 
     for (const category of categories) {
         try {
             const apiUrl = `${baseUrl}/marketing/api/get_products?product_category=${category}`;
-            const response = await fetch(apiUrl, { cache: 'no-store' });
+            const response = await fetch(apiUrl, { cache: 'no-store', signal: AbortSignal.timeout(30_000) });
 
             if (response.ok) {
                 const data = await response.json();
@@ -42,9 +55,11 @@ async function getProductsWithDetails(): Promise<any[]> {
                 allVariantAttributes.push(...(data.product_variant_attributes || []));
                 allVariantAttributeValues.push(...(data.product_variant_attribute_values || []));
             } else {
+                complete = false;
                 console.error(`[SEARCH API] Failed to fetch ${category}: ${response.status}`);
             }
         } catch (error) {
+            complete = false;
             console.error(`[SEARCH API] Error fetching ${category}:`, error);
         }
     }
@@ -88,7 +103,7 @@ async function getProductsWithDetails(): Promise<any[]> {
     }
 
     // Enrich products with price range and colors
-    cachedProducts = allProducts.map((p: any) => {
+    const products = allProducts.map((p: any) => {
         const productId = p.id || p.pk;
         const prices = priceMap[productId] || [];
         const colors = colorMap[productId] || [];
@@ -109,8 +124,10 @@ async function getProductsWithDetails(): Promise<any[]> {
         };
     });
 
-    cacheTimestamp = now;
-    console.log('[SEARCH API] Cached', cachedProducts.length, 'products (fabric + ready_made_curtain)');
+    // A list with a group missing is never kept over a whole one.
+    if (complete || cachedProducts.length === 0) cachedProducts = products;
+    cacheTimestamp = Date.now();
+    console.log('[SEARCH API] Read', products.length, 'products (fabric + ready_made_curtain)');
     return cachedProducts;
 }
 
@@ -149,8 +166,4 @@ export async function GET(request: NextRequest) {
         console.error('[SEARCH API] Error:', error);
         return NextResponse.json({ products: [], error: String(error) }, { status: 500 });
     }
-}
-
-if (typeof window === 'undefined') {
-    getProductsWithDetails().catch(() => { });
 }

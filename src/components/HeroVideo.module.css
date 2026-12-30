@@ -68,7 +68,7 @@
   font-weight: 500;
   letter-spacing: 0.35em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--primary-beige);
   margin-bottom: 1.25rem;
   animation: fadeInDown 1s ease-out 0.3s both;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
@@ -100,11 +100,11 @@
 .heroDividerLine {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--gold) 60%, transparent), transparent);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary-beige) 60%, transparent), transparent);
 }
 
 .heroDividerIcon {
-  color: var(--gold);
+  color: var(--primary-beige);
   font-size: 0.75rem;
   opacity: 0.8;
 }

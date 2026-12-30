@@ -79,7 +79,7 @@
   .Home .announcement .button {
     display: inline-block;
     padding: 10px 20px;
-    background-color: #d09d34;
+    background-color: var(--brand-dark);
     color: white;
     text-decoration: none;
     border-radius: 5px;
@@ -88,7 +88,7 @@
   
   .Home .announcement .button:hover {
     background-color: black;
-    color: #d09d34;
+    color: var(--brand-dark);
     transition: 0.15s ease;
   }
   
@@ -128,7 +128,7 @@
 }
 
 .HomePage .certifications span:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
   cursor: default;
   transform: scale(1.05);
 }
@@ -185,7 +185,7 @@
   display: block;
   width: 60px;
   height: 3px;
-  background: linear-gradient(90deg, var(--gold) 0%, var(--bronze) 100%);
+  background: var(--brand-dark);
   margin: 0 auto 1.5rem;
 }
 

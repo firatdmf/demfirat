@@ -17,7 +17,7 @@
   bottom: 0;
   opacity: 0.03;
   background-image: 
-    repeating-linear-gradient(45deg, transparent, transparent 35px, color-mix(in srgb, var(--gold) 10%, transparent) 35px, color-mix(in srgb, var(--gold) 10%, transparent) 70px);
+    repeating-linear-gradient(45deg, transparent, transparent 35px, color-mix(in srgb, var(--primary-beige) 10%, transparent) 35px, color-mix(in srgb, var(--primary-beige) 10%, transparent) 70px);
   pointer-events: none;
 }
 
@@ -112,9 +112,9 @@
 
 .googleButton:hover:not(:disabled) {
   background: #f8f8f8;
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 20%, transparent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-dark) 20%, transparent);
 }
 
 .googleButton:active:not(:disabled) {
@@ -205,14 +205,14 @@
 
 .input:focus {
   outline: none;
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
   background: #ffffff;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 10%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
 
 .input:focus + .inputIcon,
 .inputWrapper:focus-within .inputIcon {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .input::placeholder {
@@ -240,13 +240,13 @@
 }
 
 .togglePassword:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .submitButton {
   width: 100%;
   padding: 16px 20px;
-  background: linear-gradient(135deg, var(--gold) 0%, #b89550 100%);
+  background: var(--brand-dark);
   border: none;
   border-radius: 12px;
   font-size: 16px;
@@ -257,13 +257,13 @@
   margin-top: 8px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 30%, transparent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 .submitButton:hover:not(:disabled) {
-  background: linear-gradient(135deg, #b89550 0%, #a68540 100%);
+  background: var(--brand-dark-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 40%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-dark) 40%, transparent);
 }
 
 .submitButton:active:not(:disabled) {
@@ -289,14 +289,15 @@
 }
 
 .loginLink a {
-  color: var(--gold);
-  text-decoration: none;
+  color: var(--brand-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
   font-weight: 600;
   transition: color 0.2s ease;
 }
 
 .loginLink a:hover {
-  color: #b89550;
+  color: var(--brand-dark-hover);
   text-decoration: underline;
 }
 
@@ -312,7 +313,7 @@
 }
 
 .backLink:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 /* Responsive */

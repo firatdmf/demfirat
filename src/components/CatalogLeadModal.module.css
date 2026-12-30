@@ -104,9 +104,9 @@
 }
 
 .inputGroup input:focus {
-    border-color: var(--gold);
+    border-color: var(--brand-dark);
     background-color: #fff;
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 10%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
 
 .submitButton {

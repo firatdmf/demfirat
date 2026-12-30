@@ -52,7 +52,7 @@
 
 .searchInput:focus {
     outline: none;
-    border-color: var(--gold);
+    border-color: var(--brand-dark);
 }
 
 .searchInput::placeholder {
@@ -63,7 +63,7 @@
 
 .searchButton {
     padding: 1rem 2rem;
-    background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+    background: var(--brand-dark);
     color: #fff;
     border: none;
     border-radius: 8px;
@@ -71,12 +71,12 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 .searchButton:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 40%, transparent);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-dark) 40%, transparent);
 }
 
 .searchButton:active:not(:disabled) {

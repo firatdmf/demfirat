@@ -107,7 +107,7 @@
 }
 
 .sizeGuideLink:hover {
-    color: var(--gold);
+    color: var(--brand-dark);
 }
 
 .errText {
@@ -141,13 +141,13 @@
 }
 
 .densityBtn:hover {
-    border-color: var(--gold);
+    border-color: var(--brand-dark);
 }
 
 .densityActive {
-    border-color: var(--gold);
-    background: color-mix(in srgb, var(--gold) 6%, transparent);
-    box-shadow: inset 0 0 0 1px var(--gold);
+    border-color: var(--brand-dark);
+    background: color-mix(in srgb, var(--brand-dark) 3%, transparent);
+    box-shadow: inset 0 0 0 1px var(--brand-dark);
 }
 
 .densName {
@@ -167,7 +167,7 @@
 
 .densityActive .densName,
 .densityActive .densRatio {
-    color: #a07c30;
+    color: var(--brand-dark);
 }
 
 /* Advanced Pleats Toggle */
@@ -178,7 +178,7 @@
 .advancedToggleBtn {
     background: none;
     border: none;
-    color: var(--gold);
+    color: var(--brand-dark);
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 0.85rem;
     font-weight: 700;
@@ -190,7 +190,7 @@
 }
 
 .advancedToggleBtn:hover {
-    color: #b8922e;
+    color: var(--brand-dark);
     text-decoration: underline;
 }
 
@@ -239,12 +239,12 @@
 }
 
 .imgCard:hover {
-    border-color: var(--gold);
+    border-color: var(--brand-dark);
 }
 
 .imgCardSelected {
-    border-color: var(--gold) !important;
-    box-shadow: 0 0 0 1px var(--gold) !important;
+    border-color: var(--brand-dark) !important;
+    box-shadow: 0 0 0 1px var(--brand-dark) !important;
 }
 
 .imgWrap {
@@ -306,12 +306,12 @@
     font-weight: 700;
     color: var(--text-dark);
     padding-top: 0.4rem;
-    border-top: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 .priceAmount {
     font-size: 1.15rem;
-    color: var(--gold);
+    color: var(--brand-dark);
 }
 
 /* Quantity Row */
@@ -431,11 +431,11 @@
 
 .addToCartBtn:hover {
     background: #fafafa;
-    border-color: var(--gold);
+    border-color: var(--brand-dark);
     /* Brand color */
-    color: var(--gold);
+    color: var(--brand-dark);
     transform: translateY(-1px);
-    box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 15%, transparent);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 15%, transparent);
 }
 
 .actionRowTop,
@@ -475,8 +475,8 @@
 }
 
 .quantityBtn:hover {
-    color: var(--gold);
-    background: color-mix(in srgb, var(--gold) 5%, transparent);
+    color: var(--brand-dark);
+    background: color-mix(in srgb, var(--brand-dark) 3%, transparent);
 }
 
 .quantityInput {
@@ -513,7 +513,7 @@
 }
 
 .actionFavoriteBtn:hover {
-    color: var(--gold);
+    color: var(--brand-dark);
     transform: scale(1.05);
 }
 

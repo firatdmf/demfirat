@@ -32,7 +32,7 @@
 
 .buttonIcon {
     font-size: 1.1rem;
-    color: var(--gold);
+    color: var(--primary-beige);
 }
 
 .buttonText {
@@ -84,7 +84,7 @@
 }
 
 .headerIcon {
-    color: var(--gold);
+    color: var(--primary-beige);
     font-size: 1.25rem;
 }
 
@@ -129,7 +129,7 @@
 .formInput:focus,
 .formTextarea:focus {
     outline: none;
-    border-color: var(--gold);
+    border-color: var(--brand-dark);
 }
 
 .formTextarea {
@@ -165,7 +165,7 @@
     justify-content: center;
     gap: 0.5rem;
     padding: 0.875rem 1.5rem;
-    background: var(--gold);
+    background: var(--brand-dark);
     color: #fff;
     border: none;
     border-radius: 10px;
@@ -176,7 +176,7 @@
 }
 
 .submitButton:hover:not(:disabled) {
-    background: #b8984f;
+    background: var(--brand-dark-hover);
 }
 
 .submitButton:disabled {

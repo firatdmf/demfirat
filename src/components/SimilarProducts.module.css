@@ -16,7 +16,7 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    scrollbar-color: #d4af37 #f5f5f5;
+    scrollbar-color: var(--brand-dark) #f5f5f5;
     padding-bottom: 1rem;
 }
 
@@ -30,7 +30,7 @@
 }
 
 .scrollContainer::-webkit-scrollbar-thumb {
-    background: #d4af37;
+    background: var(--brand-dark);
     border-radius: 4px;
 }
 
@@ -92,7 +92,7 @@
 .productPrice {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #d4af37;
+    color: var(--brand-dark);
 }
 
 .perMeter {
@@ -112,7 +112,7 @@
     width: 40px;
     height: 40px;
     border: 3px solid #f5f5f5;
-    border-top-color: #d4af37;
+    border-top-color: var(--brand-dark);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
 }

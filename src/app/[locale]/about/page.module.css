@@ -97,7 +97,7 @@
   top: 3rem;
   bottom: 3rem;
   width: 1px;
-  background: var(--gold);
+  background: var(--brand-dark);
   opacity: 0.35;
   transform: translateX(-50%);
 }
@@ -123,10 +123,10 @@
 .timelineDot {
   width: 14px;
   height: 14px;
-  background: var(--gold);
+  background: var(--brand-dark);
   border: 3px solid var(--ivory);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--gold);
+  box-shadow: 0 0 0 1px var(--brand-dark);
   z-index: 10;
   justify-self: center;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -134,7 +134,7 @@
 
 .timelineItem:hover .timelineDot {
   transform: scale(1.4);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold) 20%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-dark) 20%, transparent);
 }
 
 /* ========== Image Wrapper ========== */
@@ -211,7 +211,7 @@
   font-family: 'Jost', sans-serif;
   font-size: 3rem;
   font-weight: 300;
-  color: var(--brand-brown);
+  color: var(--brand-dark);
   margin-bottom: 0.5rem;
   letter-spacing: 0.08em;
   line-height: 1;

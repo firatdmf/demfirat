@@ -1830,18 +1830,18 @@ function ProductDetailCardView({
                             {/* Width arrow */}
                             <div className={classes.dimArrowH}>
                               <svg width="100%" height="16" viewBox="0 0 120 16" fill="none">
-                                <line x1="8" y1="8" x2="112" y2="8" stroke="#c9a961" strokeWidth="1.5" />
-                                <polygon points="2,8 10,4 10,12" fill="#c9a961" />
-                                <polygon points="118,8 110,4 110,12" fill="#c9a961" />
+                                <line x1="8" y1="8" x2="112" y2="8" stroke="var(--brand-dark)" strokeWidth="1.5" />
+                                <polygon points="2,8 10,4 10,12" fill="var(--brand-dark)" />
+                                <polygon points="118,8 110,4 110,12" fill="var(--brand-dark)" />
                               </svg>
                               <span className={classes.dimText}>{sizeUnit === 'in' ? `${cmToInch(Number(panelWidth))}″` : `${panelWidth} cm`}</span>
                             </div>
                             {/* Height arrow */}
                             <div className={classes.dimArrowV}>
                               <svg width="16" height="100%" viewBox="0 0 16 80" fill="none">
-                                <line x1="8" y1="8" x2="8" y2="72" stroke="#c9a961" strokeWidth="1.5" />
-                                <polygon points="8,2 4,10 12,10" fill="#c9a961" />
-                                <polygon points="8,78 4,70 12,70" fill="#c9a961" />
+                                <line x1="8" y1="8" x2="8" y2="72" stroke="var(--brand-dark)" strokeWidth="1.5" />
+                                <polygon points="8,2 4,10 12,10" fill="var(--brand-dark)" />
+                                <polygon points="8,78 4,70 12,70" fill="var(--brand-dark)" />
                               </svg>
                               <span className={classes.dimText}>{sizeUnit === 'in' ? `${cmToInch(Number(panelHeight))}″` : `${panelHeight} cm`}</span>
                             </div>

@@ -101,7 +101,7 @@
   width: 32px;
   height: 32px;
   border: 3px solid var(--light-gray);
-  border-top: 3px solid var(--gold);
+  border-top: 3px solid var(--brand-dark);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -139,7 +139,7 @@
 }
 
 .wishlistBtn:hover {
-  background: var(--gold);
+  background: var(--brand-dark-hover);
   color: white;
   transform: scale(1.1);
 }
@@ -152,7 +152,7 @@
   width: 36px;
   height: 36px;
   border: none;
-  background: color-mix(in srgb, var(--gold) 95%, transparent);
+  background: color-mix(in srgb, var(--brand-dark) 95%, transparent);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -163,13 +163,13 @@
   transition: all 0.3s ease;
   z-index: 3;
   backdrop-filter: blur(8px);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 40%, transparent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-dark) 40%, transparent);
 }
 
 .pdfBtn:hover {
-  background: var(--gold);
+  background: var(--brand-dark-hover);
   transform: scale(1.1) rotate(-5deg);
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--gold) 50%, transparent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--brand-dark) 50%, transparent);
 }
 
 /* Ready Made Curtain Badge - bottom-left of card, outside image */
@@ -179,9 +179,9 @@
   gap: 5px;
   margin: 8px 4px 10px auto;
   padding: 3px 9px 3px 7px;
-  background: color-mix(in srgb, var(--gold) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
-  color: #8a7438;
+  background: color-mix(in srgb, var(--brand-dark) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-dark) 50%, transparent);
+  color: var(--brand-dark);
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.6rem;
   font-weight: 600;
@@ -197,8 +197,8 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 18%, transparent);
+  background: var(--brand-dark);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-dark) 18%, transparent);
   flex-shrink: 0;
 }
 
@@ -274,7 +274,7 @@
 }
 
 .actionBtn:hover {
-  background: var(--gold);
+  background: var(--brand-dark-hover);
   color: white;
   transform: scale(1.05);
 }
@@ -319,8 +319,8 @@
 
 .colorSwatch:hover {
   transform: scale(1.15);
-  border-color: var(--gold);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
+  border-color: var(--brand-dark);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 .fabricSwatch {
@@ -339,8 +339,8 @@
 
 .fabricSwatch:hover {
   transform: scale(1.15);
-  border-color: var(--gold);
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
+  border-color: var(--brand-dark);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 .swatchesLabel {
@@ -369,9 +369,9 @@
 }
 
 .moreSwatches:hover {
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
   background: #fff;
-  color: var(--gold);
+  color: var(--brand-dark);
   transform: scale(1.15);
 }
 
@@ -406,8 +406,8 @@
 
 .colorSwatchSmall:hover {
   transform: scale(1.2);
-  border-color: var(--gold);
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--gold) 25%, transparent);
+  border-color: var(--brand-dark);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--brand-dark) 25%, transparent);
 }
 
 .fabricSwatchSmall {
@@ -430,8 +430,8 @@
 
 .fabricSwatchSmall:hover {
   transform: scale(1.2);
-  border-color: var(--gold);
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--gold) 25%, transparent);
+  border-color: var(--brand-dark);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--brand-dark) 25%, transparent);
 }
 
 .moreSwatchesSmall {
@@ -452,9 +452,9 @@
 }
 
 .moreSwatchesSmall:hover {
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
   background: #fff;
-  color: var(--gold);
+  color: var(--brand-dark);
   transform: scale(1.2);
 }
 
@@ -491,7 +491,7 @@
 }
 
 .cardContainer:hover .productTitle {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .productSku {
@@ -541,7 +541,7 @@
 }
 
 .filledStar {
-  color: var(--gold);
+  color: var(--brand-dark);
   line-height: 1;
 }
 
@@ -642,7 +642,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--gold);
+  color: var(--brand-dark);
   font-style: italic;
 }
 
@@ -675,13 +675,13 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.7rem;
   font-weight: 500;
-  color: #9e8a5e;
+  color: var(--text-muted);
   line-height: 1.2;
 }
 
 .trustBadge svg {
   flex-shrink: 0;
-  stroke: var(--bronze);
+  stroke: var(--brand-dark);
 }
 
 /* Responsive Design */

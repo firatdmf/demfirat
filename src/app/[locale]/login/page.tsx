@@ -206,10 +206,9 @@ export default function LoginPage() {
                 {showPassword ? <FaEyeSlash /> : <FaEye />}
               </button>
             </div>
-            <div className="text-right mt-2">
+            <div className={classes.forgotLink}>
               <Link
                 href={`/${locale}/forgot-password`}
-                className="text-sm text-yellow-600 hover:text-yellow-700 transition-colors"
               >
                 {t.forgotPassword}
               </Link>

@@ -72,11 +72,11 @@ export default function LocaleSwitcher() {
           font-family: var(--font-body, 'Montserrat', sans-serif);
         }
         .locale-select:hover {
-          color: var(--gold);
+          color: var(--brand-dark);
         }
         .locale-select:focus {
           outline: none;
-          color: var(--gold);
+          color: var(--brand-dark);
         }
         .locale-select:disabled {
           opacity: 0.5;

@@ -56,7 +56,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.5rem 1rem;
-  background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+  background: var(--brand-dark);
   color: white;
   text-decoration: none;
   border-radius: 20px;
@@ -65,13 +65,13 @@
   font-size: 0.8rem;
   text-align: center;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--gold) 30%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 30%, transparent);
   white-space: nowrap;
 }
 
 .ProductGrid .clearFiltersButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 40%, transparent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-dark) 40%, transparent);
 }
 
 /* Filter Actions Container */
@@ -148,12 +148,12 @@
 }
 
 .ProductGrid .filterContent::-webkit-scrollbar-thumb {
-  background: var(--gold);
+  background: var(--brand-dark);
   border-radius: 3px;
 }
 
 .ProductGrid .filterContent::-webkit-scrollbar-thumb:hover {
-  background: var(--bronze);
+  background: var(--brand-dark-hover);
 }
 
 /* Filter Section (Each Attribute) */
@@ -189,7 +189,7 @@
 /* Chevron Icon */
 .ProductGrid .chevron {
   flex-shrink: 0;
-  color: var(--gold);
+  color: var(--brand-dark);
   transition: transform 0.3s ease;
 }
 
@@ -212,11 +212,11 @@
 }
 
 .ProductGrid .filterSectionContent::-webkit-scrollbar-track {
-  background: color-mix(in srgb, var(--gold) 5%, transparent);
+  background: color-mix(in srgb, var(--brand-dark) 3%, transparent);
 }
 
 .ProductGrid .filterSectionContent::-webkit-scrollbar-thumb {
-  background: var(--gold);
+  background: var(--brand-dark);
   border-radius: 2px;
 }
 
@@ -242,14 +242,14 @@
 
 .ProductGrid .filterOption:hover {
   background: rgb(250, 245, 235);
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
   transform: translateX(2px);
-  box-shadow: 0 2px 6px color-mix(in srgb, var(--gold) 12%, transparent);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--brand-dark) 12%, transparent);
 }
 
 .ProductGrid .checkbox {
   flex-shrink: 0;
-  color: var(--gold);
+  color: var(--brand-dark);
   font-size: 1rem;
   display: flex;
   align-items: center;
@@ -321,7 +321,7 @@
 
 .ProductGrid .sortSelect:focus {
   outline: none;
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
 }
 
 /* ── Active filter chips (removable) ── */
@@ -355,7 +355,7 @@
 
 .ProductGrid .activeChipX {
   font-weight: 700;
-  color: var(--brand-brown);
+  color: var(--brand-dark);
 }
 
 .ProductGrid .clearAllChip {
@@ -368,7 +368,7 @@
 }
 
 .ProductGrid .clearAllChip:hover {
-  color: var(--brand-brown);
+  color: var(--brand-dark);
 }
 
 /* ── Filter option extras: color swatch dot + per-option product count ── */
@@ -390,7 +390,7 @@
 .ProductGrid .loadMoreButton {
   padding: 15px;
   background-color: #252525;
-  color: #d19e25;
+  color: var(--primary-beige);
   font-size: 1.3rem;
   margin: auto;
   width: max-content;
@@ -431,8 +431,8 @@
 }
 
 .ProductGrid .searchTerm:focus {
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 10%, transparent);
+  border-color: var(--brand-dark);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
 
 .ProductGrid .searchTerm::placeholder {
@@ -442,8 +442,8 @@
 .ProductGrid .searchButton {
   width: 60px;
   height: 56px;
-  border: 2px solid var(--gold);
-  background: var(--gold);
+  border: 2px solid var(--brand-dark);
+  background: var(--brand-dark);
   text-align: center;
   color: white;
   border-radius: 0 50px 50px 0;
@@ -456,8 +456,8 @@
 }
 
 .ProductGrid .searchButton:hover {
-  background: var(--bronze);
-  border-color: var(--bronze);
+  background: var(--brand-dark-hover);
+  border-color: var(--brand-dark);
   transform: scale(1.02);
   padding: 0;
 }
@@ -528,7 +528,7 @@
   display: block;
   width: 100px;
   height: 4px;
-  background: var(--gold);
+  background: var(--brand-dark);
   margin: 0 auto 1.5rem;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
@@ -555,7 +555,7 @@
 /* Mobile Filter Button */
 .ProductGrid .mobileFilterButton {
   display: inline-flex;
-  background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+  background: var(--brand-dark);
   color: white;
   border: none;
   border-radius: 10px;
@@ -564,7 +564,7 @@
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 40%, transparent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-dark) 40%, transparent);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   align-items: center;
   justify-content: center;
@@ -573,7 +573,7 @@
 
 .ProductGrid .mobileFilterButton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--gold) 50%, transparent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--brand-dark) 50%, transparent);
 }
 
 .ProductGrid .mobileFilterButton:active {
@@ -718,9 +718,9 @@
 }
 
 .ProductGrid .closeDrawerButton:hover {
-  background: var(--gold);
+  background: var(--brand-dark-hover);
   color: white;
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
   transform: rotate(90deg);
 }
 
@@ -748,7 +748,7 @@
 .ProductGrid .mobileApplyButton {
   width: 100%;
   padding: 1rem;
-  background: var(--gold);
+  background: var(--brand-dark);
   color: white;
   border: none;
   border-radius: 8px;
@@ -760,7 +760,7 @@
 }
 
 .ProductGrid .mobileApplyButton:hover {
-  background: var(--bronze);
+  background: var(--brand-dark-hover);
   transform: translateY(-2px);
 }
 
@@ -1037,7 +1037,7 @@
 }
 
 .priceInput:focus {
-  border-color: var(--gold);
+  border-color: var(--brand-dark);
 }
 
 .priceInput::placeholder {
@@ -1057,9 +1057,9 @@
   justify-content: center;
   width: 34px;
   height: 34px;
-  border: 1.5px solid var(--gold);
+  border: 1.5px solid var(--brand-dark);
   border-radius: 8px;
-  background: var(--gold);
+  background: var(--brand-dark);
   color: white;
   cursor: pointer;
   flex-shrink: 0;
@@ -1067,8 +1067,8 @@
 }
 
 .priceApplyBtn:hover {
-  background: var(--bronze);
-  border-color: var(--bronze);
+  background: var(--brand-dark-hover);
+  border-color: var(--brand-dark);
 }
 
 .priceRanges {
@@ -1093,11 +1093,11 @@
 }
 
 .priceRangeBtn:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .priceRangeActive {
-  color: var(--gold);
+  color: var(--brand-dark);
   font-weight: 600;
 }
 
@@ -1130,10 +1130,10 @@
 }
 
 .categoryTab:hover {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--brand-dark);
+  color: var(--brand-dark);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 15%, transparent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-dark) 15%, transparent);
 }
 
 .categoryTab svg {
@@ -1142,15 +1142,15 @@
 }
 
 .categoryTabActive {
-  background: linear-gradient(135deg, var(--gold) 0%, #d4b872 100%);
+  background: var(--brand-dark);
   color: #fff !important;
-  border-color: var(--gold);
-  box-shadow: 0 4px 16px color-mix(in srgb, var(--gold) 35%, transparent);
+  border-color: var(--brand-dark);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--brand-dark) 35%, transparent);
 }
 
 .categoryTabActive:hover {
   color: #fff !important;
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 45%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-dark) 45%, transparent);
 }
 
 .categoryTabActive svg {

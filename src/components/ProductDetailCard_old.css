@@ -52,7 +52,7 @@
   max-height: 100px;
 }
 .ProductDetailCardPage .img-item .clicked {
-  border: 3px solid #d19e25;
+  border: 3px solid var(--brand-dark);
 }
 .ProductDetailCardPage .img-item .non-clicked {
   opacity: 0.8;
@@ -92,7 +92,7 @@
 
 .ProductDetailCardPage .karvenTitle {
   font-size: 2.5rem;
-  color: #d19e25;
+  color: var(--brand-dark);
 }
 .ProductDetailCardPage .product-title::after {
   content: "";
@@ -111,7 +111,7 @@
   display: inline-block;
   margin-bottom: 0.5rem;
   margin-right: 5px;
-  background: #d19e25;
+  background: var(--brand-dark);
   color: #fff;
   padding: 0 0.3rem;
   transition: all 0.5s ease;

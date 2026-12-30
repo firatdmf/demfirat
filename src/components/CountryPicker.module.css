@@ -68,11 +68,11 @@
 .check {
   flex-shrink: 0;
   font-size: 0.75rem;
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .active {
-  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  background: color-mix(in srgb, var(--brand-dark) 6%, transparent);
 }
 
 .empty {

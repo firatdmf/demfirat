@@ -166,7 +166,7 @@ export default function OrderConfirmationPage() {
         <div style={{
           width: '80px',
           height: '3px',
-          background: 'linear-gradient(90deg, transparent, var(--gold), transparent)',
+          background: 'linear-gradient(90deg, transparent, var(--brand-dark), transparent)',
           margin: '2rem auto'
         }} />
 
@@ -208,22 +208,22 @@ export default function OrderConfirmationPage() {
               alignItems: 'center',
               gap: '0.5rem',
               padding: '1rem 2rem',
-              background: 'linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%)',
+              background: 'var(--brand-dark)',
               color: 'white',
               textDecoration: 'none',
               borderRadius: '10px',
               fontWeight: 600,
               fontSize: '1rem',
-              boxShadow: '0 4px 15px rgba(201, 169, 97, 0.3)',
+              boxShadow: '0 4px 15px rgba(58, 37, 24, 0.3)',
               transition: 'all 0.3s ease'
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'translateY(-2px)';
-              e.currentTarget.style.boxShadow = '0 6px 20px rgba(201, 169, 97, 0.4)';
+              e.currentTarget.style.boxShadow = '0 6px 20px rgba(58, 37, 24, 0.4)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = '0 4px 15px rgba(201, 169, 97, 0.3)';
+              e.currentTarget.style.boxShadow = '0 4px 15px rgba(58, 37, 24, 0.3)';
             }}
           >
             <FaHome />
@@ -238,12 +238,12 @@ export default function OrderConfirmationPage() {
               gap: '0.5rem',
               padding: '1rem 2rem',
               background: 'white',
-              color: 'var(--gold)',
+              color: 'var(--brand-dark)',
               textDecoration: 'none',
               borderRadius: '10px',
               fontWeight: 600,
               fontSize: '1rem',
-              border: '2px solid var(--gold)',
+              border: '2px solid var(--brand-dark)',
               transition: 'all 0.3s ease'
             }}
             onMouseEnter={(e) => {

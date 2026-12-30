@@ -110,7 +110,7 @@ function UnsubscribeContent() {
                         </p>
                         <button type="button" onClick={unsubscribe} style={{
                             padding: '0.8rem 2rem',
-                            background: 'var(--brand-brown)',
+                            background: 'var(--brand-dark)',
                             color: 'white',
                             border: 'none',
                             borderRadius: '6px',
@@ -164,7 +164,7 @@ function UnsubscribeContent() {
                 <Link href={lang === 'en' ? '/' : `/${lang}`} style={{
                     display: 'block',
                     marginTop: '1.75rem',
-                    color: 'var(--brand-brown)',
+                    color: 'var(--brand-dark)',
                     textDecoration: 'underline',
                     fontFamily: "'Montserrat', sans-serif",
                     fontSize: '0.85rem',

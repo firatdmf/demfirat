@@ -46,7 +46,7 @@
   left: 0;
   width: 60px;
   height: 2px;
-  background-color: #b07850;
+  background-color: var(--brand-dark);
   border-radius: 2px;
 }
 
@@ -111,7 +111,7 @@
   display: block;
   width: 60px;
   height: 2px;
-  background: #b07850;
+  background: var(--brand-dark);
   margin: 0 auto 2.5rem;
   border-radius: 2px;
 }
@@ -120,7 +120,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.72rem;
   font-weight: 600;
-  color: #9a5c3a;
+  color: var(--brand-dark);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   text-align: center;
@@ -138,7 +138,7 @@
 
 .ctaButton {
   display: inline-block;
-  color: #9a5c3a;
+  color: var(--brand-dark);
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 1rem;
   font-weight: 500;

@@ -1,7 +1,7 @@
 .blogStrip {
     background: var(--ivory);
     padding: var(--section-py, 5.5rem) var(--section-px, 2rem);
-    border-top: 1px solid color-mix(in srgb, var(--brand-brown) 8%, transparent);
+    border-top: 1px solid color-mix(in srgb, var(--brand-dark) 8%, transparent);
 }
 
 .container {
@@ -43,11 +43,11 @@
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.08em;
-    color: var(--brand-brown);
+    color: var(--brand-dark);
     text-decoration: none;
     white-space: nowrap;
     padding-bottom: 0.35rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--brand-brown) 35%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--brand-dark) 35%, transparent);
     transition: border-color 0.25s ease, color 0.25s ease;
 }
 

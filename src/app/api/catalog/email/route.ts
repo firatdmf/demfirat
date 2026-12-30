@@ -88,7 +88,7 @@ export async function POST(request: NextRequest) {
             <p style="color: #999; font-size: 12px; text-align: center; margin-top: 40px;">
                 Sevgilerle,<br>
                 <strong>Karven Home Collection</strong><br>
-                <a href="https://www.demfirat.com" style="color: #c9a961;">www.demfirat.com</a>
+                <a href="https://www.demfirat.com" style="color: #3a2518;">www.demfirat.com</a>
             </p>
         </div>
         `;

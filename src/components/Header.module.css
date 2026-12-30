@@ -62,7 +62,7 @@
 }
 
 .marqueeDot {
-  color: var(--gold);
+  color: var(--primary-beige);
   font-size: 0.6rem;
 }
 
@@ -144,14 +144,14 @@
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--gold);
+  background: var(--brand-dark);
   transition: width 0.3s ease;
 }
 
 .navLink:hover {
   /* No font-weight change on hover — a 500→900 jump reflows the whole
      nav row; the color + underline animation is signal enough. */
-  color: var(--brand-brown);
+  color: var(--brand-dark);
 }
 
 .navLink:hover::after {
@@ -243,7 +243,7 @@
   letter-spacing: 0.04em;
   margin: 0 0 0.5rem 0;
   padding-bottom: 0.4rem;
-  border-bottom: 2px solid var(--gold);
+  border-bottom: 2px solid var(--brand-dark);
 }
 
 .megaMenuItem {
@@ -256,7 +256,7 @@
 }
 
 .megaMenuItem:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .megaMenuImage {
@@ -294,7 +294,7 @@
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.1em;
-  color: var(--gold);
+  color: var(--primary-beige);
 }
 
 
@@ -324,8 +324,8 @@
 }
 
 .iconButton:hover {
-  color: var(--brand-brown);
-  background: color-mix(in srgb, var(--brand-brown) 8%, transparent);
+  color: var(--brand-dark);
+  background: color-mix(in srgb, var(--brand-dark) 4%, transparent);
 }
 
 .cartButton {
@@ -343,8 +343,8 @@
 }
 
 .cartButton:hover {
-  color: var(--brand-brown);
-  background: color-mix(in srgb, var(--brand-brown) 8%, transparent);
+  color: var(--brand-dark);
+  background: color-mix(in srgb, var(--brand-dark) 4%, transparent);
 }
 
 .cartBadge {
@@ -412,8 +412,8 @@
 }
 
 .userDropdownItem:hover {
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
-  color: var(--gold);
+  background: color-mix(in srgb, var(--brand-dark) 5%, transparent);
+  color: var(--brand-dark);
 }
 
 /* ── Inline Search Bar (replaces header content) ── */
@@ -445,8 +445,8 @@
 
 .searchForm:focus-within {
   background: #ffffff;
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 10%, transparent);
+  border-color: var(--brand-dark);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
 
 .searchIcon {
@@ -483,7 +483,7 @@
 }
 
 .clearButton:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .searchCloseBtn {
@@ -504,7 +504,7 @@
 }
 
 .searchCloseBtn:hover {
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 /* ── Search Results Dropdown (below header) ── */
@@ -553,7 +553,7 @@
 }
 
 .searchResultCard:hover {
-  background: color-mix(in srgb, var(--gold) 6%, transparent);
+  background: color-mix(in srgb, var(--brand-dark) 3%, transparent);
 }
 
 .searchResultCardImage {
@@ -591,26 +591,26 @@
 .searchResultCardPrice {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .searchViewAll {
   width: 100%;
   padding: 1rem;
   margin-top: 1rem;
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  background: color-mix(in srgb, var(--brand-dark) 5%, transparent);
   border: none;
   border-radius: 8px;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--brand-dark);
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
 .searchViewAll:hover {
-  background: color-mix(in srgb, var(--gold) 20%, transparent);
+  background: color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
 
 .noResults {
@@ -630,7 +630,7 @@
   width: 24px;
   height: 24px;
   border: 3px solid #f0f0f0;
-  border-top-color: var(--gold);
+  border-top-color: var(--brand-dark);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -721,8 +721,8 @@
 }
 
 .mobileNavLink:hover {
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
-  color: var(--gold);
+  background: color-mix(in srgb, var(--brand-dark) 5%, transparent);
+  color: var(--brand-dark);
 }
 
 .mobileSubLink {
@@ -735,19 +735,19 @@
 }
 
 .mobileSubLink:hover {
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
-  color: var(--gold);
+  background: color-mix(in srgb, var(--brand-dark) 5%, transparent);
+  color: var(--brand-dark);
 }
 
 .mobileIcon {
   font-size: 1rem;
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .mobileDivider {
   margin: 0.75rem 1.5rem;
   border: none;
-  border-top: 1px solid color-mix(in srgb, var(--gold) 20%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--brand-dark) 20%, transparent);
 }
 
 .mobileLocale {
@@ -776,7 +776,7 @@
   align-items: center;
   gap: 5px;
   background: none;
-  border: 1.5px solid color-mix(in srgb, var(--brand-brown) 25%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--brand-dark) 25%, transparent);
   border-radius: 20px;
   padding: 5px 12px;
   cursor: pointer;
@@ -789,14 +789,14 @@
 }
 
 .currencyBtn:hover {
-  border-color: var(--brand-brown);
-  color: var(--brand-brown);
-  background: color-mix(in srgb, var(--brand-brown) 6%, transparent);
+  border-color: var(--brand-dark);
+  color: var(--brand-dark);
+  background: color-mix(in srgb, var(--brand-dark) 3%, transparent);
 }
 
 .currencySymbol {
   font-size: 0.9rem;
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .currencyCode {
@@ -852,13 +852,13 @@
 }
 
 .currencyOption:hover {
-  background: color-mix(in srgb, var(--gold) 10%, transparent);
-  color: var(--gold);
+  background: color-mix(in srgb, var(--brand-dark) 5%, transparent);
+  color: var(--brand-dark);
 }
 
 .currencyOptionActive {
-  background: color-mix(in srgb, var(--gold) 15%, transparent) !important;
-  color: #b8922e !important;
+  background: color-mix(in srgb, var(--brand-dark) 7%, transparent) !important;
+  color: var(--brand-dark) !important;
   font-weight: 700;
 }
 
@@ -866,7 +866,7 @@
   width: 16px;
   text-align: center;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--brand-dark);
 }
 
 .currencyOptionCode {
@@ -897,7 +897,7 @@
 
 .mobileCurrencyChip {
   padding: 5px 12px;
-  border: 1.5px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  border: 1.5px solid color-mix(in srgb, var(--brand-dark) 30%, transparent);
   border-radius: 20px;
   background: none;
   font-family: var(--font-body, 'Montserrat', sans-serif);
@@ -909,15 +909,15 @@
 }
 
 .mobileCurrencyChip:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 6%, transparent);
+  border-color: var(--brand-dark);
+  color: var(--brand-dark);
+  background: color-mix(in srgb, var(--brand-dark) 3%, transparent);
 }
 
 .mobileCurrencyChipActive {
-  border-color: var(--gold) !important;
-  background: color-mix(in srgb, var(--gold) 18%, transparent) !important;
-  color: #b8922e !important;
+  border-color: var(--brand-dark) !important;
+  background: color-mix(in srgb, var(--brand-dark) 9%, transparent) !important;
+  color: var(--brand-dark) !important;
 }
 
 /* ── Responsive ── */

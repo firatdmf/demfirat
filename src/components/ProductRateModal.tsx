@@ -85,7 +85,7 @@ export default function ProductRateModal({
                     onMouseLeave={() => setHoverRating(0)}
                     onClick={() => setRating(i)}
                     style={{
-                        color: i <= displayRating ? '#f59e0b' : '#d1d5db',
+                        color: i <= displayRating ? 'var(--brand-dark)' : '#d1d5db',
                         cursor: 'pointer',
                         fontSize: '2rem',
                         transition: 'color 0.2s'

@@ -236,7 +236,7 @@ export async function POST(request: NextRequest) {
                     </tr>
                     <tr>
                       <td style="font-family:'Montserrat',Arial,sans-serif;font-size:18px;font-weight:700;color:#1a1a1a;">#${orderId}</td>
-                      <td style="font-family:'Montserrat',Arial,sans-serif;font-size:18px;font-weight:700;color:#c9a961;text-align:right;">${totalTRY.toFixed(2)} ${currency}</td>
+                      <td style="font-family:'Montserrat',Arial,sans-serif;font-size:18px;font-weight:700;color:#3a2518;text-align:right;">${totalTRY.toFixed(2)} ${currency}</td>
                     </tr>
                   </table>
                 </td>
@@ -275,7 +275,7 @@ export async function POST(request: NextRequest) {
         <!-- Divider -->
         <tr>
           <td style="padding:0 40px;">
-            <div style="height:1px;background:linear-gradient(90deg,transparent,#c9a961,transparent);"></div>
+            <div style="height:1px;background:linear-gradient(90deg,transparent,#3a2518,transparent);"></div>
           </td>
         </tr>
 
@@ -283,7 +283,7 @@ export async function POST(request: NextRequest) {
         <tr>
           <td style="padding:24px 40px 30px;text-align:center;">
             <p style="font-family:'Montserrat',Arial,sans-serif;font-size:13px;color:#888;margin:0 0 16px;">Siparişiniz en kısa sürede kargoya verilecektir.</p>
-            <a href="https://www.demfirat.com" style="display:inline-block;padding:12px 32px;background:linear-gradient(135deg,#c9a961,#b8956a);color:white;text-decoration:none;border-radius:30px;font-family:'Montserrat',Arial,sans-serif;font-size:14px;font-weight:600;">Alışverişe Devam Et</a>
+            <a href="https://www.demfirat.com" style="display:inline-block;padding:12px 32px;background:#3a2518;color:white;text-decoration:none;border-radius:30px;font-family:'Montserrat',Arial,sans-serif;font-size:14px;font-weight:600;">Alışverişe Devam Et</a>
           </td>
         </tr>
 

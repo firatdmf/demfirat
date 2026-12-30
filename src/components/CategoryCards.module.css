@@ -80,7 +80,7 @@
 }
 
 .card:hover .labelCta {
-    color: var(--brand-brown);
+    color: var(--brand-dark);
     gap: 0.6rem;
 }
 

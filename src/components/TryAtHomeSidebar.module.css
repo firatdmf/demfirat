@@ -98,25 +98,25 @@
 }
 
 .uploadBtn {
-    background: linear-gradient(135deg, var(--gold) 0%, var(--bronze) 100%);
+    background: var(--brand-dark);
     color: white;
     border: none;
-    box-shadow: 0 4px 15px color-mix(in srgb, var(--gold) 30%, transparent);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--brand-dark) 30%, transparent);
 }
 
 .uploadBtn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px color-mix(in srgb, var(--gold) 40%, transparent);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-dark) 40%, transparent);
 }
 
 .cameraBtn {
     background: white;
-    color: var(--gold);
-    border: 2px solid var(--gold);
+    color: var(--brand-dark);
+    border: 2px solid var(--brand-dark);
 }
 
 .cameraBtn:hover {
-    background: color-mix(in srgb, var(--gold) 10%, transparent);
+    background: color-mix(in srgb, var(--brand-dark) 5%, transparent);
 }
 
 .previewSection {
@@ -299,8 +299,8 @@
 }
 
 .resetBtn:hover {
-    border-color: var(--gold);
-    color: var(--gold);
+    border-color: var(--brand-dark);
+    color: var(--brand-dark);
 }
 
 @keyframes fadeIn {

@@ -99,7 +99,7 @@ export function welcomeEmail(email: string, locale: unknown, source: WelcomeSour
         </tr>
         <tr>
           <td style="padding:0 40px 36px;text-align:center;">
-            <a href="${base}${copy.path}" style="display:inline-block;padding:13px 32px;background:#944f05;color:white;text-decoration:none;border-radius:6px;font-family:${sans};font-size:14px;font-weight:600;">${copy.button[lang]}</a>
+            <a href="${base}${copy.path}" style="display:inline-block;padding:13px 32px;background:#3a2518;color:white;text-decoration:none;border-radius:6px;font-family:${sans};font-size:14px;font-weight:600;">${copy.button[lang]}</a>
           </td>
         </tr>
         <tr>
@@ -110,7 +110,7 @@ export function welcomeEmail(email: string, locale: unknown, source: WelcomeSour
             <p style="font-family:${sans};font-size:12px;color:#999;margin:0;">
               ${text.signoff[lang]}<br>
               <strong>DEMFIRAT | Karven Home Collection</strong><br>
-              <a href="${SITE}" style="color:#944f05;text-decoration:none;">www.demfirat.com</a>
+              <a href="${SITE}" style="color:#3a2518;text-decoration:none;">www.demfirat.com</a>
             </p>
           </td>
         </tr>

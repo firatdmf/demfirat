@@ -15,8 +15,6 @@
   --text-dark: #2c2c2c;
   /* Secondary text: captions, dates, labels, hints. */
   --text-muted: #666666;
-  --gold: #c9a961;
-  --bronze: #b8956a;
   --white: #ffffff;
   --discount-red: #c62828;
 
@@ -28,11 +26,10 @@
      fallbacks scattered across component CSS; defined here so there is a
      single source of truth. */
   --earth-bark: #3d2e22;
-  --earth-terracotta: #b5735a;
   --earth-muted: #8a7060;
-  --brand-brown: #944f05;
-  /* Deepest brand brown: announcement bar and header wordmark. */
+  /* Deepest brand brown: announcement bar, logo, and the buttons and links people act on. */
   --brand-dark: #3a2518;
+  --brand-dark-hover: #573a28;
 
   /* Typography */
   --font-heading: var(--font-cormorant, 'Cormorant Garamond'), Georgia, serif;
@@ -110,7 +107,6 @@ a {
 
 Link:hover,
 a:hover {
-  color: var(--gold);
   cursor: pointer;
 }
 

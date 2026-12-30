@@ -2,7 +2,7 @@
   background: linear-gradient(180deg, #ede3d5 0%, #faf8f5 100%);
   padding: var(--section-py, 5.5rem) var(--section-px, 2rem);
   overflow: hidden;
-  border-top: 1px solid color-mix(in srgb, var(--brand-brown) 8%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--brand-dark) 8%, transparent);
 }
 
 .container {
@@ -79,7 +79,7 @@
   font-size: 2.1rem;
   font-weight: 600;
   line-height: 1.1;
-  color: var(--brand-brown);
+  color: var(--brand-dark);
 }
 
 .statLabel {
@@ -115,9 +115,9 @@
 }
 
 .storyButton:hover {
-  background: var(--brand-brown);
+  background: var(--brand-dark-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-brown) 25%, transparent);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-dark) 25%, transparent);
   color: #fdf6ee;
 }
 
