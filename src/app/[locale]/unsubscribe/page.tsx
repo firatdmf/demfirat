@@ -96,7 +96,7 @@ function UnsubscribeContent() {
                     letterSpacing: '2px',
                     marginBottom: '2rem',
                 }}>
-                    <BrandLogo />
+                    <BrandLogo stacked />
                 </div>
 
                 {status === 'confirm' && (

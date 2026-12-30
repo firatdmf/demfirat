@@ -22,7 +22,7 @@ export default function ResetPasswordPage() {
             <div className={classes.loginContainer}>
                 <div className={classes.loginCard}>
                     <div className={classes.logoSection}>
-                        <span className={classes.logoText}><BrandLogo /></span>
+                        <span className={classes.logoText}><BrandLogo stacked /></span>
                         <h1 className={classes.title} style={{ color: '#c33' }}>Invalid Link</h1>
                         <p className={classes.subtitle}>This password reset link is invalid or missing.</p>
                     </div>
@@ -85,7 +85,7 @@ export default function ResetPasswordPage() {
             <div className={classes.loginCard}>
                 {/* Logo Section */}
                 <div className={classes.logoSection}>
-                    <span className={classes.logoText}><BrandLogo /></span>
+                    <span className={classes.logoText}><BrandLogo stacked /></span>
                     <h1 className={classes.title}>Reset Password</h1>
                     <p className={classes.subtitle}>Enter your new password below</p>
                 </div>

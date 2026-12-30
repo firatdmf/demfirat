@@ -141,7 +141,7 @@ export default function LoginPage() {
       <div className={classes.loginCard}>
         {/* Logo Section */}
         <div className={classes.logoSection}>
-          <span className={classes.logoText}><BrandLogo /></span>
+          <span className={classes.logoText}><BrandLogo stacked /></span>
           <h1 className={classes.title}>{t.welcomeBack}</h1>
           <p className={classes.subtitle}>{t.signInSubtitle}</p>
         </div>

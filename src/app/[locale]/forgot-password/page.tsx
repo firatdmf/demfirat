@@ -42,7 +42,7 @@ export default function ForgotPasswordPage() {
             <div className={classes.loginCard}>
                 {/* Logo Section */}
                 <div className={classes.logoSection}>
-                    <span className={classes.logoText}><BrandLogo /></span>
+                    <span className={classes.logoText}><BrandLogo stacked /></span>
                     <h1 className={classes.title}>Forgot Password?</h1>
                     <p className={classes.subtitle}>Enter your email to reset your password</p>
                 </div>

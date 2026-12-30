@@ -1,0 +1,54 @@
+/* Sized in em: the element around the logo sets its size, font and color. */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.406em;
+  white-space: nowrap;
+}
+
+.mark {
+  flex-shrink: 0;
+  width: 1.758em;
+  height: 0.972em;
+}
+
+/* The line is exactly as tall as the capitals, so the name centers on the mark. */
+.name {
+  line-height: 0.7;
+}
+
+/* The double D above the name. */
+.stacked {
+  flex-direction: column;
+  gap: 0.5em;
+  font-size: 0.8em;
+}
+
+.stacked .mark {
+  width: 3.014em;
+  height: 1.667em;
+}
+
+.stacked .name {
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+}
+
+/* The header's logo: beside the name on phones and tablets, above it on computers. */
+@media (min-width: 1025px) {
+  .responsive {
+    flex-direction: column;
+    gap: 0.5em;
+    font-size: 0.8em;
+  }
+
+  .responsive .mark {
+    width: 3.014em;
+    height: 1.667em;
+  }
+
+  .responsive .name {
+    letter-spacing: 0.3em;
+    margin-right: -0.3em;
+  }
+}

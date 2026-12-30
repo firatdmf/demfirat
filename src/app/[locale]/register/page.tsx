@@ -188,7 +188,7 @@ export default function RegisterPage() {
       <div className={classes.registerCard}>
         {/* Logo Section */}
         <div className={classes.logoSection}>
-          <span className={classes.logoText}><BrandLogo /></span>
+          <span className={classes.logoText}><BrandLogo stacked /></span>
           <h1 className={classes.title}>{t.title}</h1>
           <p className={classes.subtitle}>{t.subtitle}</p>
         </div>

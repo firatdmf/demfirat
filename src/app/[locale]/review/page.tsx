@@ -161,7 +161,7 @@ function ReviewForm() {
         return (
             <div style={styles.container}>
                 <div style={styles.card}>
-                    <div style={styles.logo}><BrandLogo /></div>
+                    <div style={styles.logo}><BrandLogo stacked /></div>
                     {product?.image && (
                         <div style={styles.productPreview}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -193,7 +193,7 @@ function ReviewForm() {
             `}</style>
 
             <div style={styles.card}>
-                <div style={styles.logo}><BrandLogo /></div>
+                <div style={styles.logo}><BrandLogo stacked /></div>
                 {product?.image && (
                     <div style={styles.productPreview}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}

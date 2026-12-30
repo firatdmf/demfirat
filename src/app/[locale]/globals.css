@@ -84,6 +84,14 @@ html {
   }
 }
 
+/* On computers the header holds the stacked logo: 34px announcement, 88px bar, 1px line. */
+@media (min-width: 1025px) {
+  html {
+    --header-height: 123px;
+    scroll-padding-top: 108px;
+  }
+}
+
 body {
   font-family: var(--font-body);
   color: var(--text-dark);
