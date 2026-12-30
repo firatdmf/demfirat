@@ -101,6 +101,23 @@ html {
   }
 }
 
+/* The space kept free under the fixed header is the header's own height. */
+html {
+  --header-height: 90px;
+}
+
+@media (max-width: 768px) {
+  html {
+    --header-height: 82px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    --header-height: 78px;
+  }
+}
+
 /* On computers the header holds the stacked logo: 34px announcement, 88px bar, 1px line. */
 @media (min-width: 1025px) {
   html {

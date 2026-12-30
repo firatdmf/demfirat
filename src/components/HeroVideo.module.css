@@ -335,6 +335,13 @@
   }
 }
 
+/* The narrowest phones: Contact moves down, clear of the two buttons above it. */
+@media (max-width: 350px) {
+  .watermarkCover {
+    bottom: 1.25rem;
+  }
+}
+
 /* On computers the header and the banner together fit on one screen; the video is
    trimmed a little at the top and bottom instead of running past the fold. */
 @media (min-width: 1025px) {
