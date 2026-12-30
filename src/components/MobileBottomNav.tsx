@@ -6,10 +6,11 @@ import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { FaHome, FaTh, FaShoppingCart, FaBox, FaHeart, FaUser, FaTimes } from 'react-icons/fa';
 import { useCart } from '@/contexts/CartContext';
-import { getCurtainSections, getTopNavItems } from '@/lib/navMenu';
+import { getCurtainSections } from '@/lib/navMenu';
+import type { ProductGroup } from '@/lib/productGroups';
 import styles from './MobileBottomNav.module.css';
 
-const MobileBottomNav = () => {
+const MobileBottomNav = ({ menuGroups }: { menuGroups: ProductGroup[] }) => {
     const pathname = usePathname();
     const locale = useLocale();
     const t = useTranslations('MobileNav');
@@ -83,7 +84,7 @@ const MobileBottomNav = () => {
             { href: section.href, label: section.title },
             ...section.links.filter(l => !l.label.toLowerCase().startsWith('tüm') && !l.label.toLowerCase().startsWith('all')),
         ]),
-        ...getTopNavItems(locale),
+        ...menuGroups,
     ];
 
     const handleProductsClick = (e: React.MouseEvent) => {

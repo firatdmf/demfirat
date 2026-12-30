@@ -8,7 +8,8 @@ import Image from 'next/image';
 import { FiUser, FiHeart, FiShoppingBag, FiSearch, FiX, FiBox, FiHeadphones } from "react-icons/fi";
 import { signOut } from "next-auth/react";
 import LocaleSwitcher from "./LocaleSwitcher";
-import { getCurtainSections, getTopNavItems } from "@/lib/navMenu";
+import { getCurtainSections } from "@/lib/navMenu";
+import type { ProductGroup } from "@/lib/productGroups";
 import { useSession } from "next-auth/react";
 import { useLocale } from "next-intl";
 import { useCart } from "@/contexts/CartContext";
@@ -20,6 +21,7 @@ import LoginModal from "./LoginModal";
 
 interface HeaderProps {
   menuTArray: string[];
+  menuGroups: ProductGroup[];
 }
 
 interface Product {
@@ -37,7 +39,7 @@ interface Product {
   description?: string;
 }
 
-function Header({ menuTArray }: HeaderProps) {
+function Header({ menuTArray, menuGroups }: HeaderProps) {
   const { data: session, status } = useSession();
   const locale = useLocale();
   const { cartCount } = useCart();
@@ -294,7 +296,7 @@ function Header({ menuTArray }: HeaderProps) {
                     </div>
                   </div>
                 </div>
-                {getTopNavItems(locale).map((item, idx) => (
+                {menuGroups.map((item, idx) => (
                   <Link key={idx} href={item.href} className={classes.navLink}>{item.label}</Link>
                 ))}
                 <Link href={`/${locale}/about`} className={classes.navLink}>
@@ -467,7 +469,7 @@ function Header({ menuTArray }: HeaderProps) {
                 ))}
               </React.Fragment>
             ))}
-            {getTopNavItems(locale).map((item, idx) => (
+            {menuGroups.map((item, idx) => (
               <Link key={`mob-top-${idx}`} href={item.href} className={classes.mobileNavLink} onClick={() => setMobileMenuOpen(false)}>
                 {item.label}
               </Link>

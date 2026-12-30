@@ -14,6 +14,8 @@ import ScrollToTop from "@/components/ScrollToTop";
 import ErpWordings from "@/components/ErpWordings";
 import { fetchErpWordings } from "@/lib/translate";
 import { SHARE_IMAGE } from "@/lib/shareImage";
+import { fetchProductGroups } from "@/lib/productGroups";
+import { CATEGORY_GROUPS } from "@/lib/productCategories";
 import ScrollSmoother from "@/components/ScrollSmoother";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
@@ -64,6 +66,9 @@ export default async function RootLayout(props: LayoutProps<'/[locale]'>) {
   const messages = await getMessages({ locale });
   // How catalog attribute names and values read in each language, kept in the ERP.
   const wordings = await fetchErpWordings();
+  // The groups the Curtains menu already covers don't get a link of their own.
+  const menuGroups = (await fetchProductGroups(locale))
+    .filter((group) => !CATEGORY_GROUPS.curtain.categories.includes(group.name));
 
   return (
     <html lang={locale}>
@@ -136,7 +141,7 @@ export default async function RootLayout(props: LayoutProps<'/[locale]'>) {
         <Providers messages={messages} locale={locale}>
           <ScrollToTop />
           {/* <ScrollSmoother /> - Temporarily disabled */}
-          <Header menuTArray={menuTArray} />
+          <Header menuTArray={menuTArray} menuGroups={menuGroups} />
           {/* Spacer: pushes content below the fixed header */}
           <div style={{ height: 'var(--header-height)' }} aria-hidden="true" />
           {children}
@@ -152,7 +157,7 @@ export default async function RootLayout(props: LayoutProps<'/[locale]'>) {
             AllRightsReserved={footerT("AllRightsReserved")}
             locale={locale}
           ></Footer>
-          <MobileBottomNav />
+          <MobileBottomNav menuGroups={menuGroups} />
           <WhatsAppButton />
           {/* <HelpWidget /> */}
         </Providers>

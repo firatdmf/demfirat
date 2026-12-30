@@ -64,7 +64,7 @@ import { CUSTOM_CURTAIN_ENABLED } from "@/lib/featureFlags";
 // import { getDictionary } from "@/app/[locale]/dictionaries/dictionaries";
 // import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { ProductCategory } from "@/lib/interfaces";
+import { fetchProductGroups } from "@/lib/productGroups";
 // export default async function Home({params:{lang}}) {
 export default async function Home(props: PageProps<'/[locale]'>) {
   // below code gives not found error when invalid parameter is provided: http://demfirat.com/asdsadsad
@@ -75,22 +75,7 @@ export default async function Home(props: PageProps<'/[locale]'>) {
   const sliderLocale = await getTranslations({ locale, namespace: "Slider" });
   const productsLocale = await getTranslations({ locale, namespace: "Products" });
 
-  // This is for fetching product categories from Backend API
-  const get_product_categories_API_link = new URL(`${process.env.NEXT_PUBLIC_NEJUM_API_URL}/marketing/api/get_product_categories`);
-  let product_categories: ProductCategory[] = [];
-  try {
-    const get_product_categories_response = await fetch(get_product_categories_API_link, { next: { revalidate: 300 } });
-    const contentType = get_product_categories_response.headers.get('content-type') || '';
-    if (!get_product_categories_response.ok || !contentType.includes('application/json')) {
-      const body = await get_product_categories_response.text();
-      console.error('get_product_categories failed:', get_product_categories_response.status, body.slice(0, 300));
-    } else {
-      product_categories = await get_product_categories_response.json();
-    }
-  } catch (err) {
-    console.error('get_product_categories exception:', err);
-  }
-
+  const productGroups = await fetchProductGroups(locale);
 
   const slickSliderSettings = {
     dots: true,
@@ -283,7 +268,7 @@ export default async function Home(props: PageProps<'/[locale]'>) {
             }}
           />
         </div>
-        <CategoryCards locale={locale} />
+        <CategoryCards locale={locale} groups={productGroups} />
         {CUSTOM_CURTAIN_ENABLED && (
           <div>
             <CustomCurtainPromo locale={locale} />

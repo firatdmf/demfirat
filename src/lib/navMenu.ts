@@ -43,11 +43,3 @@ export function getCurtainSections(locale: string): NavSection[] {
         },
     ];
 }
-
-export type TopNavItem = { href: string; label: string };
-
-export function getTopNavItems(locale: string): TopNavItem[] {
-    return [
-        { href: `/${locale}/product/bedding`, label: locale === 'tr' ? 'Yatak Odası' : locale === 'ru' ? 'Спальня' : 'Bedroom' },
-    ];
-}
