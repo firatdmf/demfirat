@@ -577,7 +577,9 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
         yPos = Math.max(attrEndY, colorsEndY);
 
         // ===== VARIANTS =====
-        if (product.variants && product.variants.length > 0 && yPos < pageHeight - 50) {
+        // Up to four, and no more than fit above the footer (24 mm of heading, 9 mm a row).
+        const variantRows = Math.min(4, Math.floor((pageHeight - 13 - yPos - 24) / 9));
+        if (product.variants && product.variants.length > 0 && variantRows > 0) {
             yPos += 14; // Renk kutularından sonra mesafe bırak, isimlerin üstüne binmesin
             // ... variants logic ...
             doc.setFillColor(...BRAND_RGB);
@@ -589,7 +591,7 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
             doc.text(t('variants'), margin + 15, yPos + 4.5);
             yPos += 10;
 
-            for (const variant of product.variants.slice(0, 4)) {
+            for (const variant of product.variants.slice(0, variantRows)) {
                 doc.setFillColor(248, 248, 248);
                 doc.roundedRect(margin, yPos, contentWidth, 8, 1, 1, 'F');
 
