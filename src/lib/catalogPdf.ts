@@ -193,6 +193,7 @@ function getLocalizedDescription(description: string | null | undefined, locale:
             if (firstLocale && parsed.translations[firstLocale]?.description) {
                 return parsed.translations[firstLocale].description;
             }
+            return null; // titles only: there is no description to print
         }
         return description;
     } catch (e) {
@@ -295,7 +296,7 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
         let yPos = margin;
 
         // Fetch deep details (Description + Attributes + Variants)
-        let productDescription = product.description || '';
+        let productDescription = getLocalizedDescription(product.description, locale) || '';
         let productAttributes = product.attributes || [];
         let productVariants: { sku: string; color: string; price: number | null; image: string | null }[] = [];
 
