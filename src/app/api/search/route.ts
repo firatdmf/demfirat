@@ -167,3 +167,8 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({ products: [], error: String(error) }, { status: 500 });
     }
 }
+
+// Read once as the server starts, so the first visitor needn't wait.
+if (typeof window === 'undefined') {
+    getProductsWithDetails().catch(() => { });
+}

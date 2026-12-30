@@ -130,13 +130,13 @@ const nextConfig = {
       // The curtains listing used to live at the catch-all-sounding
       // /product/all. Keep old links, ads and indexed URLs working.
       {
-        source: '/:locale/product/all',
+        source: '/:locale(en|tr|ru)/product/all',
         destination: '/:locale/product/curtain',
         permanent: true,
       },
       {
         source: '/product/all',
-        destination: '/tr/product/curtain',
+        destination: '/product/curtain',
         permanent: true,
       },
       // The ERP's "bed" group was renamed "bedding" (C188, 2026-12-30).
@@ -164,13 +164,13 @@ const nextConfig = {
         ['SHANTUNG', 'SHANTUNG-1200'],
       ].flatMap(([from, to]) => [
         {
-          source: `/:locale/product/:category/${from}`,
+          source: `/:locale(en|tr|ru)/product/:category/${from}`,
           destination: `/:locale/product/:category/${to}`,
           permanent: true,
         },
         {
           source: `/product/:category/${from}`,
-          destination: `/tr/product/:category/${to}`,
+          destination: `/product/:category/${to}`,
           permanent: true,
         },
       ]),
