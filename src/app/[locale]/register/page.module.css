@@ -3,7 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #1a1a1a 0%, var(--text-dark) 100%);
+  background: linear-gradient(135deg, var(--ink) 0%, var(--text-dark) 100%);
   padding: 20px;
   position: relative;
   overflow: hidden;
@@ -22,7 +22,7 @@
 }
 
 .registerCard {
-  background: #ffffff;
+  background: var(--white);
   border-radius: 24px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   width: 100%;
@@ -75,9 +75,9 @@
 }
 
 .errorMessage {
-  background: #fee;
-  border: 1px solid #fcc;
-  color: #c33;
+  background: var(--error-bg);
+  border: 1px solid var(--error-line);
+  color: var(--error);
   padding: 12px 16px;
   border-radius: 12px;
   margin-bottom: 20px;
@@ -99,8 +99,8 @@
   justify-content: center;
   gap: 12px;
   padding: 14px 20px;
-  background: #ffffff;
-  border: 2px solid #e0e0e0;
+  background: var(--white);
+  border: 2px solid var(--gray-200);
   border-radius: 12px;
   font-size: 15px;
   font-weight: 600;
@@ -111,7 +111,7 @@
 }
 
 .googleButton:hover:not(:disabled) {
-  background: #f8f8f8;
+  background: var(--gray-50);
   border-color: var(--brand-dark);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-dark) 20%, transparent);
@@ -144,7 +144,7 @@
 .divider::after {
   content: '';
   flex: 1;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--gray-200);
 }
 
 .divider span {
@@ -194,11 +194,11 @@
 .input {
   width: 100%;
   padding: 14px 16px 14px 48px;
-  border: 2px solid #e0e0e0;
+  border: 2px solid var(--gray-200);
   border-radius: 12px;
   font-size: 15px;
   color: var(--text-dark);
-  background: #fafafa;
+  background: var(--gray-50);
   transition: all 0.2s ease;
   font-family: inherit;
 }
@@ -206,7 +206,7 @@
 .input:focus {
   outline: none;
   border-color: var(--brand-dark);
-  background: #ffffff;
+  background: var(--white);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
 
@@ -216,7 +216,7 @@
 }
 
 .input::placeholder {
-  color: #aaa;
+  color: var(--gray-400);
 }
 
 .input:disabled {
@@ -251,7 +251,7 @@
   border-radius: 12px;
   font-size: 16px;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--white);
   cursor: pointer;
   transition: all 0.3s ease;
   margin-top: 8px;
@@ -279,7 +279,7 @@
   margin-top: 32px;
   text-align: center;
   padding-top: 24px;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--gray-200);
 }
 
 .loginLink {

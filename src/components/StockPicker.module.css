@@ -4,9 +4,9 @@
   container-type: inline-size;
   margin-top: 0.75rem;
   padding: 1rem;
-  border: 1px solid #e7e2d8;
+  border: 1px solid var(--secondary-beige);
   border-radius: 12px;
-  background: #fff;
+  background: var(--white);
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -22,7 +22,7 @@
 .intro {
   margin: 0.2rem 0 0;
   font-size: 0.85rem;
-  color: #5f574b;
+  color: var(--text-muted);
 }
 
 .places {
@@ -34,9 +34,9 @@
 .place {
   min-height: 36px;
   padding: 0.4rem 0.8rem;
-  border: 1px solid #d6cfc2;
+  border: 1px solid var(--light-gray);
   border-radius: 999px;
-  background: #fff;
+  background: var(--white);
   color: var(--ink);
   font-size: 0.8rem;
   font-weight: 600;
@@ -46,7 +46,7 @@
 .placeOn {
   border-color: var(--ink);
   background: var(--ink);
-  color: #fff;
+  color: var(--white);
 }
 
 .table {
@@ -54,7 +54,7 @@
   flex-direction: column;
   max-height: 340px;
   overflow-y: auto;
-  border: 1px solid #ece7dd;
+  border: 1px solid var(--secondary-beige);
   border-radius: 10px;
 }
 
@@ -64,7 +64,7 @@
   gap: 0.5rem;
   align-items: center;
   padding: 0.55rem 0.75rem;
-  border-top: 1px solid #f2eee6;
+  border-top: 1px solid var(--primary-beige);
   font-size: 0.875rem;
   color: var(--ink);
 }
@@ -78,7 +78,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #5f574b;
+  color: var(--text-muted);
 }
 
 .rowOn {
@@ -94,7 +94,7 @@
 
 .where svg {
   flex-shrink: 0;
-  color: #8a8073;
+  color: var(--text-muted);
 }
 
 .num {
@@ -121,7 +121,7 @@
 
 .count {
   font-size: 0.8rem;
-  color: #5f574b;
+  color: var(--text-muted);
 }
 
 .total {
@@ -137,7 +137,7 @@
   border: 1px solid var(--ink);
   border-radius: 8px;
   background: var(--ink);
-  color: #fff;
+  color: var(--white);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -157,9 +157,9 @@
 }
 
 .ok {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  color: #15803d;
+  background: var(--success-bg);
+  border: 1px solid var(--success-line);
+  color: var(--success);
 }
 
 .warn {
@@ -169,7 +169,7 @@
 }
 
 .lot {
-  color: #3d372f;
+  color: var(--text-dark);
 }
 
 /* The tick: an empty circle, filled with a check once the roll is picked */
@@ -181,7 +181,7 @@
   margin: 0;
   border: 1.5px solid #c9c1b3;
   border-radius: 999px;
-  background: #fff;
+  background: var(--white);
   cursor: pointer;
   display: grid;
   place-content: center;
@@ -197,8 +197,8 @@
   width: 9px;
   height: 5px;
   margin-top: -2px;
-  border-left: 2px solid #fff;
-  border-bottom: 2px solid #fff;
+  border-left: 2px solid var(--white);
+  border-bottom: 2px solid var(--white);
   transform: rotate(-45deg);
 }
 
@@ -223,7 +223,7 @@
 .free {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: #5f574b;
+  color: var(--text-muted);
 }
 
 .picked {
@@ -259,12 +259,12 @@
   text-align: right;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
-  background: #fff;
+  background: var(--white);
 }
 
 .cutUnit {
   font-size: 0.78rem;
-  color: #5f574b;
+  color: var(--text-muted);
 }
 
 @container (max-width: 560px) {
@@ -281,7 +281,7 @@
     grid-column: 2;
     grid-row: 2;
     font-size: 0.78rem;
-    color: #5f574b;
+    color: var(--text-muted);
   }
 
   .row > .length {
@@ -322,7 +322,7 @@
   width: 120px;
   min-height: 40px;
   padding: 0.4rem 0.6rem;
-  border: 1px solid #d6cfc2;
+  border: 1px solid var(--light-gray);
   border-radius: 8px;
   font-size: 1rem;
   text-align: right;
@@ -343,9 +343,9 @@
   min-height: 40px;
   min-width: 44px;
   padding: 0.4rem 0.7rem;
-  border: 1px solid #d6cfc2;
+  border: 1px solid var(--light-gray);
   border-radius: 999px;
-  background: #fff;
+  background: var(--white);
   color: var(--ink);
   font-size: 0.85rem;
   font-weight: 600;
@@ -355,21 +355,21 @@
 .unitOn {
   border-color: var(--ink);
   background: var(--ink);
-  color: #fff;
+  color: var(--white);
 }
 
 .needNote {
   margin: 0;
   font-size: 0.8rem;
-  color: #5f574b;
+  color: var(--text-muted);
 }
 
 /* What we picked, in the words a buyer cares about. */
 .summary {
   padding: 0.75rem;
-  border: 1px solid #d6cfc2;
+  border: 1px solid var(--light-gray);
   border-radius: 10px;
-  background: #fff;
+  background: var(--white);
 }
 
 .summaryMain {
@@ -383,7 +383,7 @@
 .summaryLine {
   margin: 0.2rem 0 0;
   font-size: 0.8rem;
-  color: #5f574b;
+  color: var(--text-muted);
 }
 
 .summaryWarn {

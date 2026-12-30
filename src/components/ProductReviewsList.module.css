@@ -1,7 +1,7 @@
 .container {
     margin-top: 5rem;
     padding-top: 4rem;
-    border-top: 1px solid #f2f4f7;
+    border-top: 1px solid var(--gray-100);
     max-width: 1200px;
     margin-left: auto;
     margin-right: auto;
@@ -17,13 +17,13 @@
 .title {
     font-size: 1.75rem;
     font-weight: 700;
-    color: #1d2939;
+    color: var(--text-dark);
     letter-spacing: -0.02em;
     margin: 0;
 }
 
 .totalCount {
-    color: #667085;
+    color: var(--text-muted);
     font-size: 1rem;
     font-weight: 500;
 }
@@ -36,7 +36,7 @@
 
 /* Summary Section (Left Column) */
 .summarySection {
-    background: #f9fafb;
+    background: var(--gray-50);
     padding: 2rem;
     border-radius: 16px;
     height: fit-content;
@@ -45,14 +45,14 @@
 .mainRating {
     text-align: center;
     margin-bottom: 2rem;
-    border-bottom: 1px solid #eaecf0;
+    border-bottom: 1px solid var(--gray-100);
     padding-bottom: 2rem;
 }
 
 .bigRating {
     font-size: 4rem;
     font-weight: 800;
-    color: #1d2939;
+    color: var(--text-dark);
     line-height: 1;
     letter-spacing: -0.03em;
     display: block;
@@ -69,7 +69,7 @@
 }
 
 .basedOnText {
-    color: #667085;
+    color: var(--text-muted);
     font-size: 0.875rem;
     margin: 0;
 }
@@ -93,18 +93,18 @@
     gap: 4px;
     width: 32px;
     font-weight: 600;
-    color: #344054;
+    color: var(--dark-gray);
 }
 
 .tinyStar {
-    color: #98a2b3;
+    color: var(--gray-400);
     font-size: 0.75rem;
 }
 
 .barContainer {
     flex: 1;
     height: 8px;
-    background: #eaecf0;
+    background: var(--gray-100);
     border-radius: 4px;
     overflow: hidden;
 }
@@ -118,7 +118,7 @@
 .countLabel {
     width: 24px;
     text-align: right;
-    color: #667085;
+    color: var(--text-muted);
     font-size: 0.75rem;
 }
 
@@ -130,7 +130,7 @@
 }
 
 .reviewCard {
-    border-bottom: 1px solid #f2f4f7;
+    border-bottom: 1px solid var(--gray-100);
     padding-bottom: 1.5rem;
 }
 
@@ -154,7 +154,7 @@
 .avatar {
     width: 48px;
     height: 48px;
-    background: #1d2939;
+    background: var(--text-dark);
     color: white;
     border-radius: 50%;
     display: flex;
@@ -171,12 +171,12 @@
 
 .userName {
     font-weight: 700;
-    color: #1d2939;
+    color: var(--text-dark);
     font-size: 1rem;
 }
 
 .reviewDate {
-    color: #667085;
+    color: var(--text-muted);
     font-size: 0.85rem;
     margin-top: 2px;
 }
@@ -194,7 +194,7 @@
 }
 
 .reviewComment {
-    color: #475467;
+    color: var(--dark-gray);
     font-size: 1rem;
     line-height: 1.6;
     margin: 0;
@@ -224,7 +224,7 @@
     width: 64px;
     height: 64px;
     border-radius: 6px;
-    background: #f5f2ec;
+    background: var(--primary-beige);
     border: 1px solid var(--secondary-beige);
     display: flex;
     align-items: center;
@@ -238,7 +238,7 @@
 }
 
 .morePhotos:hover {
-    background: #ece7dc;
+    background: var(--secondary-beige);
 }
 
 /* Lightbox */
@@ -331,7 +331,7 @@
 }
 
 .emptyStar {
-    color: #eaecf0;
+    color: var(--gray-100);
 }
 
 /* Responsive */

@@ -2152,7 +2152,7 @@ function ProductDetailCardView({
                       <span>{locale === 'tr' ? 'Türkiye\'den gönderilir' : locale === 'ru' ? 'Отправляется из Турции' : locale === 'pl' ? 'Wysyłka z Turcji' : 'Ships From Turkey'}</span>
                     </div>
                     {product_category?.toLowerCase().includes('curtain') && (
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', color: '#27ae60', fontWeight: 600 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.9rem', color: 'var(--success)', fontWeight: 600 }}>
                         <span>⚡</span>
                         <span>{locale === 'tr' ? 'Saat 17:00\'ye kadar verilen siparişlerde aynı gün kargo' : locale === 'ru' ? 'Заказы до 17:00 — отправка в тот же день' : locale === 'pl' ? 'Zamówienia do 17:00 — wysyłka tego samego dnia' : 'Orders placed before 5 PM ship the same day'}</span>
                       </div>
@@ -2362,31 +2362,31 @@ function ProductDetailCardView({
 
             const headerLabel = (en: string, tr: string) => locale === 'tr' ? tr : en;
             return (
-              <div style={{ background: '#f5efe4', borderRadius: 16, padding: '1.5rem 1rem' }}>
+              <div style={{ background: 'var(--primary-beige)', borderRadius: 16, padding: '1.5rem 1rem' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: "'Montserrat', sans-serif" }}>
                   <thead>
-                    <tr style={{ borderBottom: '1px solid #d9cfb9' }}>
-                      <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.7rem', fontWeight: 600, color: '#1a2236', textAlign: 'center' }}></th>
+                    <tr style={{ borderBottom: '1px solid var(--light-gray)' }}>
+                      <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-dark)', textAlign: 'center' }}></th>
                       {hasQuilt && (
-                        <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.72rem', fontWeight: 700, color: '#1a2236', textAlign: 'center' }}>
+                        <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center' }}>
                           {headerLabel('Quilt Cover', 'Nevresim')}<br/>
                           <span style={{ fontWeight: 500, fontSize: '0.68rem' }}>(W x L)</span>
                         </th>
                       )}
                       {hasSheet && (
-                        <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.72rem', fontWeight: 700, color: '#1a2236', textAlign: 'center' }}>
+                        <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center' }}>
                           {headerLabel('Sheet', 'Çarşaf')}<br/>
                           <span style={{ fontWeight: 500, fontSize: '0.68rem' }}>(W x L)</span>
                         </th>
                       )}
                       {hasPillow && (
-                        <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.72rem', fontWeight: 700, color: '#1a2236', textAlign: 'center' }}>
+                        <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center' }}>
                           {headerLabel('Pillowcase', 'Yastık Kılıfı')}<br/>
                           <span style={{ fontWeight: 500, fontSize: '0.68rem' }}>(W x L)</span>
                         </th>
                       )}
                       {hasOxford && (
-                        <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.72rem', fontWeight: 700, color: '#1a2236', textAlign: 'center' }}>
+                        <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center' }}>
                           {headerLabel('Oxford Pillowcase', 'Oxford Yastık Kılıfı')}<br/>
                           <span style={{ fontWeight: 500, fontSize: '0.68rem' }}>(W x L)</span>
                         </th>
@@ -2395,30 +2395,30 @@ function ProductDetailCardView({
                   </thead>
                   <tbody>
                     {rows.map((r, idx) => (
-                      <tr key={r.label} style={{ borderBottom: idx < rows.length - 1 ? '1px solid #d9cfb9' : 'none' }}>
-                        <td style={{ padding: '1.1rem 0.5rem', fontSize: '0.82rem', fontWeight: 700, color: '#1a2236', textAlign: 'center' }}>{r.label}</td>
+                      <tr key={r.label} style={{ borderBottom: idx < rows.length - 1 ? '1px solid var(--light-gray)' : 'none' }}>
+                        <td style={{ padding: '1.1rem 0.5rem', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center' }}>{r.label}</td>
                         {hasQuilt && (
-                          <td style={{ padding: '1.1rem 0.5rem', fontSize: '0.78rem', color: '#1a2236', textAlign: 'center' }}>{r.quilt}</td>
+                          <td style={{ padding: '1.1rem 0.5rem', fontSize: '0.78rem', color: 'var(--text-dark)', textAlign: 'center' }}>{r.quilt}</td>
                         )}
                         {hasSheet && (
-                          <td style={{ padding: '1.1rem 0.5rem', fontSize: '0.78rem', color: '#1a2236', textAlign: 'center' }}>{r.sheet}</td>
+                          <td style={{ padding: '1.1rem 0.5rem', fontSize: '0.78rem', color: 'var(--text-dark)', textAlign: 'center' }}>{r.sheet}</td>
                         )}
                         {hasPillow && (
-                          <td style={{ padding: '1.1rem 0.5rem', fontSize: '0.78rem', color: '#1a2236', textAlign: 'center' }}>{r.pillow}</td>
+                          <td style={{ padding: '1.1rem 0.5rem', fontSize: '0.78rem', color: 'var(--text-dark)', textAlign: 'center' }}>{r.pillow}</td>
                         )}
                         {hasOxford && (
-                          <td style={{ padding: '1.1rem 0.5rem', fontSize: '0.78rem', color: '#1a2236', textAlign: 'center' }}>{r.oxford}</td>
+                          <td style={{ padding: '1.1rem 0.5rem', fontSize: '0.78rem', color: 'var(--text-dark)', textAlign: 'center' }}>{r.oxford}</td>
                         )}
                       </tr>
                     ))}
                   </tbody>
                 </table>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '1.5rem', paddingLeft: '0.5rem' }}>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: bedGuideUnit === 'cm' ? '#1a2236' : '#9a9a9a', fontFamily: "'Montserrat', sans-serif" }}>CM</span>
+                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: bedGuideUnit === 'cm' ? 'var(--text-dark)' : 'var(--gray-400)', fontFamily: "'Montserrat', sans-serif" }}>CM</span>
                   <div
                     onClick={() => setBedGuideUnit(bedGuideUnit === 'cm' ? 'in' : 'cm')}
                     style={{
-                      width: 40, height: 22, borderRadius: 11, background: '#1a2236',
+                      width: 40, height: 22, borderRadius: 11, background: 'var(--text-dark)',
                       position: 'relative', cursor: 'pointer', transition: 'background 0.2s',
                     }}>
                     <div style={{
@@ -2427,7 +2427,7 @@ function ProductDetailCardView({
                       transition: 'left 0.2s',
                     }} />
                   </div>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: bedGuideUnit === 'in' ? '#1a2236' : '#9a9a9a', fontFamily: "'Montserrat', sans-serif" }}>IN</span>
+                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: bedGuideUnit === 'in' ? 'var(--text-dark)' : 'var(--gray-400)', fontFamily: "'Montserrat', sans-serif" }}>IN</span>
                 </div>
               </div>
             );

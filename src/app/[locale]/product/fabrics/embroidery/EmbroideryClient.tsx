@@ -15,7 +15,7 @@ const ProductGrid = dynamic(() => import("@/components/ProductGrid"), {
       minHeight: '50vh'
     }}>
       <div style={{
-        border: '4px solid #f3f3f3',
+        border: '4px solid var(--gray-100)',
         borderTop: '4px solid var(--brand-dark)',
         borderRadius: '50%',
         width: '50px',
@@ -122,7 +122,7 @@ export default function EmbroideryClient({ locale, searchParams }: EmbroideryCli
         gap: '20px'
       }}>
         <div style={{
-          border: '4px solid #f3f3f3',
+          border: '4px solid var(--gray-100)',
           borderTop: '4px solid var(--brand-dark)',
           borderRadius: '50%',
           width: '50px',

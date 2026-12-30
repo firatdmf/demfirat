@@ -76,7 +76,7 @@ function UnsubscribeContent() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: '#f5f2ec',
+            background: 'var(--primary-beige)',
             padding: '2rem',
         }}>
             <div style={{
@@ -131,7 +131,7 @@ function UnsubscribeContent() {
                 {status === 'success' && (
                     <>
                         <div style={{
-                            width: '60px', height: '60px', background: '#27ae60', borderRadius: '50%',
+                            width: '60px', height: '60px', background: 'var(--success)', borderRadius: '50%',
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                             margin: '0 auto 1.5rem', color: 'white', fontSize: '1.8rem',
                         }}>
@@ -148,7 +148,7 @@ function UnsubscribeContent() {
 
                 {status === 'error' && (
                     <>
-                        <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: '#e74c3c', marginBottom: '0.75rem' }}>
+                        <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: 'var(--error)', marginBottom: '0.75rem' }}>
                             {text.errorTitle[lang]}
                         </h2>
                         <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>

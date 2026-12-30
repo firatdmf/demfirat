@@ -92,7 +92,7 @@
 }
 
 .closeButton:hover {
-  background: #f0f0f0;
+  background: var(--gray-100);
   color: var(--text-dark);
 }
 
@@ -169,12 +169,12 @@
 }
 
 .cancelButton {
-  background: #f5f5f5;
+  background: var(--gray-50);
   color: var(--text-muted);
 }
 
 .cancelButton:hover {
-  background: #e0e0e0;
+  background: var(--gray-200);
   color: var(--text-dark);
 }
 
@@ -199,16 +199,16 @@
 .successMessage {
   text-align: center;
   padding: 30px;
-  color: #2c8c2c;
+  color: var(--success);
   font-size: 18px;
   font-weight: 500;
-  background: #e8f5e9;
+  background: var(--success-bg);
   border-radius: 8px;
 }
 
 .errorMessage {
   padding: 12px;
-  background: #ffebee;
+  background: var(--error-bg);
   color: var(--discount-red);
   border-radius: 8px;
   text-align: center;

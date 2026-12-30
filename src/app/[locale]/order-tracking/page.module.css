@@ -27,7 +27,7 @@
 
 /* Search Form */
 .searchForm {
-    background: #fff;
+    background: var(--white);
     padding: 2rem;
     border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
@@ -43,7 +43,7 @@
     flex: 1;
     padding: 1rem 1.25rem;
     font-size: 1.1rem;
-    border: 2px solid #e0e0e0;
+    border: 2px solid var(--gray-200);
     border-radius: 8px;
     transition: border-color 0.2s;
     text-transform: uppercase;
@@ -56,7 +56,7 @@
 }
 
 .searchInput::placeholder {
-    color: #999;
+    color: var(--gray-400);
     text-transform: none;
     letter-spacing: normal;
 }
@@ -64,7 +64,7 @@
 .searchButton {
     padding: 1rem 2rem;
     background: var(--brand-dark);
-    color: #fff;
+    color: var(--white);
     border: none;
     border-radius: 8px;
     font-size: 1rem;
@@ -84,7 +84,7 @@
 }
 
 .searchButton:disabled {
-    background: #999;
+    background: var(--gray-400);
     cursor: not-allowed;
 }
 
@@ -101,8 +101,8 @@
     align-items: center;
     gap: 1rem;
     padding: 1.5rem;
-    background: #fff5f5;
-    border: 1px solid #ffcccc;
+    background: var(--error-bg);
+    border: 1px solid var(--error-line);
     border-radius: 10px;
     margin-bottom: 2rem;
 }
@@ -112,13 +112,13 @@
 }
 
 .errorCard p {
-    color: #c53030;
+    color: var(--error);
     margin: 0;
 }
 
 /* Order Details */
 .orderDetails {
-    background: #fff;
+    background: var(--white);
     border-radius: 12px;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
     overflow: hidden;
@@ -129,8 +129,8 @@
     justify-content: space-between;
     align-items: center;
     padding: 1.5rem 2rem;
-    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-    border-bottom: 1px solid #e0e0e0;
+    background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-100) 100%);
+    border-bottom: 1px solid var(--gray-200);
 }
 
 .orderInfo h2 {
@@ -154,7 +154,7 @@
 }
 
 .statusBadge[data-status="pending"] {
-    background: #fff3e6;
+    background: var(--primary-beige);
     color: #e67e22;
 }
 
@@ -175,19 +175,19 @@
 }
 
 .statusBadge[data-status="delivered"] {
-    background: #d1fae5;
-    color: #059669;
+    background: var(--success-bg);
+    color: var(--success);
 }
 
 .statusBadge[data-status="cancelled"] {
-    background: #fee2e2;
-    color: #dc2626;
+    background: var(--error-bg);
+    color: var(--error);
 }
 
 /* Timeline */
 .timelineSection {
     padding: 2rem;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--gray-200);
 }
 
 .timelineSection h3 {
@@ -214,7 +214,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #e0e0e0;
+    background: var(--gray-200);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -224,7 +224,7 @@
 }
 
 .timelineItem.completed .timelineIcon {
-    background: #059669;
+    background: var(--success);
 }
 
 .timelineItem.current .timelineIcon {
@@ -252,18 +252,18 @@
     left: 50%;
     width: 100%;
     height: 3px;
-    background: #e0e0e0;
+    background: var(--gray-200);
     z-index: 1;
 }
 
 .timelineLine.completedLine {
-    background: #059669;
+    background: var(--success);
 }
 
 /* Tracking Section */
 .trackingSection {
     padding: 2rem;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--gray-200);
 }
 
 .trackingSection h3 {
@@ -273,7 +273,7 @@
 }
 
 .trackingCard {
-    background: #f8f9fa;
+    background: var(--gray-50);
     border-radius: 8px;
     padding: 1.25rem;
 }
@@ -282,7 +282,7 @@
     display: flex;
     justify-content: space-between;
     padding: 0.5rem 0;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--gray-100);
 }
 
 .trackingRow:last-child {
@@ -303,7 +303,7 @@
 /* Items Section */
 .itemsSection {
     padding: 2rem;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--gray-200);
 }
 
 .itemsSection h3 {
@@ -323,7 +323,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 1rem;
-    background: #f8f9fa;
+    background: var(--gray-50);
     border-radius: 8px;
 }
 
@@ -349,7 +349,7 @@
 /* Address Section */
 .addressSection {
     padding: 2rem;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--gray-200);
 }
 
 .addressSection h3 {
@@ -359,7 +359,7 @@
 }
 
 .addressCard {
-    background: #f8f9fa;
+    background: var(--gray-50);
     border-radius: 8px;
     padding: 1.25rem;
 }
@@ -377,7 +377,7 @@
 /* Total Section */
 .totalSection {
     padding: 1.5rem 2rem;
-    background: #f8f9fa;
+    background: var(--gray-50);
 }
 
 .totalRow {

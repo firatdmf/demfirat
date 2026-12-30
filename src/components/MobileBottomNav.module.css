@@ -77,7 +77,7 @@
     right: -6px;
     min-width: 16px;
     height: 16px;
-    background: #e74c3c;
+    background: var(--error);
     color: white;
     font-size: 9px;
     font-weight: 700;
@@ -166,7 +166,7 @@
     align-items: center;
     padding-bottom: 15px;
     margin-bottom: 10px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--gray-100);
 }
 
 .submenuHeader span {
@@ -190,7 +190,7 @@
 }
 
 .closeButton:hover {
-    background: #f5f5f5;
+    background: var(--gray-50);
 }
 
 /* Submenu Items */
@@ -213,9 +213,9 @@
 }
 
 .submenuItem:hover {
-    background: #f8f8f8;
+    background: var(--gray-50);
 }
 
 .submenuItem:active {
-    background: #f0f0f0;
+    background: var(--gray-100);
 }

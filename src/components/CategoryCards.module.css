@@ -1,5 +1,5 @@
 .section {
-    background: #ffffff;
+    background: var(--white);
     padding: 3.5rem var(--section-px, 2rem);
 }
 

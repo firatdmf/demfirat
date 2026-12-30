@@ -1,7 +1,7 @@
 /* Favorites Page Container - Ultra Modern */
 .container {
   min-height: calc(100vh - 200px);
-  background: linear-gradient(135deg, #fdfcfb 0%, #f7f4ed 100%);
+  background: linear-gradient(135deg, var(--gray-50) 0%, var(--primary-beige) 100%);
   padding: 3rem 2rem;
   position: relative;
   overflow-x: hidden;

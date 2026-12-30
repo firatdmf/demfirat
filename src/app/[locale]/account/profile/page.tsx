@@ -154,7 +154,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
 
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, i) => (
-      <span key={i} style={{ color: i < rating ? 'var(--brand-dark)' : '#d1d5db', fontSize: '1rem' }}>★</span>
+      <span key={i} style={{ color: i < rating ? 'var(--brand-dark)' : 'var(--gray-300)', fontSize: '1rem' }}>★</span>
     ));
   };
 
@@ -189,13 +189,13 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
 
   const pendingItems = getPendingItems();
 
-  if (loading) return <div style={{ padding: '2rem', textAlign: 'center', color: '#6b7280' }}>{locale === 'tr' ? 'Yükleniyor...' : 'Loading...'}</div>;
+  if (loading) return <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>{locale === 'tr' ? 'Yükleniyor...' : 'Loading...'}</div>;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
 
       {/* Sub-tabs for Reviews Section */}
-      <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid #e5e7eb', paddingBottom: '0.5rem' }}>
+      <div style={{ display: 'flex', gap: '1rem', borderBottom: '1px solid var(--gray-200)', paddingBottom: '0.5rem' }}>
         <button
           onClick={() => setActiveSubTab('pending')}
           style={{
@@ -205,7 +205,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
             borderBottom: activeSubTab === 'pending' ? '2px solid #000' : '2px solid transparent',
             fontWeight: activeSubTab === 'pending' ? 600 : 400,
             cursor: 'pointer',
-            color: activeSubTab === 'pending' ? '#000' : '#6b7280'
+            color: activeSubTab === 'pending' ? '#000' : 'var(--text-muted)'
           }}
         >
           {`${t('pendingReviews')} (${pendingItems.length})`}
@@ -219,7 +219,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
             borderBottom: activeSubTab === 'history' ? '2px solid #000' : '2px solid transparent',
             fontWeight: activeSubTab === 'history' ? 600 : 400,
             cursor: 'pointer',
-            color: activeSubTab === 'history' ? '#000' : '#6b7280'
+            color: activeSubTab === 'history' ? '#000' : 'var(--text-muted)'
           }}
         >
           {`${t('myReviews')} (${reviews.length})`}
@@ -230,7 +230,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
       {activeSubTab === 'pending' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {pendingItems.length === 0 ? (
-            <div style={{ padding: '2rem', textAlign: 'center', color: '#9ca3af', background: '#f9fafb', borderRadius: '12px' }}>
+            <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--gray-400)', background: 'var(--gray-50)', borderRadius: '12px' }}>
               <p>{t('noItemsToReview')}</p>
               <Link href={`/${locale}/`} style={{ color: '#2563eb', fontSize: '0.9rem', marginTop: '0.5rem', display: 'inline-block' }}>
                 {t('startShopping')}
@@ -242,9 +242,9 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
                 display: 'flex',
                 gap: '1rem',
                 padding: '1rem',
-                background: '#fff',
+                background: 'var(--white)',
                 borderRadius: '12px',
-                border: '1px solid #e5e7eb',
+                border: '1px solid var(--gray-200)',
                 alignItems: 'center'
               }}>
                 {item.product_image && (
@@ -255,8 +255,8 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
                   />
                 )}
                 <div style={{ flex: 1 }}>
-                  <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '1rem', fontWeight: 600, color: '#1f2937' }}>{item.product_title}</h4>
-                  <div style={{ display: 'flex', gap: '1rem', fontSize: '0.85rem', color: '#6b7280' }}>
+                  <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '1rem', fontWeight: 600, color: 'var(--text-dark)' }}>{item.product_title}</h4>
+                  <div style={{ display: 'flex', gap: '1rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                     <span>{locale === 'tr' ? 'Sipariş Tarihi:' : 'Order Date:'} {formatDate(item.order_date)}</span>
                   </div>
                 </div>
@@ -279,7 +279,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
       {activeSubTab === 'history' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {reviews.length === 0 ? (
-            <div style={{ padding: '3rem 2rem', textAlign: 'center', color: '#9ca3af' }}>
+            <div style={{ padding: '3rem 2rem', textAlign: 'center', color: 'var(--gray-400)' }}>
               <p>{locale === 'tr' ? 'Henüz değerlendirme yapmadınız.' : 'You have not written any reviews yet.'}</p>
             </div>
           ) : (
@@ -288,9 +288,9 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
                 display: 'flex',
                 gap: '1rem',
                 padding: '1rem',
-                background: '#f9fafb',
+                background: 'var(--gray-50)',
                 borderRadius: '12px',
-                border: '1px solid #e5e7eb'
+                border: '1px solid var(--gray-200)'
               }}>
                 {review.product_image && (
                   <img
@@ -302,7 +302,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <div>
-                      <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: '#1f2937' }}>{review.product_title}</h4>
+                      <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 600, color: 'var(--text-dark)' }}>{review.product_title}</h4>
                       <div style={{ marginTop: '0.25rem' }}>{renderStars(review.rating)}</div>
                     </div>
                     <button
@@ -310,7 +310,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
                       style={{
                         background: 'none',
                         border: 'none',
-                        color: '#ef4444',
+                        color: 'var(--error)',
                         cursor: 'pointer',
                         fontSize: '0.8rem'
                       }}
@@ -319,9 +319,9 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
                     </button>
                   </div>
                   {review.comment && (
-                    <p style={{ margin: '0.5rem 0', color: '#4b5563', fontSize: '0.9rem', lineHeight: 1.5 }}>{review.comment}</p>
+                    <p style={{ margin: '0.5rem 0', color: 'var(--dark-gray)', fontSize: '0.9rem', lineHeight: 1.5 }}>{review.comment}</p>
                   )}
-                  <span style={{ fontSize: '0.75rem', color: '#9ca3af' }}>{formatDate(review.created_at)}</span>
+                  <span style={{ fontSize: '0.75rem', color: 'var(--gray-400)' }}>{formatDate(review.created_at)}</span>
                 </div>
               </div>
             ))
@@ -1771,7 +1771,7 @@ export default function ProfilePage() {
                   <h3>{t('notifications') || 'Notifications'}</h3>
                 </div>
                 <div className={classes.cardContent}>
-                  <div className={classes.settingItem} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 0', borderBottom: '1px solid #eee' }}>
+                  <div className={classes.settingItem} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 0', borderBottom: '1px solid var(--gray-100)' }}>
                     <span style={{ fontWeight: 500 }}>{t('emailNotifications') || 'Email Notifications'}</span>
                     <label className={classes.toggleSwitch}>
                       <input
@@ -1786,7 +1786,7 @@ export default function ProfilePage() {
                       <span className={classes.toggleSlider}></span>
                     </label>
                   </div>
-                  <div className={classes.settingItem} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 0', borderBottom: '1px solid #eee' }}>
+                  <div className={classes.settingItem} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.75rem 0', borderBottom: '1px solid var(--gray-100)' }}>
                     <span style={{ fontWeight: 500 }}>{t('smsNotifications') || 'SMS Notifications'}</span>
                     <label className={classes.toggleSwitch}>
                       <input
@@ -1891,7 +1891,7 @@ export default function ProfilePage() {
           {selectedOrder && (
             <div className={classes.modalOverlay} onClick={() => setSelectedOrder(null)}>
               <div className={classes.modal} onClick={(e) => e.stopPropagation()} style={{ maxHeight: '90vh', overflowY: 'auto' }}>
-                <div className={classes.modalHeader} style={{ position: 'sticky', top: 0, background: 'white', zIndex: 10, borderBottom: '1px solid #eee', paddingBottom: '1rem' }}>
+                <div className={classes.modalHeader} style={{ position: 'sticky', top: 0, background: 'white', zIndex: 10, borderBottom: '1px solid var(--gray-100)', paddingBottom: '1rem' }}>
                   <h2>{t('orderDetails')} #{selectedOrder.id}</h2>
                   <button className={classes.closeBtn} onClick={() => setSelectedOrder(null)}>
                     <FaTimes />

@@ -62,7 +62,7 @@
     max-width: 100%;
     box-sizing: border-box;
     padding: 0.5rem 0.75rem;
-    border: 1px solid #d1d5db;
+    border: 1px solid var(--gray-300);
     border-radius: 30px;
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 0.85rem;
@@ -86,7 +86,7 @@
 }
 
 .dimInputError {
-    border-color: #e74c3c !important;
+    border-color: var(--error) !important;
 }
 
 .sectionTitleContainer {
@@ -99,7 +99,7 @@
 .sizeGuideLink {
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 0.75rem;
-    color: #475569;
+    color: var(--dark-gray);
     text-decoration: underline;
     cursor: pointer;
     font-weight: 500;
@@ -113,7 +113,7 @@
 .errText {
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 0.75rem;
-    color: #e74c3c;
+    color: var(--error);
     margin-top: 0.25rem;
     font-weight: 500;
 }
@@ -128,7 +128,7 @@
 
 .densityBtn {
     background: white;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--gray-200);
     border-radius: 30px;
     padding: 0.55rem 1.1rem;
     display: flex;
@@ -197,8 +197,8 @@
 .advancedPleatsPanel {
     margin-top: 0.5rem;
     padding: 1rem;
-    background: #fdfdfd;
-    border: 1px solid #f0f0f0;
+    background: var(--white);
+    border: 1px solid var(--gray-100);
     border-radius: 8px;
 }
 
@@ -252,7 +252,7 @@
     width: 100%;
     aspect-ratio: 4/3;
     overflow: hidden;
-    background: #f5f2ec;
+    background: var(--primary-beige);
 }
 
 .imgWrap img {
@@ -280,7 +280,7 @@
 }
 
 .priceBox {
-    background: #f9f9f9;
+    background: var(--gray-50);
     border-radius: 6px;
     padding: 0.85rem 1rem;
     display: flex;
@@ -319,8 +319,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #fdfdfd;
-    border: 1px solid #eef0f2;
+    background: var(--white);
+    border: 1px solid var(--gray-100);
     padding: 0.65rem 0.85rem;
     border-radius: 6px;
 }
@@ -329,19 +329,19 @@
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 0.8rem;
     font-weight: 700;
-    color: #444;
+    color: var(--dark-gray);
 }
 
 .qtySelector {
     display: flex;
     align-items: center;
-    border: 1px solid #ddd;
+    border: 1px solid var(--gray-200);
     border-radius: 4px;
     overflow: hidden;
 }
 
 .qtyBtn {
-    background: #f7f7f7;
+    background: var(--gray-50);
     border: none;
     padding: 0.25rem 0.6rem;
     font-size: 1rem;
@@ -351,15 +351,15 @@
 }
 
 .qtyBtn:hover {
-    background: #e8e8e8;
+    background: var(--gray-100);
 }
 
 .qtyInput {
     width: 36px;
     text-align: center;
     border: none;
-    border-left: 1px solid #ddd;
-    border-right: 1px solid #ddd;
+    border-left: 1px solid var(--gray-200);
+    border-right: 1px solid var(--gray-200);
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 0.85rem;
     font-weight: 600;
@@ -389,9 +389,9 @@
     width: 100%;
     padding: 0.8rem 0.65rem;
     /* Thicker for desktop */
-    background: #18181b;
+    background: var(--ink);
     color: white;
-    border: 1px solid #18181b;
+    border: 1px solid var(--ink);
     border-radius: 40px;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -400,7 +400,7 @@
 }
 
 .buyNowBtn:hover:not(:disabled) {
-    background: #27272a;
+    background: var(--text-dark);
     transform: translateY(-1px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
@@ -422,15 +422,15 @@
     min-width: 0;
     padding: 0.65rem;
     background: white;
-    color: #18181b;
-    border: 1px solid #e4e4e7;
+    color: var(--ink);
+    border: 1px solid var(--gray-200);
     border-radius: 40px;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .addToCartBtn:hover {
-    background: #fafafa;
+    background: var(--gray-50);
     border-color: var(--brand-dark);
     /* Brand color */
     color: var(--brand-dark);
@@ -454,7 +454,7 @@
 .quantitySelector {
     display: flex;
     align-items: center;
-    border: 1px solid #d0d0d0;
+    border: 1px solid var(--gray-300);
     border-radius: 40px;
     height: 44px;
     background: white;
@@ -518,12 +518,12 @@
 }
 
 .actionFavoriteBtn.favorited {
-    color: #e74c3c;
+    color: var(--error);
 }
 
 .addToCartBtn:hover:not(:disabled) {
-    background: #fafafa;
-    border-color: #d4d4d8;
+    background: var(--gray-50);
+    border-color: var(--gray-300);
     transform: translateY(-1px);
 }
 

@@ -96,7 +96,7 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 1rem;
-  background: linear-gradient(135deg, var(--text-dark) 0%, #444444 100%);
+  background: linear-gradient(135deg, var(--text-dark) 0%, var(--dark-gray) 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -109,7 +109,7 @@
 }
 
 .ProductGrid .catalogDownloadButtonDesktop:hover:not(:disabled) {
-  background: linear-gradient(135deg, #444444 0%, #555555 100%);
+  background: linear-gradient(135deg, var(--dark-gray) 0%, var(--dark-gray) 100%);
   box-shadow: 0 4px 12px color-mix(in srgb, var(--text-dark) 30%, transparent);
   transform: translateY(-1px);
 }
@@ -293,7 +293,7 @@
 .ProductGrid .resultCount {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.85rem;
-  color: #6b6459;
+  color: var(--text-muted);
 }
 
 .ProductGrid .sortControl {
@@ -305,14 +305,14 @@
 .ProductGrid .sortLabel {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.85rem;
-  color: #6b6459;
+  color: var(--text-muted);
 }
 
 .ProductGrid .sortSelect {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.85rem;
   color: var(--text-dark);
-  background: #ffffff;
+  background: var(--white);
   border: 1px solid var(--light-gray);
   border-radius: 6px;
   padding: 0.45rem 0.6rem;
@@ -389,7 +389,7 @@
 
 .ProductGrid .loadMoreButton {
   padding: 15px;
-  background-color: #252525;
+  background-color: var(--text-dark);
   color: var(--primary-beige);
   font-size: 1.3rem;
   margin: auto;
@@ -587,7 +587,7 @@
 /* Catalog Download Button */
 .ProductGrid .catalogDownloadButton {
   display: inline-flex;
-  background: linear-gradient(135deg, var(--text-dark) 0%, #444444 100%);
+  background: linear-gradient(135deg, var(--text-dark) 0%, var(--dark-gray) 100%);
   color: white;
   border: none;
   border-radius: 10px;
@@ -606,7 +606,7 @@
 .ProductGrid .catalogDownloadButton:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px color-mix(in srgb, var(--text-dark) 40%, transparent);
-  background: linear-gradient(135deg, #444444 0%, #555555 100%);
+  background: linear-gradient(135deg, var(--dark-gray) 0%, var(--dark-gray) 100%);
 }
 
 .ProductGrid .catalogDownloadButton:disabled {
@@ -1023,7 +1023,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.8rem;
   color: var(--text-dark);
-  background: #fff;
+  background: var(--white);
   outline: none;
   transition: border-color 0.2s ease;
   min-width: 0;
@@ -1041,7 +1041,7 @@
 }
 
 .priceInput::placeholder {
-  color: #aaa;
+  color: var(--gray-400);
   font-size: 0.75rem;
 }
 
@@ -1121,7 +1121,7 @@
   font-weight: 600;
   color: var(--text-muted);
   text-decoration: none;
-  background: #fff;
+  background: var(--white);
   border: 1.5px solid var(--light-gray);
   border-radius: 50px;
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -1143,19 +1143,19 @@
 
 .categoryTabActive {
   background: var(--brand-dark);
-  color: #fff !important;
+  color: var(--white) !important;
   border-color: var(--brand-dark);
   box-shadow: 0 4px 16px color-mix(in srgb, var(--brand-dark) 35%, transparent);
 }
 
 .categoryTabActive:hover {
-  color: #fff !important;
+  color: var(--white) !important;
   box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-dark) 45%, transparent);
 }
 
 .categoryTabActive svg {
   opacity: 1;
-  stroke: #fff;
+  stroke: var(--white);
 }
 
 .tabCount {
@@ -1174,7 +1174,7 @@
 
 .categoryTabActive .tabCount {
   background: rgba(255, 255, 255, 0.25);
-  color: #fff;
+  color: var(--white);
 }
 
 @media only screen and (max-width: 768px) {

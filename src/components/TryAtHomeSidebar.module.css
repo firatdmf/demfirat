@@ -24,7 +24,7 @@
 
 .header {
     padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--gray-100);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -35,7 +35,7 @@
     margin: 0;
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.4rem;
-    color: #2c3e50;
+    color: var(--dark-gray);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -45,14 +45,14 @@
     background: none;
     border: none;
     font-size: 1.2rem;
-    color: #7f8c8d;
+    color: var(--text-muted);
     cursor: pointer;
     transition: color 0.2s;
     padding: 0.5rem;
 }
 
 .closeBtn:hover {
-    color: #c0392b;
+    color: var(--error);
 }
 
 .content {
@@ -179,7 +179,7 @@
 .generateBtn {
     width: 100%;
     padding: 1rem;
-    background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+    background: linear-gradient(135deg, var(--success) 0%, var(--success) 100%);
     color: white;
     border: none;
     border-radius: 12px;
@@ -201,7 +201,7 @@
 }
 
 .generateBtn:disabled {
-    background: #95a5a6;
+    background: var(--gray-400);
     cursor: not-allowed;
     box-shadow: none;
 }
@@ -234,10 +234,10 @@
 
 .errorMessage {
     padding: 1rem;
-    background: #ffe6e6;
-    border: 1px solid #e74c3c;
+    background: var(--error-bg);
+    border: 1px solid var(--error);
     border-radius: 8px;
-    color: #c0392b;
+    color: var(--error);
     font-family: 'Montserrat', sans-serif;
     font-size: 0.85rem;
     text-align: center;
@@ -289,7 +289,7 @@
     padding: 0.75rem 1.5rem;
     background: white;
     color: var(--text-muted);
-    border: 2px solid #ddd;
+    border: 2px solid var(--gray-200);
     border-radius: 10px;
     font-family: 'Montserrat', sans-serif;
     font-size: 0.9rem;

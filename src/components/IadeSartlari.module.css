@@ -44,7 +44,7 @@
     color: var(--text-dark);
     margin-bottom: 1.2rem;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid #eaeaea;
+    border-bottom: 1px solid var(--gray-100);
 }
 
 .section h3 {
@@ -97,7 +97,7 @@
 
 /* Delivery Section Styles */
 .deliveryBox {
-    background: #fdfaf3;
+    background: var(--ivory);
     border: 1px solid #f3e9d2;
     border-radius: 8px;
     padding: 1.5rem;
@@ -128,7 +128,7 @@
 
 /* Refined Important Highlight instead of brutal gradient */
 .important {
-    background: #fdfaf4;
+    background: var(--ivory);
     border-left: 3px solid var(--brand-dark);
     padding: 1.5rem 2rem;
     margin: 2rem 0;
@@ -152,22 +152,22 @@
 .methodBox,
 .shippingInfo,
 .refundProcess {
-    background: #fcfbf9;
+    background: var(--gray-50);
     padding: 2rem;
     border-radius: 8px;
-    border: 1px solid #f2efea;
+    border: 1px solid var(--primary-beige);
     margin: 2rem 0;
 }
 
 .cargoAddress {
-    background: #fcfbf9;
+    background: var(--gray-50);
     border-left: 3px solid #8ba888;
     padding: 1.5rem;
     margin: 1.5rem 0;
 }
 
 .packagingGuide {
-    background: #fdfaf4;
+    background: var(--ivory);
     padding: 1.5rem;
     margin: 1.5rem 0;
     border-left: 3px solid var(--brand-dark);
@@ -202,7 +202,7 @@
 }
 
 .contactBox {
-    background: #ffffff;
+    background: var(--white);
     border: 1px solid var(--brand-dark);
     padding: 2rem;
     margin-top: 2rem;
@@ -214,7 +214,7 @@
 }
 
 .note {
-    background: #fcfbf9;
+    background: var(--gray-50);
     border-left: 3px solid var(--brand-dark);
     padding: 1.5rem;
     margin: 1.5rem 0;
@@ -237,14 +237,14 @@
     content: "✗";
     position: absolute;
     left: 0;
-    color: #d32f2f;
+    color: var(--error);
     font-weight: 700;
 }
 
 .warning,
 .warrantyInfo {
-    background: #fdfaf4;
-    border-left: 3px solid #d32f2f;
+    background: var(--ivory);
+    border-left: 3px solid var(--error);
     padding: 1.5rem;
     margin: 1.5rem 0;
     border-radius: 4px;
@@ -255,10 +255,10 @@
 }
 
 .disclaimer {
-    background: #fcfbf9;
+    background: var(--gray-50);
     padding: 1.5rem;
     margin-top: 3rem;
-    border-top: 1px solid #eaeaea;
+    border-top: 1px solid var(--gray-100);
 }
 
 .disclaimer p {

@@ -424,13 +424,13 @@
   justify-content: center;
   cursor: pointer;
   transition: all 0.2s ease;
-  color: #e74c3c;
+  color: var(--error);
 }
 
 .removeBtn:hover:not(:disabled) {
-  background: #e74c3c;
+  background: var(--error-dark);
   color: white;
-  border-color: #e74c3c;
+  border-color: var(--error);
   transform: scale(1.05);
 }
 
@@ -679,14 +679,14 @@
   border: none;
   border-radius: 6px;
   background: transparent;
-  color: #6b6358;
+  color: var(--text-muted);
   font-size: 1.1rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .pickedRollRemove:hover {
-  background: #ece7dd;
+  background: var(--secondary-beige);
 }
 
 .pickedQuantity {
@@ -698,7 +698,7 @@
 
 .pickedQuantity span {
   font-size: 0.78rem;
-  color: #6b6358;
+  color: var(--text-muted);
 }
 
 .pickedBlocked {

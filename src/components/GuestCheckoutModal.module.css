@@ -14,7 +14,7 @@
 }
 
 .modal {
-    background: #fff;
+    background: var(--white);
     border-radius: 20px;
     max-width: 440px;
     width: 100%;
@@ -54,7 +54,7 @@
 }
 
 .closeButton:hover {
-    background: #f0ece3;
+    background: var(--primary-beige);
     color: var(--text-dark);
 }
 
@@ -99,7 +99,7 @@
 .optionPrimary {
     background: var(--brand-dark);
     border: 1.5px solid var(--brand-dark);
-    color: #fff;
+    color: var(--white);
 }
 
 .optionPrimary:hover {
@@ -108,7 +108,7 @@
 }
 
 .optionPrimary .optionContent h3 {
-    color: #fff;
+    color: var(--white);
 }
 
 .optionPrimary .optionContent p {
@@ -127,7 +127,7 @@
 
 .optionSecondary:hover {
     border-color: var(--brand-dark);
-    background: #f5f2ec;
+    background: var(--primary-beige);
     transform: translateY(-1px);
     box-shadow: 0 4px 12px color-mix(in srgb, var(--brand-dark) 12%, transparent);
 }
@@ -141,17 +141,17 @@
     justify-content: center;
     font-size: 1rem;
     flex-shrink: 0;
-    background: #f0ece3;
+    background: var(--primary-beige);
     color: var(--brand-dark);
 }
 
 .optionPrimary .optionIcon {
     background: rgba(255, 255, 255, 0.2);
-    color: #fff;
+    color: var(--white);
 }
 
 .optionSecondary .optionIcon {
-    background: #f0ece3;
+    background: var(--primary-beige);
     color: var(--brand-dark);
 }
 
@@ -174,7 +174,7 @@
 
 .arrowIcon {
     font-size: 0.85rem;
-    color: #bbb;
+    color: var(--gray-400);
     transition: color 0.2s;
 }
 

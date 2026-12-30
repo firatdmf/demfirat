@@ -5,13 +5,13 @@
 .gallerySection {
   /* White ground so the section alternates with the ivory promo above —
      the photo mosaic carries the color here. */
-  background: #ffffff;
+  background: var(--white);
   padding: var(--section-py, 5rem) var(--section-px, 2rem);
 }
 
 /* ── Eski alias — aynı bölüme işaret eder ── */
 .showcaseSection {
-  background: #ffffff;
+  background: var(--white);
   padding: var(--section-py, 5rem) var(--section-px, 2rem);
 }
 
@@ -98,9 +98,9 @@
    Üstte 60px boşluk / görsel ayraç
 ════════════════════════════════════════ */
 .sliderSection {
-  background: #faf4ea;
+  background: var(--primary-beige);
   padding: var(--section-py, 5rem) var(--section-px, 2rem);
-  border-top: 1px solid #e0cdb8;
+  border-top: 1px solid var(--light-gray);
   margin-top: 0;
   position: relative;
 }

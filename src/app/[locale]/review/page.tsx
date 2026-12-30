@@ -170,7 +170,7 @@ function ReviewForm() {
                         </div>
                     )}
                     <div style={{ textAlign: 'center' as const }}>
-                        <div style={{ width: 60, height: 60, background: '#27ae60', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
+                        <div style={{ width: 60, height: 60, background: 'var(--success)', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
                             <span style={{ color: 'white', fontSize: 28 }}>✓</span>
                         </div>
                         <h2 style={{ fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', color: 'var(--text-dark)', marginBottom: 8 }}>
@@ -257,7 +257,7 @@ function ReviewForm() {
                                     style={{
                                         cursor: 'pointer',
                                         fontSize: '2rem',
-                                        color: i <= displayRating ? 'var(--brand-dark)' : '#d1d5db',
+                                        color: i <= displayRating ? 'var(--brand-dark)' : 'var(--gray-300)',
                                         transition: 'color 0.15s',
                                     }}
                                 >
@@ -284,7 +284,7 @@ function ReviewForm() {
                         <label style={styles.label}>{t.photos}</label>
                         <div style={{ display: 'flex', flexWrap: 'wrap' as const, gap: 8, marginBottom: 8 }}>
                             {images.map((img, i) => (
-                                <div key={img.id} style={{ position: 'relative' as const, width: 72, height: 72, borderRadius: 8, overflow: 'hidden', border: '1px solid #e0e0e0' }}>
+                                <div key={img.id} style={{ position: 'relative' as const, width: 72, height: 72, borderRadius: 8, overflow: 'hidden', border: '1px solid var(--gray-200)' }}>
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
                                     <img src={img.preview} alt={`Review ${i + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover' as const, opacity: submitting ? 0.5 : 1 }} />
                                     {submitting && (
@@ -308,7 +308,7 @@ function ReviewForm() {
                                 </div>
                             ))}
                             {images.length < 5 && !submitting && (
-                                <label style={{ width: 72, height: 72, borderRadius: 8, border: '2px dashed #d0d0d0', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#aaa', fontSize: 24, transition: 'border-color 0.2s' }}>
+                                <label style={{ width: 72, height: 72, borderRadius: 8, border: '2px dashed var(--gray-300)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--gray-400)', fontSize: 24, transition: 'border-color 0.2s' }}>
                                     +
                                     <input
                                         type="file"
@@ -328,7 +328,7 @@ function ReviewForm() {
                     </div>
 
                     {/* Error */}
-                    {error && <p style={{ color: '#e74c3c', fontSize: '0.82rem', margin: '0 0 12px', fontWeight: 600 }}>{error}</p>}
+                    {error && <p style={{ color: 'var(--error)', fontSize: '0.82rem', margin: '0 0 12px', fontWeight: 600 }}>{error}</p>}
 
                     {/* Submit */}
                     <button
@@ -349,7 +349,7 @@ function ReviewForm() {
 }
 
 const styles: Record<string, React.CSSProperties> = {
-    container: { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f5f2ec', padding: '2rem 1rem' },
+    container: { minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--primary-beige)', padding: '2rem 1rem' },
     card: { background: 'white', borderRadius: 16, padding: '2.5rem 2rem', maxWidth: 520, width: '100%', boxShadow: '0 4px 24px rgba(0,0,0,0.08)' },
     logo: { fontFamily: "'Jost', 'Montserrat', sans-serif", fontSize: 26, fontWeight: 500, color: 'var(--brand-dark)', letterSpacing: 2, textAlign: 'center', marginBottom: 24 },
     title: { fontFamily: "'Montserrat', sans-serif", fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center', margin: '0 0 4px' },
@@ -357,8 +357,8 @@ const styles: Record<string, React.CSSProperties> = {
     form: { display: 'flex', flexDirection: 'column', gap: 0 },
     row: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 },
     field: { marginBottom: 16 },
-    label: { display: 'block', fontFamily: "'Montserrat', sans-serif", fontSize: '0.78rem', fontWeight: 600, color: '#444', marginBottom: 6 },
-    input: { width: '100%', padding: '0.6rem 0.75rem', border: '1px solid #d1d5db', borderRadius: 8, fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', boxSizing: 'border-box', outline: 'none' },
+    label: { display: 'block', fontFamily: "'Montserrat', sans-serif", fontSize: '0.78rem', fontWeight: 600, color: 'var(--dark-gray)', marginBottom: 6 },
+    input: { width: '100%', padding: '0.6rem 0.75rem', border: '1px solid var(--gray-300)', borderRadius: 8, fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', boxSizing: 'border-box', outline: 'none' },
     checkboxRow: { display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16, cursor: 'pointer' },
     submitBtn: { width: '100%', padding: '0.85rem', background: 'var(--brand-dark)', color: 'white', border: 'none', borderRadius: 30, fontFamily: "'Montserrat', sans-serif", fontSize: '0.9rem', fontWeight: 600, letterSpacing: '0.02em' },
     homeBtn: { display: 'inline-block', marginTop: 20, padding: '0.75rem 2rem', background: 'var(--brand-dark)', color: 'white', textDecoration: 'none', borderRadius: 30, fontFamily: "'Montserrat', sans-serif", fontSize: '0.85rem', fontWeight: 600 },

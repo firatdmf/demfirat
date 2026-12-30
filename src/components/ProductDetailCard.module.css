@@ -1,5 +1,5 @@
 .ProductDetailCard {
-  background: #ffffff;
+  background: var(--white);
   min-height: 100vh;
   padding: 0;
   width: 100%;
@@ -114,7 +114,7 @@
 .videoThumbInner {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, var(--text-dark) 0%, #444 100%);
+  background: linear-gradient(135deg, var(--text-dark) 0%, var(--dark-gray) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,11 +271,11 @@
 }
 
 .titleFavoriteBtn.favorited {
-  color: #e74c3c;
+  color: var(--error);
 }
 
 .titleFavoriteBtn.favorited:hover {
-  color: #c0392b;
+  color: var(--error-dark);
 }
 
 .titleActions {
@@ -312,7 +312,7 @@
 .productHero>p {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   margin: 0;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.875rem;
   line-height: 1.6;
 }
@@ -344,14 +344,14 @@
   gap: 0.3rem;
   padding: 0.4rem 0.65rem;
   background: white;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--gray-200);
   border-radius: 4px;
   font-size: 0.65rem;
   transition: all 0.2s ease;
 }
 
 .attributeBadge:hover {
-  border-color: #ccc;
+  border-color: var(--gray-300);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
@@ -518,7 +518,7 @@
   flex-wrap: wrap;
   gap: 1.5rem;
   margin-top: 0.5rem;
-  border-top: 1px solid #f0ece3;
+  border-top: 1px solid var(--primary-beige);
   padding-top: 1rem;
   padding-bottom: 0.6rem;
 }
@@ -581,10 +581,10 @@
 /* Variant Selection - Clean Card Design */
 .variant_menu {
   margin: 0.25rem 0;
-  background: #fafafa;
+  background: var(--gray-50);
   border-radius: 12px;
   padding: 0.85rem;
-  border: 1px solid #f0f0f0;
+  border: 1px solid var(--gray-100);
 }
 
 .variant_menu ul {
@@ -599,7 +599,7 @@
 .variant_menu li {
   margin: 0;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--gray-100);
 }
 
 .variant_menu li:last-child {
@@ -611,7 +611,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.75rem;
   font-weight: 700;
-  color: #475569;
+  color: var(--dark-gray);
   margin: 0 0 0.4rem 0;
   letter-spacing: 0.06em;
 }
@@ -628,7 +628,7 @@
   align-items: center;
   padding: 0.45rem 1.25rem;
   background: white;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--gray-200);
   border-radius: 30px;
   color: var(--text-dark);
   text-decoration: none;
@@ -642,7 +642,7 @@
 
 .variant_links .link:hover {
   border-color: var(--brand-dark);
-  background: #fffbf5;
+  background: var(--ivory);
   color: var(--text-dark);
   transform: translateY(-1px);
   box-shadow: 0 2px 8px color-mix(in srgb, var(--brand-dark) 15%, transparent);
@@ -651,13 +651,13 @@
 .variant_links .checked_variant_link {
   background: var(--brand-dark);
   border-color: var(--brand-dark);
-  color: #ffffff;
+  color: var(--white);
   font-weight: 700;
   box-shadow: 0 3px 10px color-mix(in srgb, var(--brand-dark) 25%, transparent);
 }
 
 .variant_links .checked_variant_link:hover {
-  color: #ffffff;
+  color: var(--white);
   transform: translateY(-1px);
   box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-dark) 35%, transparent);
 }
@@ -722,10 +722,10 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.5rem 0.85rem;
-  background: #fff0f0;
-  border: 1px solid #fecaca;
+  background: var(--error-bg);
+  border: 1px solid var(--error-line);
   border-radius: 8px;
-  color: #b91c1c;
+  color: var(--error);
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.8rem;
   font-weight: 600;
@@ -754,10 +754,10 @@
   align-items: center;
   gap: 0.35rem;
   padding: 0.45rem 0.75rem;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  background: var(--success-bg);
+  border: 1px solid var(--success-line);
   border-radius: 8px;
-  color: #15803d;
+  color: var(--success);
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.8rem;
   font-weight: 600;
@@ -800,7 +800,7 @@
   width: 40px;
   height: 40px;
   border-radius: 6px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--gray-200);
   cursor: pointer;
   transition: all 0.25s ease;
   position: relative;
@@ -810,7 +810,7 @@
 
 .color_swatch:hover {
   transform: scale(1.05);
-  border-color: #ccc;
+  border-color: var(--gray-300);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
 }
 
@@ -825,7 +825,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.6rem;
   font-weight: 600;
-  color: #64748b;
+  color: var(--text-muted);
   text-align: center;
   white-space: nowrap;
   max-width: 85px;
@@ -865,11 +865,11 @@
 /* Variant Info - Information Card */
 .variant_info,
 .parent_product_info {
-  background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+  background: linear-gradient(135deg, var(--gray-50) 0%, var(--gray-50) 100%);
   border-radius: 10px;
   padding: 0.85rem;
   margin-top: 0.5rem;
-  border: 1px solid #ececec;
+  border: 1px solid var(--gray-100);
 }
 
 .variant_info p,
@@ -878,7 +878,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.9rem;
   font-weight: 500;
-  color: #334155;
+  color: var(--dark-gray);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -999,12 +999,12 @@
 }
 
 .actionFavoriteBtn.favorited {
-  color: #e74c3c;
+  color: var(--error);
 }
 
 .actionFavoriteBtn.favorited:hover {
-  color: #c0392b;
-  border-color: #c0392b;
+  color: var(--error);
+  border-color: var(--error);
 }
 
 /* Accordion Layout */
@@ -1013,11 +1013,11 @@
   flex-direction: column;
   width: 100%;
   margin-top: 2rem;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--gray-100);
 }
 
 .accordionItem {
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--gray-100);
 }
 
 .accordionHeader {
@@ -1062,7 +1062,7 @@
   padding-bottom: 0;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.9rem;
-  color: #4b5563;
+  color: var(--dark-gray);
   line-height: 1.6;
 }
 
@@ -1071,14 +1071,14 @@
   all: revert;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.9rem;
-  color: #4b5563;
+  color: var(--dark-gray);
   line-height: 1.7;
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
 .descriptionHtml h1, .descriptionHtml h2, .descriptionHtml h3 {
   margin: 0.8em 0 0.4em;
-  color: #1f2937;
+  color: var(--text-dark);
   line-height: 1.3;
 }
 .descriptionHtml h1 { font-size: 1.4em; }
@@ -1089,7 +1089,7 @@
 .descriptionHtml li { margin-bottom: 0.2em; }
 .descriptionHtml a { color: #2563eb; text-decoration: underline; }
 .descriptionHtml img { max-width: 100%; height: auto; border-radius: 4px; }
-.descriptionHtml blockquote { margin: 0.6em 0; padding: 0.4em 1em; border-left: 3px solid #d1d5db; color: #6b7280; }
+.descriptionHtml blockquote { margin: 0.6em 0; padding: 0.4em 1em; border-left: 3px solid var(--gray-300); color: var(--text-muted); }
 .descriptionHtml * { max-width: 100%; }
 
 .quantityWrapper {
@@ -1123,7 +1123,7 @@
   gap: 0.25rem;
   margin-bottom: 0.5rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--gray-100);
 }
 
 .priceDisplay {
@@ -1191,7 +1191,7 @@
 .stockDisplay {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.85rem;
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
@@ -1220,13 +1220,13 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.85rem;
   font-weight: 600;
-  color: #059669;
+  color: var(--success);
 }
 
 .estimatedDate {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.75rem;
-  color: #10b981;
+  color: var(--success);
   font-weight: 500;
 }
 
@@ -1256,7 +1256,7 @@
   top: 50%;
   width: 50px;
   height: 1px;
-  background: #ddd;
+  background: var(--gray-200);
 }
 
 .orDivider span::before {
@@ -1287,7 +1287,7 @@
   width: 40px;
   height: 40px;
   border-radius: 6px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid var(--gray-200);
   cursor: pointer;
   transition: all 0.25s ease;
   background-size: cover;
@@ -1297,7 +1297,7 @@
 }
 /* A fabric there is no photo of: a plain weave. */
 .fabric_swatch_plain {
-  background-color: #f4f1ea;
+  background-color: var(--primary-beige);
   background-image:
     repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 5px),
     repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 5px);
@@ -1315,7 +1315,7 @@
   width: 180px;
   height: 180px;
   border-radius: 12px;
-  border: 3px solid #fff;
+  border: 3px solid var(--white);
   background-size: cover;
   background-position: center;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
@@ -1349,7 +1349,7 @@
 .productDetailsList {
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--gray-200);
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
@@ -1381,7 +1381,7 @@
   align-items: center;
   gap: 0;
   background: white;
-  border: 1.5px solid #e2e2e2;
+  border: 1.5px solid var(--gray-200);
   border-radius: 12px;
   overflow: hidden;
   transition: all 0.2s ease;
@@ -1404,10 +1404,10 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  background: #f8f9fa;
+  background: var(--gray-50);
   border: none;
   cursor: pointer;
-  color: #64748b;
+  color: var(--text-muted);
   transition: all 0.2s ease;
   flex-shrink: 0;
 }
@@ -1440,7 +1440,7 @@
 
 .quantityInput:focus {
   outline: none;
-  background: #fffbf5;
+  background: var(--ivory);
 }
 
 .buttonGroup {
@@ -1483,7 +1483,7 @@
 .quantitySelector {
   display: flex;
   align-items: center;
-  border: 1px solid #d0d0d0;
+  border: 1px solid var(--gray-300);
   border-radius: 40px;
   height: 44px;
   background: white;
@@ -1548,11 +1548,11 @@
   min-width: 0;
   background: white;
   color: var(--ink);
-  border: 1px solid #d6d3cd;
+  border: 1px solid var(--light-gray);
 }
 
 .buyNowBtn:hover {
-  background: #fafafa;
+  background: var(--gray-50);
   border-color: var(--ink);
   transform: translateY(-1px);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -1568,7 +1568,7 @@
 }
 
 .customCurtainBtn:hover {
-  background: #fffbf5;
+  background: var(--ivory);
   transform: translateY(-2px);
   box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-dark) 20%, transparent);
 }
@@ -1595,13 +1595,13 @@
   width: 50px;
   height: 50px;
   background: white;
-  color: #64748b;
-  border: 1.5px solid #e2e2e2;
+  color: var(--text-muted);
+  border: 1.5px solid var(--gray-200);
   flex-shrink: 0;
 }
 
 .favoriteBtn:hover {
-  background: #fffbf5;
+  background: var(--ivory);
   border-color: var(--brand-dark);
   color: var(--brand-dark);
   transform: translateY(-2px);
@@ -1620,7 +1620,7 @@
 
 /* Success Message */
 .successMessage {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, var(--success) 0%, var(--success) 100%);
   color: white;
   padding: 1rem 1.25rem;
   border-radius: 10px;
@@ -2175,7 +2175,7 @@
   display: flex;
   gap: 0;
   margin-bottom: 0;
-  border-bottom: 2px solid #e5e5e5;
+  border-bottom: 2px solid var(--gray-200);
 }
 
 .tabButton {
@@ -2260,7 +2260,7 @@
 }
 
 .detailsTable tr {
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--gray-100);
 }
 
 .detailsTable tr:last-child {
@@ -2275,7 +2275,7 @@
   color: var(--text-muted);
   letter-spacing: 0.03em;
   width: 40%;
-  background: #fafafa;
+  background: var(--gray-50);
   vertical-align: middle;
   text-transform: capitalize;
 }
@@ -2481,7 +2481,7 @@
     min-width: unset;
     padding: 1rem 1.25rem;
     font-size: 0.9rem;
-    background: linear-gradient(135deg, #f8f6f1 0%, #f0ebe0 100%);
+    background: linear-gradient(135deg, var(--ivory) 0%, var(--secondary-beige) 100%);
     color: var(--brand-dark);
     border: 2px solid var(--brand-dark);
     border-radius: 14px;
@@ -2510,7 +2510,7 @@
 }
 
 .discountBadge {
-  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  background: linear-gradient(135deg, var(--error) 0%, var(--error) 100%);
   color: white;
   padding: 4px 10px;
   border-radius: 6px;
@@ -2562,7 +2562,7 @@
   gap: 0.55rem;
   width: 100%;
   padding: 0.95rem 1.5rem;
-  background: #1a1a1a;
+  background: var(--ink);
   color: white;
   border: none;
   border-radius: 10px;
@@ -2576,7 +2576,7 @@
 }
 
 .buyNowBtnPrimary:hover {
-  background: #111;
+  background: var(--ink-hover);
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
@@ -2595,7 +2595,7 @@
   padding: 0.82rem 1.5rem;
   background: transparent;
   color: var(--text-dark);
-  border: 1.5px solid #d0cdc8;
+  border: 1.5px solid var(--gray-300);
   border-radius: 10px;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.92rem;
@@ -2606,8 +2606,8 @@
 }
 
 .addToCartBtnSecondary:hover:not(:disabled) {
-  border-color: #1a1a1a;
-  background: #1a1a1a;
+  border-color: var(--ink);
+  background: var(--ink);
   color: white;
   transform: translateY(-1px);
 }
@@ -2621,9 +2621,9 @@
 .trustBar {
   display: flex;
   align-items: center;
-  background: #f7f5f0;
+  background: var(--primary-beige);
   border-radius: 10px;
-  border: 1px solid #ece8df;
+  border: 1px solid var(--secondary-beige);
   padding: 0.6rem 0;
   gap: 0;
 }
@@ -2667,7 +2667,7 @@
 .trustDivider {
   width: 1px;
   height: 30px;
-  background: #e0dbd0;
+  background: var(--light-gray);
   flex-shrink: 0;
 }
 
@@ -2684,13 +2684,13 @@
   content: '';
   flex: 1;
   height: 1px;
-  background: #e8e4dc;
+  background: var(--secondary-beige);
 }
 
 .ctaDivider span {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.65rem;
-  color: #bbb;
+  color: var(--gray-400);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -2822,7 +2822,7 @@
 .sampleHint>span {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.75rem;
-  color: #aaa;
+  color: var(--gray-400);
 }
 
 .sampleHintBtn {
@@ -2849,8 +2849,8 @@
   width: 90%;
   max-width: 550px;
   padding: 1rem 0;
-  border-top: 1px dashed #eaeaea;
-  border-bottom: 1px dashed #eaeaea;
+  border-top: 1px dashed var(--gray-100);
+  border-bottom: 1px dashed var(--gray-100);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2859,7 +2859,7 @@
 
 .standaloneSampleIcon {
   font-size: 1.25rem;
-  color: #bbb;
+  color: var(--gray-400);
   flex-shrink: 0;
 }
 
@@ -2920,7 +2920,7 @@
   padding: 1.1rem 1.5rem;
   margin-top: 1.25rem;
   background: var(--brand-dark);
-  color: #fff;
+  color: var(--white);
   border: none;
   border-radius: 14px;
   cursor: pointer;
@@ -3012,7 +3012,7 @@
   }
 
   .mobileStickyCtaStandard {
-    background: #1a1a1a;
+    background: var(--ink);
     color: white;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
   }
@@ -3083,7 +3083,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem 2rem;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--gray-100);
 }
 
 .drawerHeader h3 {
@@ -3128,7 +3128,7 @@
   height: auto;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  border: 1px solid #eee;
+  border: 1px solid var(--gray-100);
 }
 
 /* Sidebar Trigger Link */
@@ -3152,7 +3152,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.75rem;
   font-weight: 700;
-  color: #bbb;
+  color: var(--gray-400);
   transition: color 0.2s;
 }
 
@@ -3172,7 +3172,7 @@
 .toggleThumb {
   width: 16px;
   height: 16px;
-  background: #1a1a1a;
+  background: var(--ink);
   border-radius: 50%;
   position: absolute;
   top: 2px;
@@ -3187,7 +3187,7 @@
 .sizeGuideLink {
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.75rem;
-  color: #475569;
+  color: var(--dark-gray);
   text-decoration: underline;
   cursor: pointer;
   font-weight: 500;
@@ -3231,7 +3231,7 @@
 .fabric_swatch {
   height: auto;
   aspect-ratio: 5 / 6;
-  border-color: #e2e2e2;
+  border-color: var(--gray-200);
   /* One zigzag per side, kept where all four agree: pinked all round. */
   --pinked:
     conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 50% / 6px 100% round,
@@ -3259,7 +3259,7 @@
 
 .checked_color_swatch,
 .checked_fabric_swatch {
-  border: 1px solid #e2e2e2;
+  border: 1px solid var(--gray-200);
   outline: none;
   transform: translateY(-3px);
 }
@@ -3351,7 +3351,7 @@
   padding: 0.5rem;
   border: none;
   background: none;
-  color: #5f574b;
+  color: var(--text-muted);
   font-size: 0.875rem;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -3372,8 +3372,8 @@
   padding: 0.9rem 1rem;
   border: none;
   border-radius: 0;
-  background: #2a2d30;
-  color: #fff;
+  background: var(--text-dark);
+  color: var(--white);
   font-size: 1rem;
   font-weight: 400;
   letter-spacing: 0.06em;
@@ -3383,5 +3383,5 @@
 }
 
 .logInForPricing:hover {
-  background: #3b3f43;
+  background: var(--dark-gray);
 }

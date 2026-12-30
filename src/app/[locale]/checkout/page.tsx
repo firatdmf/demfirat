@@ -979,28 +979,28 @@ export default function CheckoutPage() {
         </div>
         <div className={classes.checkoutGrid}>
           <div className={classes.leftColumn} style={{ opacity: 0.5, animation: 'pulse 1.5s ease-in-out infinite' }}>
-            <div className={classes.section} style={{ height: 100, background: '#f9f9f9', borderRadius: 8, marginBottom: 24 }}></div>
-            <div className={classes.section} style={{ height: 250, background: '#f9f9f9', borderRadius: 8, marginBottom: 24 }}></div>
-            <div className={classes.section} style={{ height: 150, background: '#f9f9f9', borderRadius: 8, marginBottom: 24 }}></div>
-            <div className={classes.section} style={{ height: 200, background: '#f9f9f9', borderRadius: 8 }}></div>
+            <div className={classes.section} style={{ height: 100, background: 'var(--gray-50)', borderRadius: 8, marginBottom: 24 }}></div>
+            <div className={classes.section} style={{ height: 250, background: 'var(--gray-50)', borderRadius: 8, marginBottom: 24 }}></div>
+            <div className={classes.section} style={{ height: 150, background: 'var(--gray-50)', borderRadius: 8, marginBottom: 24 }}></div>
+            <div className={classes.section} style={{ height: 200, background: 'var(--gray-50)', borderRadius: 8 }}></div>
           </div>
 
           <div className={classes.rightColumn} style={{ opacity: 0.5, animation: 'pulse 1.5s ease-in-out infinite' }}>
-            <div className={classes.orderSummary} style={{ background: '#f9f9f9', borderRadius: 8, padding: 24 }}>
-              <div style={{ height: 24, width: '50%', background: '#eee', borderRadius: 4, marginBottom: 24 }}></div>
+            <div className={classes.orderSummary} style={{ background: 'var(--gray-50)', borderRadius: 8, padding: 24 }}>
+              <div style={{ height: 24, width: '50%', background: 'var(--gray-100)', borderRadius: 4, marginBottom: 24 }}></div>
               {[1, 2].map(i => (
                 <div key={i} style={{ display: 'flex', gap: 16, marginBottom: 16 }}>
-                  <div style={{ width: 64, height: 64, background: '#eee', borderRadius: 8 }}></div>
+                  <div style={{ width: 64, height: 64, background: 'var(--gray-100)', borderRadius: 8 }}></div>
                   <div style={{ flex: 1 }}>
-                    <div style={{ height: 14, width: '80%', background: '#eee', borderRadius: 4, marginBottom: 8 }}></div>
-                    <div style={{ height: 14, width: '40%', background: '#eee', borderRadius: 4 }}></div>
+                    <div style={{ height: 14, width: '80%', background: 'var(--gray-100)', borderRadius: 4, marginBottom: 8 }}></div>
+                    <div style={{ height: 14, width: '40%', background: 'var(--gray-100)', borderRadius: 4 }}></div>
                   </div>
                 </div>
               ))}
-              <div style={{ height: 1, background: '#eee', margin: '24px 0' }}></div>
-              <div style={{ height: 16, width: '100%', background: '#eee', borderRadius: 4, marginBottom: 16 }}></div>
-              <div style={{ height: 16, width: '100%', background: '#eee', borderRadius: 4, marginBottom: 16 }}></div>
-              <div style={{ height: 24, width: '100%', background: '#eee', borderRadius: 4, marginTop: 24 }}></div>
+              <div style={{ height: 1, background: 'var(--gray-100)', margin: '24px 0' }}></div>
+              <div style={{ height: 16, width: '100%', background: 'var(--gray-100)', borderRadius: 4, marginBottom: 16 }}></div>
+              <div style={{ height: 16, width: '100%', background: 'var(--gray-100)', borderRadius: 4, marginBottom: 16 }}></div>
+              <div style={{ height: 24, width: '100%', background: 'var(--gray-100)', borderRadius: 4, marginTop: 24 }}></div>
             </div>
           </div>
         </div>
@@ -1046,9 +1046,9 @@ export default function CheckoutPage() {
             zIndex: 9999,
             padding: '14px 28px',
             borderRadius: '12px',
-            background: toast.type === 'error' ? '#fff0f0' : toast.type === 'success' ? '#f0fff4' : '#f0f4ff',
+            background: toast.type === 'error' ? 'var(--error-bg)' : toast.type === 'success' ? '#f0fff4' : '#f0f4ff',
             border: `1px solid ${toast.type === 'error' ? '#fecaca' : toast.type === 'success' ? '#bbf7d0' : '#bfdbfe'}`,
-            color: toast.type === 'error' ? '#b91c1c' : toast.type === 'success' ? '#15803d' : '#1d4ed8',
+            color: toast.type === 'error' ? 'var(--error)' : toast.type === 'success' ? '#15803d' : '#1d4ed8',
             fontFamily: "'Montserrat', Arial, sans-serif",
             fontSize: '0.875rem',
             fontWeight: 600,
@@ -1225,12 +1225,12 @@ export default function CheckoutPage() {
                     }
                   }}
                   className={`${classes.input} ${!isGuestCheckout ? classes.readOnly : ''}`}
-                  style={emailError ? { borderColor: '#e74c3c' } : undefined}
+                  style={emailError ? { borderColor: 'var(--error)' } : undefined}
                   readOnly={!isGuestCheckout}
                   required={isGuestCheckout}
                 />
                 {emailError && (
-                  <p style={{ color: '#e74c3c', fontSize: '0.75rem', margin: '4px 0 0', fontWeight: 500 }}>{emailError}</p>
+                  <p style={{ color: 'var(--error)', fontSize: '0.75rem', margin: '4px 0 0', fontWeight: 500 }}>{emailError}</p>
                 )}
               </div>
             </div>

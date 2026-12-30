@@ -16,7 +16,7 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
-    scrollbar-color: var(--brand-dark) #f5f5f5;
+    scrollbar-color: var(--brand-dark) var(--gray-50);
     padding-bottom: 1rem;
 }
 
@@ -25,7 +25,7 @@
 }
 
 .scrollContainer::-webkit-scrollbar-track {
-    background: #f5f5f5;
+    background: var(--gray-50);
     border-radius: 4px;
 }
 
@@ -42,7 +42,7 @@
 }
 
 .productCard {
-    background: #fff;
+    background: var(--white);
     border-radius: 12px;
     overflow: hidden;
     text-decoration: none;
@@ -59,7 +59,7 @@
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
-    background: #f8f8f8;
+    background: var(--gray-50);
     overflow: hidden;
 }
 
@@ -111,7 +111,7 @@
 .spinner {
     width: 40px;
     height: 40px;
-    border: 3px solid #f5f5f5;
+    border: 3px solid var(--gray-50);
     border-top-color: var(--brand-dark);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;

@@ -1308,7 +1308,7 @@ function ProductGridView({ products, product_variants, product_variant_attribute
               width: '100%'
             }}>
               <div style={{
-                border: '4px solid #f3f3f3',
+                border: '4px solid var(--gray-100)',
                 borderTop: '4px solid var(--brand-dark)',
                 borderRadius: '50%',
                 width: '40px',

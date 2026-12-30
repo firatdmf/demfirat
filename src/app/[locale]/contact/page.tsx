@@ -32,7 +32,7 @@ function LazyMap({ src }: { src: string }) {
           referrerPolicy="no-referrer-when-downgrade"
         />
       ) : (
-        <div style={{ width: '100%', height: '320px', borderRadius: '10px', background: '#f0ede6' }} />
+        <div style={{ width: '100%', height: '320px', borderRadius: '10px', background: 'var(--primary-beige)' }} />
       )}
     </div>
   );

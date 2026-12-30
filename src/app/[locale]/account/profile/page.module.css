@@ -3,7 +3,7 @@
   padding: 2rem 1rem;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #fdfcfb 0%, #f7f4ed 100%);
+  background: linear-gradient(135deg, var(--gray-50) 0%, var(--primary-beige) 100%);
 }
 
 .backgroundGradient {
@@ -190,7 +190,7 @@
   right: 2px;
   width: 28px;
   height: 28px;
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, var(--success) 0%, var(--success) 100%);
   border-radius: 50%;
   border: 3px solid white;
   display: flex;
@@ -272,22 +272,22 @@
 .message.success {
   background: rgba(16, 185, 129, 0.1);
   border: 1px solid rgba(16, 185, 129, 0.25);
-  color: #059669;
+  color: var(--success);
 }
 
 .message.success .messageIcon {
-  background: #10b981;
+  background: var(--success);
   color: white;
 }
 
 .message.error {
   background: rgba(239, 68, 68, 0.1);
   border: 1px solid rgba(239, 68, 68, 0.25);
-  color: #dc2626;
+  color: var(--error);
 }
 
 .message.error .messageIcon {
-  background: #ef4444;
+  background: var(--error);
   color: white;
 }
 
@@ -362,7 +362,7 @@
 
 .displayValue {
   padding: 0.875rem 1.125rem;
-  background: #fafaf9;
+  background: var(--gray-50);
   border: 1px solid color-mix(in srgb, var(--brand-dark) 20%, transparent);
   border-radius: 12px;
   color: var(--text-dark);
@@ -379,7 +379,7 @@
 .badge {
   display: inline-flex;
   padding: 0.25rem 0.75rem;
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, var(--success), var(--success));
   color: white;
   border-radius: 20px;
   font-size: 0.75rem;
@@ -408,12 +408,12 @@
 }
 
 .input::placeholder {
-  color: #999;
+  color: var(--gray-400);
 }
 
 .input:focus {
   outline: none;
-  background: #fffef9;
+  background: var(--ivory);
   border-color: var(--brand-dark);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
@@ -473,7 +473,7 @@
 }
 
 .saveBtn {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, var(--success), var(--success));
   color: white;
   box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
 }
@@ -490,13 +490,13 @@
 
 .cancelBtn {
   background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
+  color: var(--error);
   border: 2px solid rgba(239, 68, 68, 0.3);
 }
 
 .cancelBtn:hover {
   background: rgba(239, 68, 68, 0.2);
-  border-color: #ef4444;
+  border-color: var(--error);
   box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
 }
 
@@ -523,7 +523,7 @@
 }
 
 .addressCard {
-  background: #fafaf9;
+  background: var(--gray-50);
   border: 1px solid color-mix(in srgb, var(--brand-dark) 20%, transparent);
   border-radius: 12px;
   padding: 1.25rem;
@@ -598,7 +598,7 @@
   flex: 1;
   padding: 0.625rem 1rem;
   background: rgba(239, 68, 68, 0.1);
-  color: #dc2626;
+  color: var(--error);
   border: 2px solid rgba(239, 68, 68, 0.3);
   border-radius: 8px;
   font-size: 0.875rem;
@@ -609,7 +609,7 @@
 
 .deleteAddressBtn:hover {
   background: rgba(239, 68, 68, 0.2);
-  border-color: #dc2626;
+  border-color: var(--error);
 }
 
 .noAddresses {
@@ -640,7 +640,7 @@
 }
 
 .newAddressForm {
-  background: #fafaf9;
+  background: var(--gray-50);
   border: 1px solid color-mix(in srgb, var(--brand-dark) 20%, transparent);
   border-radius: 12px;
   padding: 1.5rem;
@@ -683,11 +683,11 @@
 }
 
 .toast.success {
-  border-left: 4px solid #10b981;
+  border-left: 4px solid var(--success);
 }
 
 .toast.error {
-  border-left: 4px solid #ef4444;
+  border-left: 4px solid var(--error);
 }
 
 .toastIcon {
@@ -702,12 +702,12 @@
 }
 
 .toast.success .toastIcon {
-  background: #10b981;
+  background: var(--success);
   color: white;
 }
 
 .toast.error .toastIcon {
-  background: #ef4444;
+  background: var(--error);
   color: white;
 }
 
@@ -718,7 +718,7 @@
 }
 
 .addressCard {
-  background: #fafaf9;
+  background: var(--gray-50);
   border: 1px solid color-mix(in srgb, var(--brand-dark) 20%, transparent);
   border-radius: 12px;
   padding: 1.25rem;
@@ -793,7 +793,7 @@
   flex: 1;
   padding: 0.625rem 1rem;
   background: rgba(239, 68, 68, 0.1);
-  color: #dc2626;
+  color: var(--error);
   border: 2px solid rgba(239, 68, 68, 0.3);
   border-radius: 8px;
   font-size: 0.875rem;
@@ -804,7 +804,7 @@
 
 .deleteAddressBtn:hover {
   background: rgba(239, 68, 68, 0.2);
-  border-color: #dc2626;
+  border-color: var(--error);
 }
 
 .noAddresses {
@@ -835,7 +835,7 @@
 }
 
 .newAddressForm {
-  background: #fafaf9;
+  background: var(--gray-50);
   border: 1px solid color-mix(in srgb, var(--brand-dark) 20%, transparent);
   border-radius: 12px;
   padding: 1.5rem;
@@ -878,11 +878,11 @@
 }
 
 .toast.success {
-  border-left: 4px solid #10b981;
+  border-left: 4px solid var(--success);
 }
 
 .toast.error {
-  border-left: 4px solid #ef4444;
+  border-left: 4px solid var(--error);
 }
 
 .toastIcon {
@@ -897,12 +897,12 @@
 }
 
 .toast.success .toastIcon {
-  background: #10b981;
+  background: var(--success);
   color: white;
 }
 
 .toast.error .toastIcon {
-  background: #ef4444;
+  background: var(--error);
   color: white;
 }
 
@@ -913,7 +913,7 @@
 }
 
 .addressCard {
-  background: #fafaf9;
+  background: var(--gray-50);
   border: 1px solid color-mix(in srgb, var(--brand-dark) 20%, transparent);
   border-radius: 12px;
   padding: 1.25rem;
@@ -988,7 +988,7 @@
   flex: 1;
   padding: 0.625rem 1rem;
   background: rgba(239, 68, 68, 0.1);
-  color: #dc2626;
+  color: var(--error);
   border: 2px solid rgba(239, 68, 68, 0.3);
   border-radius: 8px;
   font-size: 0.875rem;
@@ -999,7 +999,7 @@
 
 .deleteAddressBtn:hover {
   background: rgba(239, 68, 68, 0.2);
-  border-color: #dc2626;
+  border-color: var(--error);
 }
 
 .noAddresses {
@@ -1030,7 +1030,7 @@
 }
 
 .newAddressForm {
-  background: #fafaf9;
+  background: var(--gray-50);
   border: 1px solid color-mix(in srgb, var(--brand-dark) 20%, transparent);
   border-radius: 12px;
   padding: 1.5rem;
@@ -1073,11 +1073,11 @@
 }
 
 .toast.success {
-  border-left: 4px solid #10b981;
+  border-left: 4px solid var(--success);
 }
 
 .toast.error {
-  border-left: 4px solid #ef4444;
+  border-left: 4px solid var(--error);
 }
 
 .toastIcon {
@@ -1092,12 +1092,12 @@
 }
 
 .toast.success .toastIcon {
-  background: #10b981;
+  background: var(--success);
   color: white;
 }
 
 .toast.error .toastIcon {
-  background: #ef4444;
+  background: var(--error);
   color: white;
 }
 
@@ -1108,7 +1108,7 @@
 }
 
 .addressCard {
-  background: #fafaf9;
+  background: var(--gray-50);
   border: 1px solid color-mix(in srgb, var(--brand-dark) 20%, transparent);
   border-radius: 12px;
   padding: 1.25rem;
@@ -1183,7 +1183,7 @@
   flex: 1;
   padding: 0.625rem 1rem;
   background: rgba(239, 68, 68, 0.1);
-  color: #dc2626;
+  color: var(--error);
   border: 2px solid rgba(239, 68, 68, 0.3);
   border-radius: 8px;
   font-size: 0.875rem;
@@ -1194,7 +1194,7 @@
 
 .deleteAddressBtn:hover {
   background: rgba(239, 68, 68, 0.2);
-  border-color: #dc2626;
+  border-color: var(--error);
 }
 
 .noAddresses {
@@ -1225,7 +1225,7 @@
 }
 
 .newAddressForm {
-  background: #fafaf9;
+  background: var(--gray-50);
   border: 1px solid color-mix(in srgb, var(--brand-dark) 20%, transparent);
   border-radius: 12px;
   padding: 1.5rem;
@@ -1268,11 +1268,11 @@
 }
 
 .toast.success {
-  border-left: 4px solid #10b981;
+  border-left: 4px solid var(--success);
 }
 
 .toast.error {
-  border-left: 4px solid #ef4444;
+  border-left: 4px solid var(--error);
 }
 
 .toastIcon {
@@ -1287,12 +1287,12 @@
 }
 
 .toast.success .toastIcon {
-  background: #10b981;
+  background: var(--success);
   color: white;
 }
 
 .toast.error .toastIcon {
-  background: #ef4444;
+  background: var(--error);
   color: white;
 }
 
@@ -1554,7 +1554,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 1.25rem;
-  background: #fafaf9;
+  background: var(--gray-50);
   border-bottom: 1px solid color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
 
@@ -1574,7 +1574,7 @@
   font-size: 0.85rem;
   color: var(--text-muted);
   padding-left: 1rem;
-  border-left: 2px solid #e0e0e0;
+  border-left: 2px solid var(--gray-200);
 }
 
 /* Status Badges */
@@ -1611,8 +1611,8 @@
 }
 
 .statusReady {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--success-bg);
+  color: var(--success-dark);
 }
 
 .statusShipped {
@@ -1621,13 +1621,13 @@
 }
 
 .statusCompleted {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--success-bg);
+  color: var(--success-dark);
 }
 
 .statusCancelled {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--error-bg);
+  color: var(--error-dark);
 }
 
 .orderBody {
@@ -1664,9 +1664,9 @@
   gap: 0.5rem;
   margin-top: 0.75rem;
   padding: 0.5rem 0.75rem;
-  background: #ecfdf5;
+  background: var(--success-bg);
   border-radius: 8px;
-  color: #059669;
+  color: var(--success);
   font-size: 0.85rem;
 }
 
@@ -1723,7 +1723,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem 1.5rem;
-  background: #fafaf9;
+  background: var(--gray-50);
   border-bottom: 1px solid color-mix(in srgb, var(--brand-dark) 20%, transparent);
 }
 
@@ -1736,7 +1736,7 @@
 
 .closeBtn {
   background: transparent;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--gray-200);
   font-size: 1rem;
   color: var(--text-muted);
   cursor: pointer;
@@ -1766,7 +1766,7 @@
   padding: 1.5rem;
   overflow-y: auto;
   max-height: calc(85vh - 70px);
-  background: #fdfcfb;
+  background: var(--gray-50);
 }
 
 .detailSection {
@@ -1799,14 +1799,14 @@
 }
 
 .trackingDetails {
-  background: #ecfdf5;
+  background: var(--success-bg);
   padding: 1rem;
   border-radius: 10px;
 }
 
 .trackingDetails p {
   margin: 0.3rem 0;
-  color: #065f46;
+  color: var(--success-dark);
   font-size: 0.9rem;
 }
 
@@ -1831,7 +1831,7 @@
   height: 50px;
   border-radius: 8px;
   overflow: hidden;
-  background: #f5f5f5;
+  background: var(--gray-50);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1846,7 +1846,7 @@
 
 .placeholderIcon {
   font-size: 1.25rem;
-  color: #ccc;
+  color: var(--gray-300);
 }
 
 .productInfo {
@@ -1874,7 +1874,7 @@
 .productQty {
   color: var(--text-muted);
   font-size: 0.8rem;
-  background: #f5f5f5;
+  background: var(--gray-50);
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
 }
@@ -1978,7 +1978,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #ccc;
+  background-color: var(--gray-300);
   transition: .4s;
   border-radius: 34px;
 }
@@ -2046,7 +2046,7 @@
 }
 
 .settingsSaveBtn:disabled {
-  background: #e0e0e0;
+  background: var(--gray-200);
   cursor: not-allowed;
   transform: none;
   box-shadow: none;

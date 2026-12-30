@@ -644,7 +644,7 @@ select.input:disabled {
 
 /* Only apply hover when NOT dragging (parent will have data attribute) */
 .horizontalCartScroll:not([data-dragging="true"]) .horizontalCartItem:hover {
-  background: #f0ebe0;
+  background: var(--secondary-beige);
 }
 
 .horizontalItemImageWrapper {
@@ -899,7 +899,7 @@ select.input:disabled {
 }
 
 .freeShipping {
-  color: #27ae60;
+  color: var(--success);
   font-weight: 700;
 }
 
@@ -995,7 +995,7 @@ select.input:disabled {
   margin-top: 0.5rem;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.8rem;
-  color: #e74c3c;
+  color: var(--error);
   font-weight: 500;
 }
 
@@ -1003,18 +1003,18 @@ select.input:disabled {
   margin-top: 0.5rem;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.85rem;
-  color: #27ae60;
+  color: var(--success);
   font-weight: 600;
 }
 
 /* Discount Row in Summary */
 .discountRow {
-  color: #27ae60;
+  color: var(--success);
 }
 
 .discountAmount {
   font-weight: 700;
-  color: #27ae60;
+  color: var(--success);
 }
 
 /* Complete Order Button */
@@ -1226,7 +1226,7 @@ select.input:disabled {
 }
 
 .freePrice {
-  color: #27ae60;
+  color: var(--success);
   font-weight: 700;
   background: rgba(39, 174, 96, 0.1);
   padding: 2px 8px;

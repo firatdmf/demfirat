@@ -262,7 +262,7 @@ export default function CurtainWizard({
                 <div style={{
                     position: 'fixed', top: '50%', right: '24px', transform: 'translateY(-50%)',
                     zIndex: 9999, padding: '14px 24px', borderRadius: '12px',
-                    background: '#fff0f0', border: '1px solid #fecaca', color: '#b91c1c',
+                    background: 'var(--error-bg)', border: '1px solid var(--error-line)', color: 'var(--error)',
                     fontFamily: "'Montserrat', Arial, sans-serif", fontSize: '0.875rem', fontWeight: 600,
                     boxShadow: '0 8px 30px rgba(0,0,0,0.12)', display: 'flex', alignItems: 'center', gap: '10px',
                     maxWidth: 'min(380px, 90vw)', animation: 'toastSlide 0.3s ease-out',
@@ -433,7 +433,7 @@ export default function CurtainWizard({
                                 <div style={{ background: 'var(--brand-dark)', color: 'white', borderRadius: '50%', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 'bold' }}>2</div>
                                 <span style={{ fontFamily: "var(--font-body, 'Montserrat', sans-serif)", fontSize: '0.9rem', fontWeight: 600 }}>{locale === 'tr' ? 'Montaj Tipi' : 'Mounting Type'}</span>
                             </div>
-                            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', background: '#f5f2ec', padding: '0.75rem', borderRadius: '8px', border: mountingType === 'rustic' ? '1px solid var(--brand-dark)' : '1px solid transparent' }}>
+                            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', background: 'var(--primary-beige)', padding: '0.75rem', borderRadius: '8px', border: mountingType === 'rustic' ? '1px solid var(--brand-dark)' : '1px solid transparent' }}>
                                 <label style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer', fontFamily: "var(--font-body, 'Montserrat', sans-serif)", fontSize: '0.85rem', fontWeight: 600, flex: 1 }}>
                                     <input
                                         type="checkbox"

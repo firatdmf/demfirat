@@ -16,7 +16,25 @@
   /* Secondary text: captions, dates, labels, hints. */
   --text-muted: #666666;
   --white: #ffffff;
-  --discount-red: #c62828;
+  --discount-red: var(--error);
+
+  /* Neutral greys, light to dark: panels, lines, disabled and placeholder text.
+     Darker than these is --text-muted, --dark-gray, --text-dark and --ink. */
+  --gray-50: #fafafa;
+  --gray-100: #f0f0f0;
+  --gray-200: #e0e0e0;
+  --gray-300: #cccccc;
+  --gray-400: #a3a3a3;
+
+  /* What went wrong and what went well: text or fill, its hover, its line, its panel. */
+  --error: #c62828;
+  --error-dark: #991b1b;
+  --error-line: #f5c2c2;
+  --error-bg: #fdecec;
+  --success: #15803d;
+  --success-dark: #065f46;
+  --success-line: #b7e4c7;
+  --success-bg: #e6f6ec;
 
   /* Ink: primary buttons + emphasis. One dark, one hover shade. */
   --ink: #26221c;
@@ -30,6 +48,8 @@
   /* Deepest brand brown: announcement bar, logo, and the buttons and links people act on. */
   --brand-dark: #3a2518;
   --brand-dark-hover: #573a28;
+  /* The same brown, softer: small labels and running text on cream. */
+  --brand-soft: #5c4738;
 
   /* Typography */
   --font-heading: var(--font-cormorant, 'Cormorant Garamond'), Georgia, serif;

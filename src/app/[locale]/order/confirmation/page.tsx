@@ -130,7 +130,7 @@ export default function OrderConfirmationPage() {
         <div style={{
           width: '100px',
           height: '100px',
-          background: 'linear-gradient(135deg, #27ae60 0%, #2ecc71 100%)',
+          background: 'linear-gradient(135deg, var(--success) 0%, var(--success) 100%)',
           borderRadius: '50%',
           display: 'flex',
           alignItems: 'center',
@@ -147,7 +147,7 @@ export default function OrderConfirmationPage() {
           fontFamily: "'Cormorant Garamond', serif",
           fontSize: '2.5rem',
           marginBottom: '1rem',
-          color: '#2c3e50',
+          color: 'var(--dark-gray)',
           fontWeight: 600
         }}>
           {t('orderConfirmed')}
@@ -156,7 +156,7 @@ export default function OrderConfirmationPage() {
         {/* Subtitle */}
         <p style={{
           fontSize: '1.25rem',
-          color: '#7f8c8d',
+          color: 'var(--text-muted)',
           marginBottom: '1.5rem'
         }}>
           {t('thankYou')}
@@ -178,14 +178,14 @@ export default function OrderConfirmationPage() {
           marginBottom: '2rem'
         }}>
           <p style={{
-            color: '#34495e',
+            color: 'var(--dark-gray)',
             lineHeight: '1.8',
             margin: 0
           }}>
             {t('orderDetails')}
           </p>
           <p style={{
-            color: '#7f8c8d',
+            color: 'var(--text-muted)',
             lineHeight: '1.8',
             marginTop: '1rem',
             marginBottom: 0

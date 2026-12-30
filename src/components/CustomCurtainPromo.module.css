@@ -134,7 +134,7 @@
 .promoSubtitle {
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 1.1rem;
-    color: #5c4738;
+    color: var(--brand-soft);
     margin: 0 0 2.5rem 0;
     letter-spacing: 0.03em;
     line-height: 1.6;
@@ -213,7 +213,7 @@
     width: 100%;
     margin: 0 auto;
     padding: var(--section-py, 5rem) var(--section-px, 2rem);
-    background: linear-gradient(180deg, #ffffff 0%, var(--ivory) 100%);
+    background: var(--ivory);
 }
 
 .carouselHeader {
@@ -328,7 +328,7 @@
     width: 100%;
     aspect-ratio: 4/5;
     overflow: hidden;
-    background: #f5f5f5;
+    background: var(--gray-50);
 }
 
 .productImage {
@@ -394,7 +394,7 @@
 .originalPrice {
     font-family: var(--font-body, 'Montserrat', sans-serif);
     font-size: 0.7rem;
-    color: #aaa;
+    color: var(--gray-400);
     text-decoration: line-through;
     font-weight: 400;
 }
@@ -410,7 +410,7 @@
 .perMeterLabel {
     font-size: 0.7rem;
     font-weight: 400;
-    color: #aaa;
+    color: var(--gray-400);
 }
 
 /* Loading Skeleton */
@@ -426,7 +426,7 @@
 .skeletonImage {
     width: 100%;
     aspect-ratio: 1;
-    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
 }
@@ -435,7 +435,7 @@
     height: 16px;
     margin: 1rem;
     border-radius: 4px;
-    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
 }
@@ -445,7 +445,7 @@
     width: 60%;
     margin: 0 1rem 1rem;
     border-radius: 4px;
-    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background: linear-gradient(90deg, var(--gray-100) 25%, var(--gray-200) 50%, var(--gray-100) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
 }
@@ -454,7 +454,7 @@
 .scrollIndicator {
     position: relative;
     height: 4px;
-    background: #e8e8e8;
+    background: var(--gray-100);
     border-radius: 2px;
     margin: 1rem 1rem 0;
     overflow: hidden;

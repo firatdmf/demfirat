@@ -26,7 +26,7 @@
 
 .modalHeader {
     padding: 1.5rem;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--gray-200);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -70,8 +70,8 @@
 }
 
 .closeBtn:hover {
-    background: #d32f2f;
-    border-color: #d32f2f;
+    background: var(--error-dark);
+    border-color: var(--error);
     color: white;
 }
 
@@ -128,7 +128,7 @@
 
 .modalFooter {
     padding: 1.5rem;
-    border-top: 1px solid #e0e0e0;
+    border-top: 1px solid var(--gray-200);
     text-align: center;
     flex-shrink: 0;
 }

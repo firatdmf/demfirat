@@ -9,7 +9,7 @@
     color: var(--text-dark);
     margin-bottom: 1rem;
     padding-bottom: 0.75rem;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--gray-100);
 }
 
 .loading {
@@ -56,7 +56,7 @@
 }
 
 .emptyStar {
-    color: #ddd !important;
+    color: var(--gray-200) !important;
     font-size: 1rem !important;
 }
 
@@ -78,15 +78,15 @@
 .infoMessage,
 .successMessage {
     padding: 0.625rem 0.875rem;
-    background: #f5f5f5;
+    background: var(--gray-50);
     border-radius: 4px;
     color: var(--text-muted);
     font-size: 0.8rem;
 }
 
 .successMessage {
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: var(--success-bg);
+    color: var(--success);
 }
 
 .reviewForm {
@@ -144,7 +144,7 @@
 .commentInput textarea {
     width: 100%;
     padding: 0.625rem 0.75rem;
-    border: 1px solid #ddd;
+    border: 1px solid var(--gray-200);
     border-radius: 4px;
     font-size: 0.875rem;
     font-family: inherit;
@@ -157,7 +157,7 @@
 
 .commentInput textarea:focus {
     outline: none;
-    border-color: #111;
+    border-color: var(--ink);
 }
 
 .message {
@@ -168,20 +168,20 @@
 }
 
 .message.success {
-    background: #e8f5e9;
-    color: #2e7d32;
+    background: var(--success-bg);
+    color: var(--success);
 }
 
 .message.error {
-    background: #ffebee;
+    background: var(--error-bg);
     color: var(--discount-red);
 }
 
 /* Submit button - Modern minimal */
 .submitButton {
     padding: 0.625rem 1.25rem;
-    background: #111;
-    color: #fff;
+    background: var(--ink);
+    color: var(--white);
     border: none;
     border-radius: 4px;
     font-size: 0.8rem;
@@ -192,11 +192,11 @@
 }
 
 .submitButton:hover:not(:disabled) {
-    background: #333;
+    background: var(--text-dark);
 }
 
 .submitButton:disabled {
-    background: #ccc;
+    background: var(--gray-300);
     cursor: not-allowed;
 }
 
@@ -215,7 +215,7 @@
 
 .reviewCard {
     padding: 1rem 0;
-    border-bottom: 1px solid #f0f0f0;
+    border-bottom: 1px solid var(--gray-100);
 }
 
 .reviewCard:last-child {
@@ -254,7 +254,7 @@
 }
 
 .reviewComment {
-    color: #444;
+    color: var(--dark-gray);
     line-height: 1.5;
     font-size: 0.875rem;
     margin-bottom: 0.375rem;

@@ -1,5 +1,5 @@
 .historySection {
-  background: linear-gradient(180deg, #ede3d5 0%, #faf8f5 100%);
+  background: var(--primary-beige);
   padding: var(--section-py, 5.5rem) var(--section-px, 2rem);
   overflow: hidden;
   border-top: 1px solid color-mix(in srgb, var(--brand-dark) 8%, transparent);
@@ -31,7 +31,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.8rem;
   font-weight: 600;
-  color: #7a6353;
+  color: var(--brand-soft);
   letter-spacing: 0.22em;
   text-transform: uppercase;
   margin-bottom: 0.75rem;
@@ -55,7 +55,7 @@
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 1rem;
   font-weight: 300;
-  color: #5c4738;
+  color: var(--brand-soft);
   line-height: 1.75;
   margin: 0 0 2rem 0;
   letter-spacing: 0.02em;
@@ -88,7 +88,7 @@
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--earth-muted);
+  color: var(--brand-soft);
 }
 
 .ctaWrapper {
@@ -101,8 +101,8 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.9rem 2.2rem;
-  background: #4a3525;
-  color: #fdf6ee;
+  background: var(--brand-dark);
+  color: var(--ivory);
   font-family: var(--font-body, 'Montserrat', sans-serif);
   font-size: 0.88rem;
   font-weight: 600;
@@ -110,7 +110,7 @@
   text-transform: uppercase;
   text-decoration: none;
   border-radius: 4px;
-  box-shadow: 0 4px 15px rgba(74, 53, 37, 0.15);
+  box-shadow: 0 4px 15px color-mix(in srgb, var(--brand-dark) 15%, transparent);
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
@@ -118,7 +118,7 @@
   background: var(--brand-dark-hover);
   transform: translateY(-2px);
   box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-dark) 25%, transparent);
-  color: #fdf6ee;
+  color: var(--ivory);
 }
 
 .arrow {

@@ -53,7 +53,7 @@
 
 .closeButton:hover {
     color: var(--text-dark);
-    background: #f5f5f5;
+    background: var(--gray-50);
 }
 
 .header {
@@ -95,17 +95,17 @@
 
 .inputGroup input {
     padding: 12px 16px;
-    border: 1px solid #e0e0e0;
+    border: 1px solid var(--gray-200);
     border-radius: 8px;
     font-size: 15px;
     outline: none;
     transition: all 0.2s ease;
-    background-color: #fafafa;
+    background-color: var(--gray-50);
 }
 
 .inputGroup input:focus {
     border-color: var(--brand-dark);
-    background-color: #fff;
+    background-color: var(--white);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-dark) 10%, transparent);
 }
 
@@ -123,7 +123,7 @@
 }
 
 .submitButton:hover:not(:disabled) {
-    background-color: #1a1a1a;
+    background-color: var(--ink);
 }
 
 .submitButton:disabled {
@@ -139,18 +139,18 @@
 }
 
 .errorMessage {
-    background-color: #fef2f2;
-    color: #dc2626;
+    background-color: var(--error-bg);
+    color: var(--error);
     padding: 12px;
     border-radius: 8px;
     font-size: 14px;
     text-align: center;
-    border: 1px solid #fee2e2;
+    border: 1px solid var(--error-bg);
 }
 
 .disclaimer {
     font-size: 11px;
-    color: #9ca3af;
+    color: var(--gray-400);
     text-align: center;
     line-height: 1.4;
     margin: 8px 0 0 0;

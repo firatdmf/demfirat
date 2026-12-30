@@ -425,10 +425,10 @@ export default function CartPage() {
           <div className={classes.cartItems}>
             {[1, 2, 3].map((i) => (
               <div key={i} className={classes.cartItem} style={{ opacity: 0.5, animation: 'pulse 1.5s ease-in-out infinite' }}>
-                <div style={{ width: 100, height: 100, background: '#f0f0f0', borderRadius: 8 }} />
+                <div style={{ width: 100, height: 100, background: 'var(--gray-100)', borderRadius: 8 }} />
                 <div className={classes.itemDetails}>
-                  <div style={{ width: '60%', height: 16, background: '#f0f0f0', borderRadius: 4, marginBottom: 8 }} />
-                  <div style={{ width: '40%', height: 12, background: '#f0f0f0', borderRadius: 4 }} />
+                  <div style={{ width: '60%', height: 16, background: 'var(--gray-100)', borderRadius: 4, marginBottom: 8 }} />
+                  <div style={{ width: '40%', height: 12, background: 'var(--gray-100)', borderRadius: 4 }} />
                 </div>
               </div>
             ))}
@@ -497,7 +497,7 @@ export default function CartPage() {
                     )}
                     {/* Sample Badge on Image */}
                     {item.is_sample && (
-                      <div className={classes.imageBadge} style={{ background: '#4CAF50' }}>
+                      <div className={classes.imageBadge} style={{ background: 'var(--success)' }}>
                         <span className={classes.imageBadgeText}>
                           {t('sample').toUpperCase()}
                         </span>
@@ -526,7 +526,7 @@ export default function CartPage() {
 
                   {/* Sample Badge */}
                   {item.is_sample && (
-                    <div className={classes.customCurtainBadge} style={{ color: '#4CAF50', background: '#e8f5e9', border: '1px solid #c8e6c9' }}>
+                    <div className={classes.customCurtainBadge} style={{ color: 'var(--success)', background: 'var(--success-bg)', border: '1px solid var(--success-line)' }}>
                       <span>🧪 </span>
                       {t('sample')}
                     </div>
