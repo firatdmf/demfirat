@@ -459,6 +459,10 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
             doc.text(t('attributes'), margin + 6, currentY + 4);
             currentY += 8;
 
+            // A long value wraps before the colors beside it, or the page's edge.
+            const valueX = margin + 35;
+            const valueWidth = (localizedColors.length > 0 ? margin + 95 - 5 : pageWidth - margin) - valueX;
+
             for (const attr of productAttributes) {
                 doc.setFontSize(8);
                 doc.setFont('Roboto', 'bold');
@@ -469,8 +473,9 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
                 doc.setFont('Roboto', 'normal');
                 doc.setTextColor(60, 60, 60);
                 const valStr = Array.isArray(attr.values) ? attr.values.join(', ') : String(attr.values || '');
-                doc.text(valStr, margin + 35, currentY);
-                currentY += 4;
+                const valueLines: string[] = doc.splitTextToSize(valStr, valueWidth);
+                doc.text(valueLines, valueX, currentY);
+                currentY += 4 + (valueLines.length - 1) * 3.3;
             }
             attrEndY = currentY + 2;
         }
