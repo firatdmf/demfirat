@@ -68,7 +68,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     || `Shop the finest collection of ${categoryName.toLowerCase()} at Demfirat Karven.`;
 
   return {
-    title: `${categoryName} | DEMFIRAT`,
+    // Russian-speaking clients know the brand as Karven.
+    title: `${categoryName} | ${locale === 'ru' ? 'DEMFIRAT KARVEN' : 'DEMFIRAT'}`,
     description: descriptionText,
     alternates: {
       canonical: canonicalUrl,

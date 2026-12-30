@@ -10,18 +10,14 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
   const baseUrl = `https://www.demfirat.com`;
   const canonicalUrl = `${baseUrl}/${locale}`;
 
-  const titles: Record<string, string> = {
-    tr: 'DEMFIRAT KARVEN | Kumaş ve Perde',
-    en: 'DEMFIRAT KARVEN | Fabrics & Curtains',
-    ru: 'DEMFIRAT KARVEN | Ткани и шторы',
-    pl: 'DEMFIRAT KARVEN | Tkaniny i zasłony',
-  };
+  // One title in every language: Karven Home Collection is a brand name.
+  const title = 'DEMFIRAT | Karven Home Collection';
 
   const descriptions: Record<string, string> = {
-    tr: "1991'den beri Demfırat Karven kalitesiyle lüks ev tekstili, tül ve perde tasarımları. Koleksiyonlarımızı inceleyin ve hayalinizdeki perdeyi tasarlayın.",
-    en: 'Premium home textiles, tulle, and custom curtain designs by Demfırat Karven since 1991. Explore our collections and design your dream curtain.',
-    ru: 'Элитный домашний текстиль, тюль и индивидуальный дизайн штор от Demfırat Karven с 1991 года. Посетите наш сайт и создайте штору мечты.',
-    pl: 'Luksusowe tekstylia domowe, firany i projekty zasłon na wymiar od Demfırat Karven od 1991 roku. Zobacz naszą kolekcję i zaprojektuj wymarzoną zasłonę.',
+    tr: "Demfirat Karven'den kumaş, perde, tül ve yatak tekstili. 1991'den beri Türkiye'de üretiliyor. Koleksiyonlarımızı inceleyin ve hayalinizdeki perdeyi tasarlayın.",
+    en: 'Fabrics, curtains, tulle and bedding by Demfirat Karven, made in Türkiye since 1991. Explore our collections and design your dream curtain.',
+    ru: 'Ткани, шторы, тюль и постельное бельё от Demfirat Karven. Производство в Турции с 1991 года. Откройте наши коллекции и создайте штору мечты.',
+    pl: 'Tkaniny, zasłony, firany i pościel od Demfirat Karven, produkowane w Turcji od 1991 roku. Poznaj nasze kolekcje i zaprojektuj wymarzoną zasłonę.',
   };
 
   const keywords: Record<string, string> = {
@@ -32,7 +28,7 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
   };
 
   return {
-    title: titles[locale] || titles['en'],
+    title,
     description: descriptions[locale] || descriptions['en'],
     keywords: keywords[locale] || keywords['en'],
     alternates: {
@@ -45,7 +41,7 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
       }
     },
     openGraph: {
-      title: titles[locale] || titles['en'],
+      title,
       description: descriptions[locale] || descriptions['en'],
       url: canonicalUrl,
       siteName: 'DEMFIRAT KARVEN',
@@ -62,7 +58,7 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
     },
     twitter: {
       card: 'summary_large_image',
-      title: titles[locale] || titles['en'],
+      title,
       description: descriptions[locale] || descriptions['en'],
       images: [`${baseUrl}/media/karvenLogo.png`],
     },
