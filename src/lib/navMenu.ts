@@ -48,6 +48,6 @@ export type TopNavItem = { href: string; label: string };
 
 export function getTopNavItems(locale: string): TopNavItem[] {
     return [
-        { href: `/${locale}/product/bed`, label: locale === 'tr' ? 'Yatak Odası' : locale === 'ru' ? 'Спальня' : 'Bedroom' },
+        { href: `/${locale}/product/bedding`, label: locale === 'tr' ? 'Yatak Odası' : locale === 'ru' ? 'Спальня' : 'Bedroom' },
     ];
 }

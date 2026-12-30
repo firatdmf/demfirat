@@ -47,7 +47,7 @@ export default function CategoryCards({ locale = 'en' }: CategoryCardsProps) {
         },
         {
             key: 'bedroom',
-            href: `/${locale}/product/bed`,
+            href: `/${locale}/product/bedding`,
             image: 'https://demfiratkarven.b-cdn.net/media/product_images/LEENA/leena-216208.avif',
         },
     ];

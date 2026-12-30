@@ -139,6 +139,17 @@ const nextConfig = {
         destination: '/tr/product/curtain',
         permanent: true,
       },
+      // The ERP's "bed" group was renamed "bedding" (C188, 2026-12-30).
+      {
+        source: '/:locale(en|tr|ru)/product/bed/:path*',
+        destination: '/:locale/product/bedding/:path*',
+        permanent: true,
+      },
+      {
+        source: '/product/bed/:path*',
+        destination: '/product/bedding/:path*',
+        permanent: true,
+      },
       // One product per embroidery design (ERP catalog cleanup C139,
       // 2026-11-20): the crystal (T) and pearl (İ) versions became variants
       // of the plain design code. Kept 2026-11-21, so permanent (308).

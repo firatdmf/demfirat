@@ -4,7 +4,7 @@ import { SITE_LOCALES, pageUrl } from '@/lib/pageUrls'
 // Categories the storefront actually serves. Each is fetched via the
 // real /marketing/api/get_products endpoint (the old sitemap called
 // /top_products which does NOT exist → sitemap never had any products).
-const CATEGORIES = ['fabric', 'ready-made_curtain', 'bed'];
+const CATEGORIES = ['fabric', 'ready-made_curtain', 'bedding'];
 
 async function fetchCategoryProducts(baseApi: string, category: string): Promise<any[]> {
     try {
@@ -56,7 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         '/product/curtain',                   // all curtains (tulle + ready-made)
         '/product/fabric',                    // tulle / custom curtain listing
         '/product/ready-made_curtain',        // ready-made curtains
-        '/product/bed',                       // bedroom
+        '/product/bedding',                   // bedding
         '/blog',
         '/contact',
         '/about',

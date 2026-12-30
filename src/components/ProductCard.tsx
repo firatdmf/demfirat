@@ -340,7 +340,7 @@ function ProductCard({ product, locale = 'en', variant_price, allVariantPrices, 
   // Custom (made-to-measure) curtain flow is off for the B2B pivot — fabric
   // cards link straight to the standard product page instead of /curtain.
   const isCustomCurtain = CUSTOM_CURTAIN_ENABLED && (intent === 'custom_curtain' || isFabricProduct);
-  const isBedCategory = pathname.includes('/product/bed') || productOwnCategory === 'bed';
+  const isBedCategory = pathname.includes('/product/bedding') || productOwnCategory === 'bedding';
   const isPerPiece = isReadyMadeCurtain || isBedCategory;
 
   const isEmbroidery = actualCategory === 'embroidery' || pathname.includes('/product/fabrics/embroidery') || productOwnCategory === 'embroidery';

@@ -1,6 +1,6 @@
 // Single source of truth for product listing route keys (/product/<key>).
 //
-// Most keys are a real product category the API knows ('fabric', 'bed', ...).
+// Most keys are a real product category the API knows ('fabric', 'bedding', ...).
 // A few are *groups*: one listing page that pulls several categories together.
 // Anything that needs to know "does this key cover more than one category?"
 // asks here instead of testing for a specific key, so adding a group later
@@ -42,7 +42,7 @@ export const CATEGORY_NAMES: Record<string, Record<string, string>> = {
         ru: 'Готовые Шторы',
         pl: 'Gotowe Zasłony',
     },
-    bed: {
+    bedding: {
         tr: 'Nevresim Takımları',
         en: 'Bedding',
         ru: 'Постельное бельё',

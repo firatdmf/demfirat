@@ -1701,7 +1701,7 @@ function ProductDetailCardView({
               </ul>
               {/* CM / IN toggle + Size Guide below variants */}
               {(() => {
-                const isBed = product_category?.toLowerCase() === 'bed';
+                const isBed = product_category?.toLowerCase() === 'bedding';
                 const hasSizeVariant = groupedAttributeValues?.some(({ attribute }) =>
                   ['size', 'boyut', 'beden', 'ölçü', 'size per panel', 'width', 'height', 'genişlik', 'yükseklik', 'boy', 'en', 'dimension', 'dimensions', 'ebat']
                     .includes(attribute.name?.toLowerCase() || '')
