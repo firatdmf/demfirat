@@ -334,3 +334,16 @@
     letter-spacing: 0.08em;
   }
 }
+/* The banner's bottom edge is cut in small scallops, like the trim of an embroidered
+   tulle. They are painted in the color of the page below, over the video. */
+.heroVideoContainer::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 9px;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(circle 8px at 50% 0, transparent 7.4px, var(--white) 8.1px) center top / 16px 9px repeat-x;
+}
