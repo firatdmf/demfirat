@@ -1447,7 +1447,7 @@ function ProductDetailCardView({
               {/* PDF Download Button */}
               <button
                 onClick={() => {
-                  const pdfUrl = `/api/generate-pdf?sku=${product.sku}&title=${encodeURIComponent(product.title)}&image=${encodeURIComponent(product.primary_image || '')}`;
+                  const pdfUrl = `/api/generate-pdf?sku=${encodeURIComponent(product.sku)}&locale=${locale}`;
                   window.open(pdfUrl, '_blank');
                 }}
                 className={classes.titlePdfBtn}

@@ -409,8 +409,7 @@ function ProductCard({ product, locale = 'en', variant_price, allVariantPrices, 
   const handlePdfClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    // PDF oluşturma sayfasına yönlendir - ürün bilgilerini URL parametresi olarak gönder
-    const pdfUrl = `/api/generate-pdf?sku=${product.sku}&title=${encodeURIComponent(product.title)}&image=${encodeURIComponent(product.primary_image || '')}`;
+    const pdfUrl = `/api/generate-pdf?sku=${encodeURIComponent(product.sku)}&locale=${locale}`;
     window.open(pdfUrl, '_blank');
   };
 

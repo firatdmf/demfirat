@@ -14,6 +14,16 @@ export type CatalogProduct = {
     variants: { sku: string; price: number | null }[];
 };
 
+const isWidth = (name: string) => ['width', 'genişlik'].includes(name.toLowerCase());
+
+/** Widths are stored as centimeters: "320" reads "320 cm (126 in)", narrowest first. */
+function widthsForReading(values: Set<string>): string[] {
+    return Array.from(values, (value) => parseFloat(value))
+        .filter((cm) => !isNaN(cm))
+        .sort((a, b) => a - b)
+        .map((cm) => `${cm} cm (${Math.round(cm / 2.54)} in)`);
+}
+
 export function buildCatalogProducts(
     products: any[],
     product_variants: any[],
@@ -47,7 +57,7 @@ export function buildCatalogProducts(
 
         const attributesArray = Array.from(attributes.entries()).map(([name, values]) => ({
             name,
-            values: Array.from(values).slice(0, 5),
+            values: (isWidth(name) ? widthsForReading(values) : Array.from(values)).slice(0, 5),
         }));
 
         return {
