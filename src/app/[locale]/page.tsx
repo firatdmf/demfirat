@@ -42,7 +42,7 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
       type: 'website',
       images: [
         {
-          url: `${baseUrl}/media/brand/demfirat-link-card.png`,
+          url: `${baseUrl}/media/brand/demfirat-link-swatch.png`,
           width: 1200,
           height: 630,
           alt: 'DEMFIRAT | Karven Home Collection',
@@ -53,7 +53,7 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
       card: 'summary_large_image',
       title,
       description: descriptions[locale] || descriptions['en'],
-      images: [`${baseUrl}/media/brand/demfirat-link-card.png`],
+      images: [`${baseUrl}/media/brand/demfirat-link-swatch.png`],
     },
   };
 }
