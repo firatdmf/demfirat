@@ -1,5 +1,6 @@
 'use client';
 
+import BrandLogo from '@/components/BrandLogo';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -95,7 +96,7 @@ function UnsubscribeContent() {
                     letterSpacing: '2px',
                     marginBottom: '2rem',
                 }}>
-                    DEMFIRAT
+                    <BrandLogo />
                 </div>
 
                 {status === 'confirm' && (

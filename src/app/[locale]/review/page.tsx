@@ -1,5 +1,6 @@
 'use client';
 
+import BrandLogo from '@/components/BrandLogo';
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useParams } from 'next/navigation';
 import Link from 'next/link';
@@ -160,7 +161,7 @@ function ReviewForm() {
         return (
             <div style={styles.container}>
                 <div style={styles.card}>
-                    <div style={styles.logo}>DEMFIRAT</div>
+                    <div style={styles.logo}><BrandLogo /></div>
                     {product?.image && (
                         <div style={styles.productPreview}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -192,7 +193,7 @@ function ReviewForm() {
             `}</style>
 
             <div style={styles.card}>
-                <div style={styles.logo}>DEMFIRAT</div>
+                <div style={styles.logo}><BrandLogo /></div>
                 {product?.image && (
                     <div style={styles.productPreview}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}

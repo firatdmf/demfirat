@@ -1,4 +1,5 @@
 "use client";
+import BrandLogo from '@/components/BrandLogo';
 import React, { useEffect, useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
@@ -187,7 +188,7 @@ export default function RegisterPage() {
       <div className={classes.registerCard}>
         {/* Logo Section */}
         <div className={classes.logoSection}>
-          <span className={classes.logoText}>DEMFIRAT</span>
+          <span className={classes.logoText}><BrandLogo /></span>
           <h1 className={classes.title}>{t.title}</h1>
           <p className={classes.subtitle}>{t.subtitle}</p>
         </div>

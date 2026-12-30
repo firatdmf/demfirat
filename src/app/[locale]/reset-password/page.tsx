@@ -1,4 +1,5 @@
 "use client";
+import BrandLogo from '@/components/BrandLogo';
 import { useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -21,7 +22,7 @@ export default function ResetPasswordPage() {
             <div className={classes.loginContainer}>
                 <div className={classes.loginCard}>
                     <div className={classes.logoSection}>
-                        <span className={classes.logoText}>DEMFIRAT</span>
+                        <span className={classes.logoText}><BrandLogo /></span>
                         <h1 className={classes.title} style={{ color: '#c33' }}>Invalid Link</h1>
                         <p className={classes.subtitle}>This password reset link is invalid or missing.</p>
                     </div>
@@ -84,11 +85,7 @@ export default function ResetPasswordPage() {
             <div className={classes.loginCard}>
                 {/* Logo Section */}
                 <div className={classes.logoSection}>
-                    <img
-                        src="/media/karvenLogo.webp"
-                        alt="Karven Logo"
-                        className={classes.logo}
-                    />
+                    <span className={classes.logoText}><BrandLogo /></span>
                     <h1 className={classes.title}>Reset Password</h1>
                     <p className={classes.subtitle}>Enter your new password below</p>
                 </div>

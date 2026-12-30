@@ -1,4 +1,5 @@
 "use client";
+import BrandLogo from '@/components/BrandLogo';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { FaEnvelope, FaArrowLeft } from 'react-icons/fa';
@@ -41,7 +42,7 @@ export default function ForgotPasswordPage() {
             <div className={classes.loginCard}>
                 {/* Logo Section */}
                 <div className={classes.logoSection}>
-                    <span className={classes.logoText}>DEMFIRAT</span>
+                    <span className={classes.logoText}><BrandLogo /></span>
                     <h1 className={classes.title}>Forgot Password?</h1>
                     <p className={classes.subtitle}>Enter your email to reset your password</p>
                 </div>

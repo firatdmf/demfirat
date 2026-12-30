@@ -1,4 +1,5 @@
 "use client";
+import BrandLogo from '@/components/BrandLogo';
 import React, { useState, useEffect, useRef, useCallback, memo } from "react";
 import { useFromPrices } from '@/lib/prices';
 import classes from "@/components/Header.module.css";
@@ -245,7 +246,7 @@ function Header({ menuTArray }: HeaderProps) {
             <>
               {/* Logo */}
               <Link href={`/${locale}`} className={classes.logoLink}>
-                <span className={classes.logoText}>DEMFIRAT</span>
+                <span className={classes.logoText}><BrandLogo /></span>
               </Link>
 
               {/* Mobile hamburger */}

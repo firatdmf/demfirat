@@ -1033,3 +1033,10 @@
   }
 
 }
+
+/* The narrowest phones: the logo gives way so the cart icon stays on screen. */
+@media (max-width: 350px) {
+  .logoText {
+    font-size: 0.95rem;
+  }
+}
