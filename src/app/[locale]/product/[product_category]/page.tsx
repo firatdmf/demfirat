@@ -60,6 +60,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       ru: `Коллекция готовых штор Demfirat Karven. Качественные ткани, элегантные дизайны и быстрая доставка для украшения вашего дома.`,
       pl: `Kolekcja gotowych zasłon Demfirat Karven. Wysokiej jakości tkaniny, eleganckie wzory i szybka dostawa, by upiększyć Twój dom.`,
     },
+    bed: {
+      tr: `Demfirat Karven yatak tekstili koleksiyonu: saten nevresim takımları. 1991'den beri Türkiye'de üretiyoruz.`,
+      en: `The Demfirat Karven bedding collection: sateen duvet cover sets from a Turkish home textile maker, in business since 1991.`,
+      ru: `Коллекция постельного белья Demfirat Karven: комплекты из сатина от турецкого производителя домашнего текстиля, работающего с 1991 года.`,
+    },
   };
 
   const descriptionText = categoryDescriptions[product_category]?.[locale]

@@ -1,4 +1,5 @@
 import { pageAlternates, pageUrl } from '@/lib/pageUrls';
+import { getCategoryName } from '@/lib/productCategories';
 import ProductDetailCard from "@/components/ProductDetailCard"
 import { withoutPrice, withoutVariantPrices } from "@/lib/noPrices";
 import { Product, ProductVariant, ProductVariantAttributeValue, ProductVariantAttribute, ProductFile, ProductAttribute } from "@/lib/interfaces";
@@ -95,9 +96,7 @@ export default async function Page(props: PageProps<'/[locale]/product/[product_
     const baseUrl = pageUrl(locale);
     const productUrl = `${baseUrl}/product/${product_category}/${product_sku}/curtain`;
     const categoryUrl = `${baseUrl}/product/${product_category}`;
-    const categoryName = product_category === 'ready-made_curtain'
-        ? (locale === 'tr' ? 'Hazır Perdeler' : locale === 'ru' ? 'Готовые Шторы' : locale === 'pl' ? 'Gotowe Zasłony' : 'Ready Made Curtains')
-        : (locale === 'tr' ? 'Tül Perdeler' : locale === 'ru' ? 'Тюлевые шторы' : locale === 'pl' ? 'Firany' : 'Tulle Curtains');
+    const categoryName = getCategoryName(product_category, locale);
 
     const breadcrumbJsonLd = {
         "@context": "https://schema.org",

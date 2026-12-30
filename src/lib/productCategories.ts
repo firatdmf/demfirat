@@ -42,6 +42,11 @@ export const CATEGORY_NAMES: Record<string, Record<string, string>> = {
         ru: 'Готовые Шторы',
         pl: 'Gotowe Zasłony',
     },
+    bed: {
+        tr: 'Nevresim Takımları',
+        en: 'Bedding',
+        ru: 'Постельное бельё',
+    },
 };
 
 /** True when the key is a listing that mixes several categories. */
@@ -55,8 +60,8 @@ export function resolveCategories(key: string): string[] {
 }
 
 /** Localized page title for a listing key. */
-export function getCategoryName(key: string, locale: string): string {
-    const names = CATEGORY_GROUPS[key]?.names ?? CATEGORY_NAMES[key];
+export function getCategoryName(key: string | null | undefined, locale: string): string {
+    const names = key ? CATEGORY_GROUPS[key]?.names ?? CATEGORY_NAMES[key] : undefined;
     return names?.[locale] ?? names?.en ?? 'Products';
 }
 

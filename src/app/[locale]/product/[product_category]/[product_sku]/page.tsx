@@ -1,4 +1,5 @@
 import { pageAlternates, pageUrl } from '@/lib/pageUrls';
+import { getCategoryName } from '@/lib/productCategories';
 import ProductDetailCard from "@/components/ProductDetailCard"
 
 // Cache product detail pages for 5 minutes
@@ -85,9 +86,7 @@ export default async function Page(props: PageProps<'/[locale]/product/[product_
   const baseUrl = pageUrl(locale);
   const productUrl = `${baseUrl}/product/${product_category}/${product_sku}`;
   const categoryUrl = `${baseUrl}/product/${product_category}`;
-  const categoryName = product_category === 'ready-made_curtain'
-    ? (locale === 'tr' ? 'Hazır Perdeler' : locale === 'ru' ? 'Готовые Шторы' : locale === 'pl' ? 'Gotowe Zasłony' : 'Ready Made Curtains')
-    : (locale === 'tr' ? 'Tül Perdeler' : locale === 'ru' ? 'Тюлевые шторы' : locale === 'pl' ? 'Firany' : 'Tulle Curtains');
+  const categoryName = getCategoryName(product_category, locale);
 
   // JSON-LD Breadcrumb Schema
   const breadcrumbJsonLd = {
