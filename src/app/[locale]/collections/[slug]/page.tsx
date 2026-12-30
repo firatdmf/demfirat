@@ -40,7 +40,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const baseUrl = 'https://www.demfirat.com';
   const title = data?.collection?.title || slug;
   return {
-    title: `${title} | DEMFIRAT® KARVEN`,
+    title: `${title} | DEMFIRAT`,
     description: data?.collection?.description || undefined,
     alternates: {
       canonical: `${baseUrl}/${locale}/collections/${slug}`,

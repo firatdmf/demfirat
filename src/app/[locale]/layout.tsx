@@ -28,7 +28,7 @@ const lora = Lora({ subsets: ["latin"], weight: ["400", "500", "600", "700"], va
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.demfirat.com'),
-  title: "DEMFIRAT® KARVEN | Home Collection",
+  title: "DEMFIRAT KARVEN | Fabrics & Curtains",
   description: "Your premium home textiles provider.",
 };
 export default async function RootLayout(props: LayoutProps<'/[locale]'>) {

@@ -11,10 +11,10 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
   const canonicalUrl = `${baseUrl}/${locale}`;
 
   const titles: Record<string, string> = {
-    tr: 'DEMFIRAT® KARVEN | Lüks Ev Tekstili, Tül ve Perde Tasarımları',
-    en: 'DEMFIRAT® KARVEN | Luxury Home Textiles & Custom Curtain Designs',
-    ru: 'DEMFIRAT® KARVEN | Элитный домашний текстиль и дизайн штор',
-    pl: 'DEMFIRAT® KARVEN | Luksusowe tekstylia domowe i projekty zasłon',
+    tr: 'DEMFIRAT KARVEN | Kumaş ve Perde',
+    en: 'DEMFIRAT KARVEN | Fabrics & Curtains',
+    ru: 'DEMFIRAT KARVEN | Ткани и шторы',
+    pl: 'DEMFIRAT KARVEN | Tkaniny i zasłony',
   };
 
   const descriptions: Record<string, string> = {
@@ -48,7 +48,7 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
       title: titles[locale] || titles['en'],
       description: descriptions[locale] || descriptions['en'],
       url: canonicalUrl,
-      siteName: 'DEMFIRAT® KARVEN',
+      siteName: 'DEMFIRAT KARVEN',
       locale: locale === 'tr' ? 'tr_TR' : locale === 'ru' ? 'ru_RU' : locale === 'pl' ? 'pl_PL' : 'en_US',
       type: 'website',
       images: [
