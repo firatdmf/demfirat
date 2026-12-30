@@ -17,10 +17,10 @@
   line-height: 0.7;
 }
 
-/* The double D above the name. */
+/* The double D above the name, a full letter height apart. */
 .stacked {
   flex-direction: column;
-  gap: 0.5em;
+  gap: 0.7em;
   font-size: 0.8em;
 }
 
@@ -38,7 +38,7 @@
 @media (min-width: 1025px) {
   .responsive {
     flex-direction: column;
-    gap: 0.5em;
+    gap: 0.7em;
     font-size: 0.8em;
   }
 
