@@ -128,11 +128,26 @@
   color: var(--brand-dark);
 }
 
-/* Three or more phones wrap into two columns */
+/* Three or more phones go in two columns, each number on one line; where the
+   card is too narrow for that, one under another */
 .phoneList:has(> :nth-child(3)) {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 1.25rem;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.75rem;
+}
+
+.phoneList:has(> :nth-child(3)) p {
+  white-space: nowrap;
+}
+
+@media (min-width: 1025px) and (max-width: 1120px), (max-width: 560px) {
+  .phoneList:has(> :nth-child(3)) {
+    grid-template-columns: 1fr;
+  }
+
+  .phoneList:has(> :nth-child(3)) p {
+    white-space: normal;
+  }
 }
 
 .textInfo a.whatsapp {
@@ -286,10 +301,6 @@
   .addressPair {
     grid-template-columns: 1fr;
     gap: 0.5rem;
-  }
-
-  .phoneList:has(> :nth-child(3)) {
-    grid-template-columns: 1fr;
   }
 
   .addressPair > p + p {
