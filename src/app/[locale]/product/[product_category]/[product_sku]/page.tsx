@@ -1,4 +1,5 @@
 import { pageAlternates, pageUrl } from '@/lib/pageUrls';
+import { SHARE_IMAGE } from '@/lib/shareImage';
 import { getCategoryName } from '@/lib/productCategories';
 import ProductDetailCard from "@/components/ProductDetailCard"
 
@@ -42,7 +43,7 @@ export async function generateMetadata(props: PageProps<'/[locale]/product/[prod
       openGraph: {
         title,
         description: description.substring(0, 100),
-        images: [{ url: imageUrl }],
+        images: [imageUrl ? { url: imageUrl } : SHARE_IMAGE],
         url: pageUrl(locale, `/product/${data.product_category}/${product_sku}`),
         type: 'website',
       },

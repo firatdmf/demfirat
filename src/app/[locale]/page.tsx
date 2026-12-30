@@ -1,4 +1,5 @@
 import { pageAlternates, pageUrl } from '@/lib/pageUrls';
+import { SHARE_IMAGE } from '@/lib/shareImage';
 import React from "react";
 import "./page.css";
 import { Metadata } from "next";
@@ -40,20 +41,13 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
       siteName: 'DEMFIRAT KARVEN',
       locale: locale === 'tr' ? 'tr_TR' : locale === 'ru' ? 'ru_RU' : locale === 'pl' ? 'pl_PL' : 'en_US',
       type: 'website',
-      images: [
-        {
-          url: `${baseUrl}/media/brand/demfirat-link-linen.jpg`,
-          width: 1200,
-          height: 630,
-          alt: 'DEMFIRAT | Karven Home Collection',
-        }
-      ],
+      images: [SHARE_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description: descriptions[locale] || descriptions['en'],
-      images: [`${baseUrl}/media/brand/demfirat-link-linen.jpg`],
+      images: [SHARE_IMAGE.url],
     },
   };
 }
@@ -186,11 +180,11 @@ export default async function Home(props: PageProps<'/[locale]'>) {
     url: 'https://www.demfirat.com',
     logo: {
       '@type': 'ImageObject',
-      url: 'https://www.demfirat.com/media/brand/demfirat-logo-512.png',
+      url: 'https://www.demfirat.com/media/brand/demfirat-logo-linen-512.png',
       width: 512,
       height: 512,
     },
-    image: 'https://www.demfirat.com/media/brand/demfirat-logo-512.png',
+    image: 'https://www.demfirat.com/media/brand/demfirat-logo-linen-512.png',
     description: locale === 'tr'
       ? "1991'den beri lüks ev tekstili, tül ve perde üretimi yapan Demfirat Karven."
       : 'Demfirat Karven — luxury home textiles, tulle, and curtain manufacturer since 1991.',

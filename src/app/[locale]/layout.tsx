@@ -13,6 +13,7 @@ import GoogleAnalytics from "@/lib/googleAnalytics";
 import ScrollToTop from "@/components/ScrollToTop";
 import ErpWordings from "@/components/ErpWordings";
 import { fetchErpWordings } from "@/lib/translate";
+import { SHARE_IMAGE } from "@/lib/shareImage";
 import ScrollSmoother from "@/components/ScrollSmoother";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
@@ -30,6 +31,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.demfirat.com'),
   title: "DEMFIRAT | Karven Home Collection",
   description: "Your premium home textiles provider.",
+  openGraph: { type: 'website', siteName: 'DEMFIRAT KARVEN', images: [SHARE_IMAGE] },
 };
 export default async function RootLayout(props: LayoutProps<'/[locale]'>) {
   const params = await props.params;
