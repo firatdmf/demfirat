@@ -265,14 +265,12 @@ export default async function Home(props: PageProps<'/[locale]'>) {
         <div>
           <HeroVideo
             videoSrc="https://demfiratkarven.b-cdn.net/Marketing/website-videos/new_hero.mp4"
-            subtitle={locale === 'tr' ? 'Premium Tekstil Koleksiyonu' :
-              locale === 'ru' ? 'Премиальная текстильная коллекция' :
-                locale === 'pl' ? 'Kolekcja Premium Tekstyliów' :
-                  'Premium Textile Collection'}
-            title={locale === 'tr' ? 'Zarafet Nakışla Buluşuyor' :
-              locale === 'ru' ? 'Где элегантность встречается с вышивкой' :
-                locale === 'pl' ? 'Gdzie elegancja spotyka haft' :
-                  'Where Elegance Meets Embroidery'}
+            subtitle={locale === 'tr' ? 'Kumaş · Perde · Yatak Tekstili' :
+              locale === 'ru' ? 'Ткани · Шторы · Постельный текстиль' :
+                'Fabrics · Curtains · Bedding'}
+            title={locale === 'tr' ? 'Her Evde Bir Dokunuş' :
+              locale === 'ru' ? 'Уют, сотканный для дома' :
+                'Woven Into Every Home'}
             locale={locale}
             showCatalogButton={false}
             primaryCta={{
