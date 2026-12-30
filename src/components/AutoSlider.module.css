@@ -63,7 +63,7 @@
   background: var(--brand-dark-hover);
   color: #fdf6ee;
   transform: translateY(-50%) scale(1.08);
-  box-shadow: 0 4px 18px rgba(58, 37, 24, 0.35);
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--brand-dark) 35%, transparent);
 }
 
 .navLeft {

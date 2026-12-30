@@ -6,7 +6,7 @@
 @tailwind utilities;
 
 :root {
-  /* Colors */
+  /* Colors. Emails and PDFs can't read these: theirs are in src/lib/brandColors.ts. */
   --primary-beige: #f5f3ed;
   --secondary-beige: #e8e3d8;
   --ivory: #faf8f3;

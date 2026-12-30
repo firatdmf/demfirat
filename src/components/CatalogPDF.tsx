@@ -1,4 +1,5 @@
 import React from 'react';
+import { BRAND } from '@/lib/brandColors';
 import { Document, Page, Text, View, Image, StyleSheet } from '@react-pdf/renderer';
 import { withoutRecipeCode } from '@/lib/colorMap';
 
@@ -13,14 +14,14 @@ const styles = StyleSheet.create({
     header: {
         marginBottom: 20,
         borderBottomWidth: 2,
-        borderBottomColor: '#3a2518',
+        borderBottomColor: BRAND.dark,
         borderBottomStyle: 'solid',
         paddingBottom: 15,
     },
     logoText: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: '#2c2c2c',
+        color: BRAND.text,
         letterSpacing: 2,
     },
     productContainer: {
@@ -33,7 +34,7 @@ const styles = StyleSheet.create({
         marginBottom: 20,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: '#faf8f3',
+        backgroundColor: BRAND.ivory,
         borderRadius: 8,
     },
     productImage: {
@@ -57,12 +58,12 @@ const styles = StyleSheet.create({
     price: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: '#3a2518',
+        color: BRAND.dark,
     },
     productName: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: '#2c2c2c',
+        color: BRAND.text,
         marginBottom: 10,
     },
     description: {
@@ -73,7 +74,7 @@ const styles = StyleSheet.create({
     sectionTitle: {
         fontSize: 12,
         fontWeight: 'bold',
-        color: '#2c2c2c',
+        color: BRAND.text,
         marginBottom: 8,
         marginTop: 10,
         borderBottomWidth: 1,
@@ -111,18 +112,18 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         padding: 6,
-        backgroundColor: '#faf8f3',
+        backgroundColor: BRAND.ivory,
         borderRadius: 4,
         marginBottom: 4,
     },
     variantSku: {
         fontSize: 9,
-        color: '#2c2c2c',
+        color: BRAND.text,
     },
     variantPrice: {
         fontSize: 9,
         fontWeight: 'bold',
-        color: '#3a2518',
+        color: BRAND.dark,
     },
     footer: {
         position: 'absolute',

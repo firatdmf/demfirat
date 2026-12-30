@@ -214,16 +214,16 @@ export default function OrderConfirmationPage() {
               borderRadius: '10px',
               fontWeight: 600,
               fontSize: '1rem',
-              boxShadow: '0 4px 15px rgba(58, 37, 24, 0.3)',
+              boxShadow: '0 4px 15px color-mix(in srgb, var(--brand-dark) 30%, transparent)',
               transition: 'all 0.3s ease'
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'translateY(-2px)';
-              e.currentTarget.style.boxShadow = '0 6px 20px rgba(58, 37, 24, 0.4)';
+              e.currentTarget.style.boxShadow = '0 6px 20px color-mix(in srgb, var(--brand-dark) 40%, transparent)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = 'translateY(0)';
-              e.currentTarget.style.boxShadow = '0 4px 15px rgba(58, 37, 24, 0.3)';
+              e.currentTarget.style.boxShadow = '0 4px 15px color-mix(in srgb, var(--brand-dark) 30%, transparent)';
             }}
           >
             <FaHome />

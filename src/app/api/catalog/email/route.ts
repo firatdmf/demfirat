@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { BRAND } from '@/lib/brandColors';
 import { sendEmail } from '@/lib/email';
 import { checkRecaptcha } from '@/lib/recaptcha';
 
@@ -68,13 +69,13 @@ export async function POST(request: NextRequest) {
 
         // 3. Send the Email with Attachment
         const htmlContent = `
-        <div style="font-family: 'Montserrat', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: #faf8f3;">
+        <div style="font-family: 'Montserrat', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: ${BRAND.ivory};">
             <div style="text-align: center; margin-bottom: 30px;">
                 <img src="https://www.demfirat.com/logo/logo-dark.png" alt="Karven Home Collection" style="height: 60px;" />
             </div>
             
             <div style="background: white; border-radius: 16px; padding: 40px; box-shadow: 0 4px 24px rgba(0,0,0,0.08);">
-                <h1 style="color: #2c2c2c; text-align: center; font-family: Georgia, serif; font-size: 28px; margin: 0 0 20px 0;">Kataloğunuz Hazır! 📖</h1>
+                <h1 style="color: ${BRAND.text}; text-align: center; font-family: Georgia, serif; font-size: 28px; margin: 0 0 20px 0;">Kataloğunuz Hazır! 📖</h1>
                 
                 <p style="color: #666; font-size: 16px; line-height: 1.6; text-align: center;">
                     Merhaba ${name}, Karven & Demfirat ürün kataloğumuz bu e-postanın ekinde yer almaktadır.
@@ -82,13 +83,13 @@ export async function POST(request: NextRequest) {
             </div>
             
             <div style="text-align: center; margin-top: 30px;">
-                <a href="https://www.demfirat.com" style="display: inline-block; background: #2c2c2c; color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600;">Sitemizi Ziyaret Edin</a>
+                <a href="https://www.demfirat.com" style="display: inline-block; background: ${BRAND.text}; color: white; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 600;">Sitemizi Ziyaret Edin</a>
             </div>
             
             <p style="color: #999; font-size: 12px; text-align: center; margin-top: 40px;">
                 Sevgilerle,<br>
                 <strong>Karven Home Collection</strong><br>
-                <a href="https://www.demfirat.com" style="color: #3a2518;">www.demfirat.com</a>
+                <a href="https://www.demfirat.com" style="color: ${BRAND.dark};">www.demfirat.com</a>
             </p>
         </div>
         `;

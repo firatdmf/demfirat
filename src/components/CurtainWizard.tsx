@@ -372,7 +372,7 @@ export default function CurtainWizard({
                             color: 'white', fontSize: '0.55rem', fontWeight: 700,
                             padding: '2px 6px', borderRadius: '10px',
                             letterSpacing: '0.02em', whiteSpace: 'nowrap',
-                            boxShadow: '0 2px 4px rgba(58, 37, 24, 0.3)',
+                            boxShadow: '0 2px 4px color-mix(in srgb, var(--brand-dark) 30%, transparent)',
                         }}>
                             {locale === 'tr' ? 'ÖNERİLEN' : locale === 'ru' ? 'РЕКОМЕНДУЕТСЯ' : locale === 'pl' ? 'POLECANE' : 'RECOMMENDED'}
                         </span>

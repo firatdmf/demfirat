@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { BRAND } from '@/lib/brandColors';
 import { PDFDocument, PDFFont, rgb, StandardFonts } from 'pdf-lib';
 import { getLocalizedProductField } from '@/lib/productUtils';
+
+/** A "#rrggbb" color as pdf-lib wants it: three numbers from 0 to 1. */
+function hexToRgb(hex: string) {
+  const channel = (at: number) => parseInt(hex.slice(at, at + 2), 16) / 255;
+  return rgb(channel(1), channel(3), channel(5));
+}
 
 // Türkçe karakterleri ASCII'ye çevir
 function replaceTurkishChars(text: string): string {
@@ -82,8 +89,8 @@ export async function GET(request: NextRequest) {
     const helvetica = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
     // Renkler
-    const brandColor = rgb(0.227, 0.145, 0.094); // #3a2518
-    const darkColor = rgb(0.172, 0.172, 0.172); // #2c2c2c
+    const brandColor = hexToRgb(BRAND.dark);
+    const darkColor = hexToRgb(BRAND.text);
     const grayColor = rgb(0.4, 0.4, 0.4); // #666666
 
     const { width, height } = page.getSize();

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { BRAND } from '@/lib/brandColors';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/utils/authOptions';
 import { sendEmail } from '@/lib/email';
@@ -179,8 +180,8 @@ export async function POST(request: NextRequest) {
           }
           return `
             <tr>
-              <td style="padding:10px 12px;border-bottom:1px solid #f0ece3;font-family:'Montserrat',Arial,sans-serif;font-size:14px;color:#333;">${title}${details}</td>
-              <td style="padding:10px 12px;border-bottom:1px solid #f0ece3;font-family:'Montserrat',Arial,sans-serif;font-size:14px;color:#333;text-align:center;">${qty}</td>
+              <td style="padding:10px 12px;border-bottom:1px solid ${BRAND.emailLine};font-family:'Montserrat',Arial,sans-serif;font-size:14px;color:#333;">${title}${details}</td>
+              <td style="padding:10px 12px;border-bottom:1px solid ${BRAND.emailLine};font-family:'Montserrat',Arial,sans-serif;font-size:14px;color:#333;text-align:center;">${qty}</td>
             </tr>`;
         }).join('');
 
@@ -188,15 +189,15 @@ export async function POST(request: NextRequest) {
 <!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"></head>
-<body style="margin:0;padding:0;background:#f5f2ec;font-family:'Montserrat',Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f2ec;padding:30px 0;">
+<body style="margin:0;padding:0;background:${BRAND.emailPage};font-family:'Montserrat',Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.emailPage};padding:30px 0;">
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
 
         <!-- Header with Logo -->
         <tr>
-          <td style="background:rgb(250,245,235);padding:28px 0;text-align:center;">
-            <span style="font-family:'Jost','Montserrat',Arial,sans-serif;font-size:28px;font-weight:500;color:#3a2518;letter-spacing:2px;">DEMFIRAT</span>
+          <td style="background:${BRAND.emailBand};padding:28px 0;text-align:center;">
+            <span style="font-family:'Jost','Montserrat',Arial,sans-serif;font-size:28px;font-weight:500;color:${BRAND.dark};letter-spacing:2px;">DEMFIRAT</span>
           </td>
         </tr>
 
@@ -226,7 +227,7 @@ export async function POST(request: NextRequest) {
         <!-- Order Info Box -->
         <tr>
           <td style="padding:0 40px 24px;">
-            <table width="100%" cellpadding="0" cellspacing="0" style="background:#faf8f3;border-radius:8px;padding:16px;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.ivory};border-radius:8px;padding:16px;">
               <tr>
                 <td style="padding:12px 16px;">
                   <table width="100%" cellpadding="0" cellspacing="0">
@@ -236,7 +237,7 @@ export async function POST(request: NextRequest) {
                     </tr>
                     <tr>
                       <td style="font-family:'Montserrat',Arial,sans-serif;font-size:18px;font-weight:700;color:#1a1a1a;">#${orderId}</td>
-                      <td style="font-family:'Montserrat',Arial,sans-serif;font-size:18px;font-weight:700;color:#3a2518;text-align:right;">${totalTRY.toFixed(2)} ${currency}</td>
+                      <td style="font-family:'Montserrat',Arial,sans-serif;font-size:18px;font-weight:700;color:${BRAND.dark};text-align:right;">${totalTRY.toFixed(2)} ${currency}</td>
                     </tr>
                   </table>
                 </td>
@@ -249,8 +250,8 @@ export async function POST(request: NextRequest) {
         <tr>
           <td style="padding:0 40px 24px;">
             <h3 style="font-family:'Montserrat',Arial,sans-serif;font-size:14px;font-weight:600;color:#333;margin:0 0 12px;">Sipariş Edilen Ürünler</h3>
-            <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #f0ece3;border-radius:8px;overflow:hidden;">
-              <tr style="background:#faf8f3;">
+            <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${BRAND.emailLine};border-radius:8px;overflow:hidden;">
+              <tr style="background:${BRAND.ivory};">
                 <td style="padding:10px 12px;font-family:'Montserrat',Arial,sans-serif;font-size:12px;font-weight:600;color:#888;text-transform:uppercase;">Ürün</td>
                 <td style="padding:10px 12px;font-family:'Montserrat',Arial,sans-serif;font-size:12px;font-weight:600;color:#888;text-transform:uppercase;text-align:center;">Adet</td>
               </tr>
@@ -275,7 +276,7 @@ export async function POST(request: NextRequest) {
         <!-- Divider -->
         <tr>
           <td style="padding:0 40px;">
-            <div style="height:1px;background:linear-gradient(90deg,transparent,#3a2518,transparent);"></div>
+            <div style="height:1px;background:linear-gradient(90deg,transparent,${BRAND.dark},transparent);"></div>
           </td>
         </tr>
 
@@ -283,13 +284,13 @@ export async function POST(request: NextRequest) {
         <tr>
           <td style="padding:24px 40px 30px;text-align:center;">
             <p style="font-family:'Montserrat',Arial,sans-serif;font-size:13px;color:#888;margin:0 0 16px;">Siparişiniz en kısa sürede kargoya verilecektir.</p>
-            <a href="https://www.demfirat.com" style="display:inline-block;padding:12px 32px;background:#3a2518;color:white;text-decoration:none;border-radius:30px;font-family:'Montserrat',Arial,sans-serif;font-size:14px;font-weight:600;">Alışverişe Devam Et</a>
+            <a href="https://www.demfirat.com" style="display:inline-block;padding:12px 32px;background:${BRAND.dark};color:white;text-decoration:none;border-radius:30px;font-family:'Montserrat',Arial,sans-serif;font-size:14px;font-weight:600;">Alışverişe Devam Et</a>
           </td>
         </tr>
 
         <!-- Bottom Bar -->
         <tr>
-          <td style="background:rgb(250,245,235);padding:16px 40px;text-align:center;">
+          <td style="background:${BRAND.emailBand};padding:16px 40px;text-align:center;">
             <p style="font-family:'Montserrat',Arial,sans-serif;font-size:11px;color:#aaa;margin:0;">© ${new Date().getFullYear()} Demfirat Karven. Tüm hakları saklıdır.</p>
           </td>
         </tr>

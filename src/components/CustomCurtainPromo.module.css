@@ -38,7 +38,7 @@
     left: 0;
     right: 0;
     height: 1px;
-    background: rgba(58, 37, 24, 0.18);
+    background: color-mix(in srgb, var(--brand-dark) 18%, transparent);
 }
 
 .promoContent {

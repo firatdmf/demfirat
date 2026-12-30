@@ -1,3 +1,4 @@
+import { BRAND } from '@/lib/brandColors';
 // The email a new subscriber gets from the blog's subscribe box or the
 // footer form. (The pop-up sends its own, with a discount code.)
 
@@ -82,24 +83,24 @@ export function welcomeEmail(email: string, locale: unknown, source: WelcomeSour
 <!DOCTYPE html>
 <html lang="${lang}">
 <head><meta charset="utf-8"></head>
-<body style="margin:0;padding:0;background:#f5f2ec;font-family:${sans};">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f5f2ec;padding:30px 0;">
+<body style="margin:0;padding:0;background:${BRAND.emailPage};font-family:${sans};">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.emailPage};padding:30px 0;">
     <tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:white;border-radius:12px;overflow:hidden;">
         <tr>
-          <td style="background:rgb(250,245,235);padding:28px 0;text-align:center;">
-            <span style="font-family:'Jost',${sans};font-size:28px;font-weight:500;color:#3a2518;letter-spacing:2px;">DEMFIRAT</span>
+          <td style="background:${BRAND.emailBand};padding:28px 0;text-align:center;">
+            <span style="font-family:'Jost',${sans};font-size:28px;font-weight:500;color:${BRAND.dark};letter-spacing:2px;">DEMFIRAT</span>
           </td>
         </tr>
         <tr>
           <td style="padding:40px 40px 28px;">
-            <h1 style="color:#2c2c2c;text-align:center;font-family:'Jost',${sans};font-size:24px;margin:0 0 18px;">${copy.heading[lang]}</h1>
+            <h1 style="color:${BRAND.text};text-align:center;font-family:'Jost',${sans};font-size:24px;margin:0 0 18px;">${copy.heading[lang]}</h1>
             <p style="color:#555;font-size:15px;line-height:1.6;text-align:center;margin:0;">${copy.body[lang]}</p>
           </td>
         </tr>
         <tr>
           <td style="padding:0 40px 36px;text-align:center;">
-            <a href="${base}${copy.path}" style="display:inline-block;padding:13px 32px;background:#3a2518;color:white;text-decoration:none;border-radius:6px;font-family:${sans};font-size:14px;font-weight:600;">${copy.button[lang]}</a>
+            <a href="${base}${copy.path}" style="display:inline-block;padding:13px 32px;background:${BRAND.dark};color:white;text-decoration:none;border-radius:6px;font-family:${sans};font-size:14px;font-weight:600;">${copy.button[lang]}</a>
           </td>
         </tr>
         <tr>
@@ -110,12 +111,12 @@ export function welcomeEmail(email: string, locale: unknown, source: WelcomeSour
             <p style="font-family:${sans};font-size:12px;color:#999;margin:0;">
               ${text.signoff[lang]}<br>
               <strong>DEMFIRAT | Karven Home Collection</strong><br>
-              <a href="${SITE}" style="color:#3a2518;text-decoration:none;">www.demfirat.com</a>
+              <a href="${SITE}" style="color:${BRAND.dark};text-decoration:none;">www.demfirat.com</a>
             </p>
           </td>
         </tr>
         <tr>
-          <td style="background:rgb(250,245,235);padding:16px 40px;text-align:center;">
+          <td style="background:${BRAND.emailBand};padding:16px 40px;text-align:center;">
             <p style="font-family:${sans};font-size:11px;line-height:1.5;color:#999;margin:0 0 8px;">${text.why[lang]}</p>
             <a href="${base}/unsubscribe?email=${encodeURIComponent(email)}" style="font-family:${sans};font-size:11px;color:#999;text-decoration:underline;">${text.unsubscribe[lang]}</a>
             <p style="font-family:${sans};font-size:11px;color:#aaa;margin:8px 0 0;">&copy; ${new Date().getFullYear()} DEMFIRAT. ${text.rights[lang]}</p>
