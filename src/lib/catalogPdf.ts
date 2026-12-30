@@ -1,9 +1,11 @@
 import path from 'path';
 import { BRAND } from '@/lib/brandColors';
 import { featureValueLabel } from '@/lib/featureLabels';
+import { countryName } from '@/lib/countries';
 import { htmlToText } from '@/lib/htmlToText';
 import { withoutPrice, withoutVariantPrices } from '@/lib/noPrices';
 import jsPDF from 'jspdf';
+import { parsePhoneNumberFromString } from 'libphonenumber-js';
 import sharp from 'sharp';
 import { getColorCode, isTwoToneColor, splitTwoToneColor } from '@/lib/colorMap';
 import { translateTextSync, fetchErpWordings, setErpWordings } from '@/lib/translate';
@@ -105,13 +107,14 @@ async function fetchProductDetails(sku: string, locale: string): Promise<{
     description: string | null;
     attributes: any[];
     variants: { sku: string; color: string; price: number | null; image: string | null }[];
+    books: BookContact[];
 }> {
-    if (!sku || !NEJUM_API_URL) return { description: null, attributes: [], variants: [] };
+    if (!sku || !NEJUM_API_URL) return { description: null, attributes: [], variants: [], books: [] };
     try {
         const response = await fetch(`${NEJUM_API_URL}/marketing/api/get_product?product_sku=${encodeURIComponent(sku)}`, {
             next: { revalidate: 300 }
         });
-        if (!response.ok) return { description: null, attributes: [], variants: [] };
+        if (!response.ok) return { description: null, attributes: [], variants: [], books: [] };
 
         // No prices in a catalogue anybody can download (lib/noPrices.ts).
         const raw = await response.json();
@@ -174,10 +177,10 @@ async function fetchProductDetails(sku: string, locale: string): Promise<{
             }
         }
 
-        return { description, attributes, variants };
+        return { description, attributes, variants, books: data.books || [] };
     } catch (error) {
         console.error('Failed to fetch product details:', error);
-        return { description: null, attributes: [], variants: [] };
+        return { description: null, attributes: [], variants: [], books: [] };
     }
 }
 
@@ -213,7 +216,50 @@ async function loadLogo(): Promise<string | null> {
     }
 }
 
-const CONTACT = 'www.demfirat.com | hello@demfirat.com | +90 (282) 675-1552 | Vakıflar OSB Mah. D100 Cad. No: 38, Ergene, Tekirdağ, Türkiye';
+const SITE = 'www.demfirat.com';
+
+/** Where a book of the ERP that holds the goods is, and how to reach it. */
+interface BookContact {
+    address: { [locale: string]: string };
+    /** ISO code: "TR". */
+    country: string;
+    phone: string;
+    email: string;
+}
+
+/** The footer's lines: one per book that holds the goods, the one with the most stock first. */
+function contactLines(books: BookContact[], locale: string): string[] {
+    const lines = books.map(book => [
+        book.email,
+        parsePhoneNumberFromString(book.phone || '')?.formatInternational() ?? book.phone,
+        [book.address[locale] || book.address.en, countryName(book.country, locale)].filter(Boolean).join(', '),
+    ].filter(Boolean).join(' | '));
+    return [[SITE, lines[0]].filter(Boolean).join(' | '), ...lines.slice(1)];
+}
+
+const FOOTER_LINE = 3.6;
+
+/** Where the footer band begins: it grows upward with its lines. */
+const footerTop = (doc: jsPDF, lines: string[]) =>
+    doc.internal.pageSize.getHeight() - 11 - (lines.length - 1) * FOOTER_LINE;
+
+function drawFooter(doc: jsPDF, lines: string[], right: string, margin: number) {
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const top = footerTop(doc, lines);
+    doc.setFillColor(44, 44, 44);
+    doc.rect(0, top, pageWidth, doc.internal.pageSize.getHeight() - top, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(8);
+    doc.setFont('Roboto', 'bold');
+    doc.text(right, pageWidth - margin, top + 5, { align: 'right' });
+    const room = pageWidth - margin * 2 - doc.getTextWidth(right) - 4;
+    doc.setFontSize(7);
+    doc.setFont('Roboto', 'normal');
+    // One size for every line, small enough for the longest.
+    const longest = Math.max(...lines.map(line => doc.getTextWidth(line)));
+    doc.setFontSize(Math.min(7, 7 * room / longest));
+    lines.forEach((line, n) => doc.text(line, margin, top + 5 + n * FOOTER_LINE));
+}
 
 export interface CatalogPdfProduct {
     sku: string;
@@ -300,8 +346,11 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
         let productAttributes = product.attributes || [];
         let productVariants: { sku: string; color: string; price: number | null; image: string | null }[] = [];
 
+        let footerLines = [SITE];
+
         if (product.sku) {
             const details = await fetchProductDetails(product.sku, locale);
+            footerLines = contactLines(details.books, locale);
             if (details.description) productDescription = details.description;
             productVariants = details.variants || [];
 
@@ -583,7 +632,7 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
 
         // ===== VARIANTS =====
         // Up to four, and no more than fit above the footer (24 mm of heading, 9 mm a row).
-        const variantRows = Math.min(4, Math.floor((pageHeight - 13 - yPos - 24) / 9));
+        const variantRows = Math.min(4, Math.floor((footerTop(doc, footerLines) - 2 - yPos - 24) / 9));
         if (product.variants && product.variants.length > 0 && variantRows > 0) {
             yPos += 14; // Renk kutularından sonra mesafe bırak, isimlerin üstüne binmesin
             // ... variants logic ...
@@ -615,17 +664,7 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
             }
         }
 
-        // ... footer for main product page ...
-        const footerY = pageHeight - 8;
-        doc.setFillColor(44, 44, 44);
-        doc.rect(0, footerY - 3, pageWidth, 12, 'F');
-        doc.setFontSize(7);
-        doc.setFont('Roboto', 'normal');
-        doc.setTextColor(255, 255, 255);
-        doc.text(CONTACT, margin, footerY + 2);
-        doc.setFontSize(8);
-        doc.setFont('Roboto', 'bold');
-        doc.text(`${i + 1} / ${products.length}`, pageWidth - margin, footerY + 2, { align: 'right' });
+        drawFooter(doc, footerLines, `${i + 1} / ${products.length}`, margin);
 
         // ===== VARIANT PAGES - Her varyant için ayrı sayfa =====
         if (productVariants && productVariants.length > 0) {
@@ -703,19 +742,7 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
                     doc.text(`($${variantPrice.toFixed(2)}/m)`, margin + 70, vYPos);
                 }
 
-                // Variant footer
-                doc.setFillColor(44, 44, 44);
-                doc.rect(0, footerY - 3, pageWidth, 12, 'F');
-                doc.setFontSize(7);
-                doc.setFont('Roboto', 'normal');
-                doc.setTextColor(255, 255, 255);
-                doc.text(CONTACT, margin, footerY + 2);
-                doc.setFontSize(8);
-                const rawFooterVariantColor = translateTextSync(variant.color, locale);
-                const footerTranslatedColor = rawFooterVariantColor === 'Loading' ? variant.color : rawFooterVariantColor;
-
-                doc.setFont('Roboto', 'bold');
-                doc.text(footerTranslatedColor, pageWidth - margin, footerY + 2, { align: 'right' });
+                drawFooter(doc, footerLines, translatedVariantColor, margin);
             }
         }
     } // End of products loop
