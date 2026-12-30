@@ -1,9 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { BRAND } from '@/lib/brandColors';
+import { htmlToText } from '@/lib/htmlToText';
 import { withoutPrice, withoutVariantPrices } from '@/lib/noPrices';
 import jsPDF from 'jspdf';
 import sharp from 'sharp';
 import { getColorCode, isTwoToneColor, splitTwoToneColor } from '@/lib/colorMap';
 import { translateTextSync, fetchErpWordings, setErpWordings } from '@/lib/translate';
+
+/** The brand's dark brown as jsPDF wants it: three numbers from 0 to 255. */
+const BRAND_RGB = [1, 3, 5].map((at) => parseInt(BRAND.dark.slice(at, at + 2), 16)) as [number, number, number];
 
 const USD_TO_TRY = 35.0;
 const NEJUM_API_URL = process.env.NEXT_PUBLIC_NEJUM_API_URL || '';
@@ -302,7 +307,7 @@ export async function POST(request: NextRequest) {
             }
 
             // ===== HEADER =====
-            doc.setFillColor(201, 169, 97);
+            doc.setFillColor(...BRAND_RGB);
             doc.rect(0, 0, pageWidth, 20, 'F');
             doc.setFontSize(18);
             doc.setFont('Roboto', 'bold');
@@ -380,7 +385,7 @@ export async function POST(request: NextRequest) {
                 const tlPrice = usdPrice * exchangeRate;
                 doc.setFontSize(14);
                 doc.setFont('Roboto', 'bold');
-                doc.setTextColor(201, 169, 97);
+                doc.setTextColor(...BRAND_RGB);
                 doc.text(`${tlPrice.toFixed(2)} TL${t('perMeter')}`, pageWidth - margin, yPos - 2, { align: 'right' });
                 doc.setFontSize(9);
                 doc.setFont('Roboto', 'normal');
@@ -396,10 +401,12 @@ export async function POST(request: NextRequest) {
             doc.text(product.title || 'Urun', margin, yPos);
             yPos += 8;
 
+            productDescription = htmlToText(productDescription);
+
             // ===== DESCRIPTION =====
             if (productDescription && productDescription.length > 0) {
                 yPos += 2; // Azaltılmış üst boşluk
-                doc.setFillColor(201, 169, 97);
+                doc.setFillColor(...BRAND_RGB);
                 doc.rect(margin, yPos, 3, 5, 'F');
                 doc.setFontSize(9);
                 doc.setFont('Roboto', 'bold');
@@ -422,7 +429,7 @@ export async function POST(request: NextRequest) {
             // ===== ATTRIBUTES (Includes fetch details) =====
             if (productAttributes && productAttributes.length > 0) {
                 let currentY = sectionStartY + 2; // Azaltılmış üst boşluk
-                doc.setFillColor(201, 169, 97);
+                doc.setFillColor(...BRAND_RGB);
                 doc.rect(margin, currentY, 3, 5, 'F');
                 doc.setFontSize(9);
                 doc.setFont('Roboto', 'bold');
@@ -457,7 +464,7 @@ export async function POST(request: NextRequest) {
                     currentY = margin;
                 }
 
-                doc.setFillColor(201, 169, 97);
+                doc.setFillColor(...BRAND_RGB);
                 doc.rect(rightColumnX, currentY, 2, 6, 'F');
                 doc.setFontSize(9);
                 doc.setFont('Roboto', 'bold');
@@ -552,7 +559,7 @@ export async function POST(request: NextRequest) {
             if (product.variants && product.variants.length > 0 && yPos < pageHeight - 50) {
                 yPos += 14; // Renk kutularından sonra mesafe bırak, isimlerin üstüne binmesin
                 // ... variants logic ...
-                doc.setFillColor(201, 169, 97);
+                doc.setFillColor(...BRAND_RGB);
                 doc.rect(margin, yPos, 2, 6, 'F');
                 doc.setFontSize(9);
                 doc.setFont('Roboto', 'bold');
@@ -573,7 +580,7 @@ export async function POST(request: NextRequest) {
                     if (variant.price && variant.price > 0) {
                         const vTL = (variant.price * exchangeRate).toFixed(2);
                         doc.setFont('Roboto', 'bold');
-                        doc.setTextColor(201, 169, 97);
+                        doc.setTextColor(...BRAND_RGB);
                         doc.text(`${vTL} TL ($${variant.price.toFixed(2)})`, pageWidth - margin - 2, yPos + 5, { align: 'right' });
                     }
                     yPos += 9;
@@ -601,7 +608,7 @@ export async function POST(request: NextRequest) {
                     let vYPos = margin;
 
                     // Header
-                    doc.setFillColor(201, 169, 97);
+                    doc.setFillColor(...BRAND_RGB);
                     doc.rect(0, 0, pageWidth, 20, 'F');
                     doc.setFontSize(18);
                     doc.setFont('Roboto', 'bold');
@@ -668,7 +675,7 @@ export async function POST(request: NextRequest) {
                         const tlPrice = variantPrice * exchangeRate;
                         doc.setFontSize(18);
                         doc.setFont('Roboto', 'bold');
-                        doc.setTextColor(201, 169, 97);
+                        doc.setTextColor(...BRAND_RGB);
                         doc.text(`${tlPrice.toFixed(2)} TL/m`, margin, vYPos);
                         doc.setFontSize(10);
                         doc.setFont('Roboto', 'normal');

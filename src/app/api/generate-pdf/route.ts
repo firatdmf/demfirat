@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { BRAND } from '@/lib/brandColors';
 import { PDFDocument, PDFFont, rgb, StandardFonts } from 'pdf-lib';
 import { getLocalizedProductField } from '@/lib/productUtils';
+import { htmlToText } from '@/lib/htmlToText';
 
 /** A "#rrggbb" color as pdf-lib wants it: three numbers from 0 to 1. */
 function hexToRgb(hex: string) {
@@ -39,22 +40,6 @@ function toPdfText(text: string, font: PDFFont): string {
     .split('')
     .filter(c => c === '\n' || drawable.has(c.codePointAt(0)!))
     .join('');
-}
-
-// Descriptions are typed as HTML in the ERP.
-function htmlToText(html: string): string {
-  return html
-    .replace(/<br\s*\/?>/gi, '\n')
-    .replace(/<\/(p|div|li|h[1-6])>/gi, '\n')
-    .replace(/<[^>]+>/g, '')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
 }
 
 export async function GET(request: NextRequest) {
