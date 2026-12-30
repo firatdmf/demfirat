@@ -2,6 +2,7 @@
 // product group ("Bridal", "Summer 2026"), named and described there.
 export const revalidate = 300;
 
+import { pageAlternates } from '@/lib/pageUrls';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ProductGrid from '@/components/ProductGrid';
@@ -37,21 +38,12 @@ async function getCollection(slug: string): Promise<CollectionData | null> {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { locale, slug } = await props.params;
   const data = await getCollection(slug);
-  const baseUrl = 'https://www.demfirat.com';
   const title = data?.collection?.title || slug;
   return {
     // Russian-speaking clients know the brand as Karven.
     title: `${title} | ${locale === 'ru' ? 'DEMFIRAT KARVEN' : 'DEMFIRAT'}`,
     description: data?.collection?.description || undefined,
-    alternates: {
-      canonical: `${baseUrl}/${locale}/collections/${slug}`,
-      languages: {
-        en: `${baseUrl}/en/collections/${slug}`,
-        tr: `${baseUrl}/tr/collections/${slug}`,
-        ru: `${baseUrl}/ru/collections/${slug}`,
-        'x-default': `${baseUrl}/tr/collections/${slug}`,
-      },
-    },
+    alternates: pageAlternates(locale, `/collections/${slug}`),
   };
 }
 

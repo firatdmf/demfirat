@@ -1,3 +1,4 @@
+import { pageAlternates, pageUrl } from '@/lib/pageUrls';
 import React from "react";
 import "./page.css";
 import { Metadata } from "next";
@@ -8,7 +9,7 @@ export const revalidate = 300;
 export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await props.params;
   const baseUrl = `https://www.demfirat.com`;
-  const canonicalUrl = `${baseUrl}/${locale}`;
+  const canonicalUrl = pageUrl(locale);
 
   // One title in every language: Karven Home Collection is a brand name.
   const title = 'DEMFIRAT | Karven Home Collection';
@@ -31,15 +32,7 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
     title,
     description: descriptions[locale] || descriptions['en'],
     keywords: keywords[locale] || keywords['en'],
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'en': `${baseUrl}/en`,
-        'tr': `${baseUrl}/tr`,
-        'ru': `${baseUrl}/ru`,
-        'x-default': `${baseUrl}/tr`,
-      }
-    },
+    alternates: pageAlternates(locale),
     openGraph: {
       title,
       description: descriptions[locale] || descriptions['en'],
@@ -248,7 +241,7 @@ export default async function Home(props: PageProps<'/[locale]'>) {
         '@type': 'ListItem',
         position: 1,
         name: locale === 'tr' ? 'Ana Sayfa' : 'Home',
-        item: `https://www.demfirat.com/${locale}`,
+        item: pageUrl(locale),
       },
     ],
   };

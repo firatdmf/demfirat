@@ -1,3 +1,4 @@
+import { pageUrl } from '@/lib/pageUrls';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -115,7 +116,7 @@ export default async function BlogPostPage({ params, searchParams }: BlogPostPag
         return (post[key] as string) || (post[`${field}_tr` as keyof BlogPost] as string);
     };
 
-    const baseUrl = `https://www.demfirat.com/${locale}`;
+    const baseUrl = pageUrl(locale);
     const blogUrl = `${baseUrl}/blog`;
     const postUrl = `${baseUrl}/blog/${slug}`;
     const authorUrl = authorProfile(post.author);

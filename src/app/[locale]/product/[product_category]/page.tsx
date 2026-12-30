@@ -3,6 +3,7 @@
 
 // Cache product listing pages for 5 minutes
 export const revalidate = 300;
+import { pageAlternates, pageUrl } from '@/lib/pageUrls';
 import { Product, ProductVariant, ProductVariantAttribute, ProductVariantAttributeValue } from "@/lib/interfaces";
 // import { getVideoSKUs } from "@/lib/getProductVideo";
 import classes from "./page.module.css"
@@ -27,9 +28,6 @@ import { Metadata } from 'next';
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { product_category, locale } = await props.params;
   const searchParams = await props.searchParams;
-
-  const baseUrl = `https://www.demfirat.com`;
-  const canonicalUrl = `${baseUrl}/${locale}/product/${product_category}`;
 
   // Define attributes that create filter permutations which shouldn't be indexed to avoid bloat
   const indexingFilters = ['color', 'pattern', 'style', 'material', 'texture', 'care', 'sheerness', 'property', 'price_min', 'price_max'];
@@ -71,15 +69,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     // Russian-speaking clients know the brand as Karven.
     title: `${categoryName} | ${locale === 'ru' ? 'DEMFIRAT KARVEN' : 'DEMFIRAT'}`,
     description: descriptionText,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'en': `${baseUrl}/en/product/${product_category}`,
-        'tr': `${baseUrl}/tr/product/${product_category}`,
-        'ru': `${baseUrl}/ru/product/${product_category}`,
-        'x-default': `${baseUrl}/tr/product/${product_category}`,
-      },
-    },
+    alternates: pageAlternates(locale, `/product/${product_category}`),
     // If heavy filters are active, do not index the permutation, but follow the product links
     robots: {
       index: !hasIndexBloatFilter,
@@ -184,7 +174,7 @@ export default async function Page(props: Props) {
 
   const productVideoSKUs: string[] = [];
 
-  const baseUrl = `https://www.demfirat.com/${locale}`;
+  const baseUrl = pageUrl(locale);
   const categoryUrl = `${baseUrl}/product/${product_category}`;
 
   const categoryName = getCategoryName(product_category, locale);

@@ -1,3 +1,4 @@
+import { pageAlternates } from '@/lib/pageUrls';
 import ProductCategories from "@/components/ProductCategories";
 // import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -8,8 +9,6 @@ import Image from 'next/image';
 
 export async function generateMetadata(props: PageProps<'/[locale]/product'>): Promise<Metadata> {
   const { locale } = await props.params;
-  const baseUrl = `https://www.demfirat.com`;
-  const canonicalUrl = `${baseUrl}/${locale}/product`;
 
   const title = locale === 'tr' ? 'Tüm Ürünler | DEMFIRAT'
     : locale === 'ru' ? 'Все Продукты | DEMFIRAT'
@@ -24,15 +23,7 @@ export async function generateMetadata(props: PageProps<'/[locale]/product'>): P
   return {
     title,
     description: desc,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        'en': `${baseUrl}/en/product`,
-        'tr': `${baseUrl}/tr/product`,
-        'ru': `${baseUrl}/ru/product`,
-        'x-default': `${baseUrl}/tr/product`,
-      }
-    }
+    alternates: pageAlternates(locale, '/product'),
   };
 }
 

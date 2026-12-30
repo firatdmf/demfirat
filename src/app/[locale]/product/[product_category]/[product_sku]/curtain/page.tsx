@@ -1,3 +1,4 @@
+import { pageAlternates, pageUrl } from '@/lib/pageUrls';
 import ProductDetailCard from "@/components/ProductDetailCard"
 import { withoutPrice, withoutVariantPrices } from "@/lib/noPrices";
 import { Product, ProductVariant, ProductVariantAttributeValue, ProductVariantAttribute, ProductFile, ProductAttribute } from "@/lib/interfaces";
@@ -33,26 +34,15 @@ export async function generateMetadata(props: PageProps<'/[locale]/product/[prod
         const description = getLocalizedProductField(product, 'description', locale) || "";
         const imageUrl = product.primary_image || "";
 
-        const baseUrl = `https://www.demfirat.com`;
-        const canonicalUrl = `${baseUrl}/${locale}/product/${data.product_category}/${product_sku}/curtain`;
-
         return {
             title: `${title} - Perde Diktir | DEMFIRAT`,
             description: description.substring(0, 160),
-            alternates: {
-                canonical: canonicalUrl,
-                languages: {
-                    'en': `${baseUrl}/en/product/${data.product_category}/${product_sku}/curtain`,
-                    'tr': `${baseUrl}/tr/product/${data.product_category}/${product_sku}/curtain`,
-                    'ru': `${baseUrl}/ru/product/${data.product_category}/${product_sku}/curtain`,
-                    'x-default': `${baseUrl}/tr/product/${data.product_category}/${product_sku}/curtain`,
-                },
-            },
+            alternates: pageAlternates(locale, `/product/${data.product_category}/${product_sku}/curtain`),
             openGraph: {
                 title,
                 description: description.substring(0, 100),
                 images: [{ url: imageUrl }],
-                url: `${baseUrl}/${locale}/product/${data.product_category}/${product_sku}/curtain`,
+                url: pageUrl(locale, `/product/${data.product_category}/${product_sku}/curtain`),
                 type: 'website',
             },
             other: {
@@ -102,7 +92,7 @@ export default async function Page(props: PageProps<'/[locale]/product/[product_
         // No "offers": prices are for signed-in trade customers only.
     };
 
-    const baseUrl = `https://www.demfirat.com/${locale}`;
+    const baseUrl = pageUrl(locale);
     const productUrl = `${baseUrl}/product/${product_category}/${product_sku}/curtain`;
     const categoryUrl = `${baseUrl}/product/${product_category}`;
     const categoryName = product_category === 'ready-made_curtain'

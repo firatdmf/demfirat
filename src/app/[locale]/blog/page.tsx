@@ -1,3 +1,4 @@
+import { pageUrl } from '@/lib/pageUrls';
 import Link from 'next/link';
 import classes from './page.module.css';
 import { BlogPost } from '@/lib/interfaces';
@@ -61,7 +62,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
         return (post[key] as string) || (post[`${field}_tr` as keyof BlogPost] as string);
     };
 
-    const baseUrl = `https://www.demfirat.com/${locale}`;
+    const baseUrl = pageUrl(locale);
     const blogUrl = `${baseUrl}/blog`;
 
     // JSON-LD Breadcrumb Schema for Blog Listing
