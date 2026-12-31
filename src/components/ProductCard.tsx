@@ -401,13 +401,6 @@ function ProductCard({ product, locale = 'en', variant_price, allVariantPrices, 
     setFavoriteLoading(false);
   };
 
-  const handlePdfClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const pdfUrl = `/api/generate-pdf?sku=${encodeURIComponent(product.sku)}&locale=${locale}`;
-    window.open(pdfUrl, '_blank');
-  };
-
   const router = useRouter();
 
   // selectedVariantId is now handled in the main initialization block

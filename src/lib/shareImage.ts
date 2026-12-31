@@ -1,9 +1,10 @@
+import { BRAND_MEDIA, brandMediaUrl } from '@/lib/brandMedia';
+
 /** The picture a shared link shows (WhatsApp, Telegram, Facebook…) on any page
- *  that has none of its own: the logo on a linen swatch. Apps and Cloudflare keep
- *  a picture by its address, so a new drawing gets a new file name. */
+ *  that has none of its own: the logo on a linen swatch. */
 export const SHARE_IMAGE = {
-  url: 'https://www.demfirat.com/media/brand/demfirat-link-linen.jpg',
-  width: 1200,
-  height: 630,
+  url: brandMediaUrl(BRAND_MEDIA.sharedLink),
+  width: BRAND_MEDIA.sharedLink.width,
+  height: BRAND_MEDIA.sharedLink.height,
   alt: 'DEMFIRAT | Karven Home Collection',
 };

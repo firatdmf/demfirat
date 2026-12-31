@@ -1,4 +1,5 @@
 import { BRAND } from '@/lib/brandColors';
+import { BRAND_MEDIA, brandMediaUrl } from '@/lib/brandMedia';
 // The email that brings a customer the catalog they asked for, in the language
 // they were using the site in, and what the form answers when it goes wrong.
 
@@ -67,7 +68,7 @@ export function catalogEmail(name: string, locale: unknown) {
     const html = `
         <div lang="${lang}" style="font-family: 'Montserrat', Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background: ${BRAND.ivory};">
             <div style="text-align: center; margin-bottom: 30px;">
-                <img src="${SITE}/media/brand/demfirat-email-logo.png" alt="DEMFIRAT" width="131" height="60" style="width: 131px; height: 60px;" />
+                <img src="${brandMediaUrl(BRAND_MEDIA.email)}" alt="DEMFIRAT" width="${BRAND_MEDIA.email.width}" height="${BRAND_MEDIA.email.height}" style="width: ${BRAND_MEDIA.email.width}px; height: ${BRAND_MEDIA.email.height}px;" />
             </div>
 
             <div style="background: white; border-radius: 16px; padding: 40px; box-shadow: 0 4px 24px rgba(0,0,0,0.08);">

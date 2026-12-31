@@ -1,5 +1,6 @@
 import { pageAlternates, pageUrl } from '@/lib/pageUrls';
 import { SHARE_IMAGE } from '@/lib/shareImage';
+import { BRAND_MEDIA, brandMediaUrl } from '@/lib/brandMedia';
 import React from "react";
 import "./page.css";
 import { Metadata } from "next";
@@ -165,11 +166,11 @@ export default async function Home(props: PageProps<'/[locale]'>) {
     url: 'https://www.demfirat.com',
     logo: {
       '@type': 'ImageObject',
-      url: 'https://www.demfirat.com/media/brand/demfirat-logo-linen-512.png',
-      width: 512,
-      height: 512,
+      url: brandMediaUrl(BRAND_MEDIA.searchLogo),
+      width: BRAND_MEDIA.searchLogo.width,
+      height: BRAND_MEDIA.searchLogo.height,
     },
-    image: 'https://www.demfirat.com/media/brand/demfirat-logo-linen-512.png',
+    image: brandMediaUrl(BRAND_MEDIA.searchLogo),
     description: locale === 'tr'
       ? "1991'den beri lüks ev tekstili, tül ve perde üretimi yapan Demfirat Karven."
       : 'Demfirat Karven — luxury home textiles, tulle, and curtain manufacturer since 1991.',

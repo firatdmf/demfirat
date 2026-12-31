@@ -1,5 +1,6 @@
 import path from 'path';
 import { BRAND } from '@/lib/brandColors';
+import { BRAND_MEDIA, type BrandMedia } from '@/lib/brandMedia';
 import { featureValueLabel } from '@/lib/featureLabels';
 import { countryName } from '@/lib/countries';
 import { htmlToText } from '@/lib/htmlToText';
@@ -41,7 +42,20 @@ async function loadFont(url: string): Promise<string | null> {
     }
 }
 
-async function loadImageAsBase64(url: string): Promise<string | null> {
+// The image CDN now and then drops a connection; without another try the
+// PDF goes out with no picture.
+async function fetchImage(url: string, attempts = 3): Promise<Response> {
+    for (let attempt = 1; ; attempt++) {
+        try {
+            const response = await fetch(url, { signal: AbortSignal.timeout(12000) });
+            if (response.status < 500 || attempt === attempts) return response;
+        } catch (error) {
+            if (attempt === attempts) throw error;
+        }
+    }
+}
+
+export async function loadImageAsBase64(url: string): Promise<string | null> {
     if (!url) return null;
 
     // Fix relative URL for Node.js fetch environment
@@ -52,10 +66,7 @@ async function loadImageAsBase64(url: string): Promise<string | null> {
 
     const transformedUrl = transformCloudinaryUrl(targetUrl);
     try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 12000);
-        const response = await fetch(transformedUrl, { signal: controller.signal });
-        clearTimeout(timeout);
+        const response = await fetchImage(transformedUrl);
         if (!response.ok) return null;
 
         const arrayBuffer = await response.arrayBuffer();
@@ -204,11 +215,12 @@ function getLocalizedDescription(description: string | null | undefined, locale:
     }
 }
 
-/** The logo in cream on the header's brown. */
-async function loadLogo(): Promise<string | null> {
+/** A brand logo as a PNG; see-through unless given a background. */
+export async function loadLogo(media: BrandMedia, width: number, background?: string): Promise<string | null> {
     try {
-        const file = path.join(process.cwd(), 'public/media/brand/demfirat-horizontal-cream.svg');
-        const png = await sharp(file, { density: 200 }).resize({ width: 1200 }).flatten({ background: BRAND.dark }).png().toBuffer();
+        const file = path.join(process.cwd(), 'public', media.path);
+        const image = sharp(file, { density: 200 }).resize({ width });
+        const png = await (background ? image.flatten({ background }) : image).png().toBuffer();
         return `data:image/png;base64,${png.toString('base64')}`;
     } catch (error) {
         console.error('[PDF] Logo error:', error);
@@ -219,7 +231,7 @@ async function loadLogo(): Promise<string | null> {
 const SITE = 'www.demfirat.com';
 
 /** Where a book of the ERP that holds the goods is, and how to reach it. */
-interface BookContact {
+export interface BookContact {
     address: { [locale: string]: string };
     /** ISO code: "TR". */
     country: string;
@@ -228,7 +240,7 @@ interface BookContact {
 }
 
 /** The footer's lines: one per book that holds the goods, the one with the most stock first. */
-function contactLines(books: BookContact[], locale: string): string[] {
+export function contactLines(books: BookContact[], locale: string): string[] {
     const lines = books.map(book => [
         book.email,
         parsePhoneNumberFromString(book.phone || '')?.formatInternational() ?? book.phone,
@@ -240,15 +252,23 @@ function contactLines(books: BookContact[], locale: string): string[] {
 const FOOTER_LINE = 3.6;
 
 /** Where the footer band begins: it grows upward with its lines. */
-const footerTop = (doc: jsPDF, lines: string[]) =>
+export const footerTop = (doc: jsPDF, lines: string[]) =>
     doc.internal.pageSize.getHeight() - 11 - (lines.length - 1) * FOOTER_LINE;
 
-function drawFooter(doc: jsPDF, lines: string[], right: string, margin: number) {
+/** The dark band; `light` leaves the page white under a thin rule. */
+export function drawFooter(doc: jsPDF, lines: string[], right: string, margin: number, light = false) {
     const pageWidth = doc.internal.pageSize.getWidth();
     const top = footerTop(doc, lines);
-    doc.setFillColor(44, 44, 44);
-    doc.rect(0, top, pageWidth, doc.internal.pageSize.getHeight() - top, 'F');
-    doc.setTextColor(255, 255, 255);
+    if (light) {
+        doc.setDrawColor(215, 210, 205);
+        doc.setLineWidth(0.2);
+        doc.line(margin, top, pageWidth - margin, top);
+        doc.setTextColor(110, 110, 110);
+    } else {
+        doc.setFillColor(44, 44, 44);
+        doc.rect(0, top, pageWidth, doc.internal.pageSize.getHeight() - top, 'F');
+        doc.setTextColor(255, 255, 255);
+    }
     doc.setFontSize(8);
     doc.setFont('Roboto', 'bold');
     doc.text(right, pageWidth - margin, top + 5, { align: 'right' });
@@ -281,20 +301,21 @@ const translations: { [key: string]: { [lang: string]: string } } = {
     perMeter: { en: '/m', tr: '/m', ru: '/м', pl: '/m' },
 };
 
-/** The catalog PDF: a page per product, and one more per color that has its own photo. */
-export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: string): Promise<Buffer> {
+const pageWidth = 210;
+const pageHeight = 297;
+const margin = 15;
+
+/** A new A4 document in the brand's fonts, with the ERP's wordings at hand. */
+export async function startPdf(): Promise<jsPDF> {
     // The catalog's attribute wordings come from the ERP; this route
     // runs outside the layout that loads them for pages.
     setErpWordings(await fetchErpWordings());
-
-    const t = (key: string) => translations[key]?.[locale] || translations[key]?.['en'] || key;
 
     const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
     // Font loading
     try {
-        const fontRegular = await loadFont(FONT_URL_REGULAR);
-        const fontBold = await loadFont(FONT_URL_BOLD);
+        const [fontRegular, fontBold] = await Promise.all([loadFont(FONT_URL_REGULAR), loadFont(FONT_URL_BOLD)]);
         if (fontRegular) {
             doc.addFileToVFS('Roboto-Regular.ttf', fontRegular);
             doc.addFont('Roboto-Regular.ttf', 'Roboto', 'normal');
@@ -308,12 +329,16 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
         console.error('Error loading custom fonts:', fontError);
     }
 
-    const pageWidth = 210;
-    const pageHeight = 297;
-    const margin = 15;
+    return doc;
+}
+
+/** The catalog PDF: a page per product, and one more per color that has its own photo. */
+export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: string): Promise<Buffer> {
+    const t = (key: string) => translations[key]?.[locale] || translations[key]?.['en'] || key;
+    const doc = await startPdf();
     const contentWidth = pageWidth - (margin * 2);
 
-    const logo = await loadLogo();
+    const logo = await loadLogo(BRAND_MEDIA.horizontalCream, 1200, BRAND.dark);
     const drawHeader = () => {
         doc.setFillColor(...BRAND_RGB);
         doc.rect(0, 0, pageWidth, 20, 'F');

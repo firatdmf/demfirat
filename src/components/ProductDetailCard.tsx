@@ -1156,7 +1156,7 @@ function ProductDetailCardView({
   }, [imageFiles]);
 
   // Prepare media items: images first, then video at 2nd position (if available)
-  type MediaItem = { type: 'video' | 'image'; url: string; alt_text?: string };
+  type MediaItem = { type: 'video' | 'image'; url: string; alt_text?: string; id?: ProductFile['id'] };
 
   const mediaItems = useMemo(() => {
     const items: MediaItem[] = [];
@@ -1189,7 +1189,7 @@ function ProductDetailCardView({
 
     // 1. Add first image
     if (filteredImages.length > 0) {
-      items.push({ type: 'image', url: filteredImages[0].file, alt_text: imageAltText(filteredImages[0], locale) });
+      items.push({ type: 'image', url: filteredImages[0].file, alt_text: imageAltText(filteredImages[0], locale), id: filteredImages[0].id });
     }
 
     const normalizeUrl = (url: string | null) => {
@@ -1207,7 +1207,7 @@ function ProductDetailCardView({
 
     // 3. Add remaining images
     filteredImages.slice(1).forEach(img => {
-      items.push({ type: 'image', url: img.file, alt_text: imageAltText(img, locale) });
+      items.push({ type: 'image', url: img.file, alt_text: imageAltText(img, locale), id: img.id });
     });
 
     return items;
@@ -1231,6 +1231,19 @@ function ProductDetailCardView({
   // Check if current selection is a video
   const currentMedia = mediaItems[selectedThumbIndex];
   const isVideoSelected = currentMedia?.type === 'video';
+
+  // The PDF shows what the page shows: the chosen variant, named as in the
+  // page's address, and the open photo.
+  const openPdf = () => {
+    const query = new URLSearchParams();
+    if (selectedVariant?.variant_sku) {
+      const parent = `${product.sku}.`;
+      const sku = selectedVariant.variant_sku;
+      query.set('variant', sku.startsWith(parent) ? sku.slice(parent.length) : sku);
+    }
+    if (currentMedia?.id) query.set('image', String(currentMedia.id));
+    window.open(`/${locale}/product/${product_category || 'fabric'}/${encodeURIComponent(product.sku)}/pdf?${query}`, '_blank');
+  };
 
   // Extract video files again for sidebar use (since we need them separately)
   const videoFilesForSidebar = useMemo(() => {
@@ -1406,17 +1419,14 @@ function ProductDetailCardView({
                   />
                 </svg>
               </button>
-              {/* PDF Download Button */}
+              {/* PDF button: opens in a new tab */}
               <button
-                onClick={() => {
-                  const pdfUrl = `/api/generate-pdf?sku=${encodeURIComponent(product.sku)}&locale=${locale}`;
-                  window.open(pdfUrl, '_blank');
-                }}
+                onClick={openPdf}
                 className={classes.titlePdfBtn}
-                title={locale === 'tr' ? 'PDF olarak indir' :
-                  locale === 'ru' ? 'Скачать PDF' :
-                    locale === 'pl' ? 'Pobierz PDF' :
-                      'Download PDF'}
+                title={locale === 'tr' ? "PDF'i aç" :
+                  locale === 'ru' ? 'Открыть PDF' :
+                    locale === 'pl' ? 'Otwórz PDF' :
+                      'View PDF'}
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
