@@ -913,7 +913,7 @@ npm run load-test -- /api/product/categories
 ### 1. GitHub Actions Pipeline
 
 ```yaml
-name: Deploy
+name: Test
 
 on:
   push:
@@ -931,16 +931,6 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
-
-  deploy:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: vercel/action@main
-        with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
 ```
 
 ### 2. Environment Configuration
@@ -952,7 +942,7 @@ ISNET_ENVIRONMENT=test
 IYZICO_BASE_URL=https://sandbox-api.iyzipay.com
 LOG_LEVEL=debug
 
-# .env.production (Vercel Environment)
+# .env.production (Railway)
 NEXT_PUBLIC_NEJUM_API_URL=https://api.nejum.com
 ISNET_ENVIRONMENT=production
 IYZICO_BASE_URL=https://api.iyzipay.com
@@ -965,7 +955,6 @@ LOG_LEVEL=warn
 // Sentry for error tracking
 // DataDog for performance
 // LogRocket for session replay
-// Vercel Analytics for Web Vitals
 ```
 
 ---

@@ -14,7 +14,7 @@
 ### Şirket Bilgileri
 - **Kuruluş**: 1991 (İstanbul)
 - **Kurucusu**: Cuma Öztürk
-- **Fabrika Kapasitesi**: 60.000 SF, ayda 20 milyon yard üretim
+- **Fabrika Kapasitesi**: 60.000 SF
 - **Şubeler**: İstanbul (Türkiye), Moskova (Rusya)
 
 ### Ürün Kategorileri
@@ -976,8 +976,8 @@ npx prisma db push
 
 ## 1️⃣2️⃣ DEPLOYMENT (DEPLOYMENT)
 
-### Önerilen Platform
-**Vercel** (Next.js yaratıcıları tarafından)
+### Platform
+**Railway**
 
 ### Environment Setup
 ```bash
@@ -994,7 +994,7 @@ npm run start               # Production server
 2. Database URL'i doğrula (Supabase)
 3. API URL'lerini update et
 4. `npm run build` çalıştır
-5. Vercel'e deploy et
+5. Railway'e deploy et
 
 ### Production Checklist
 - [ ] HTTPS enabled
@@ -1261,7 +1261,7 @@ Bu proje, modern web teknolojilerini kullanarak **enterprise-grade** e-ticaret p
 ✅ Responsive design  
 ✅ SEO friendly  
 ✅ Performance optimized  
-✅ Easy deployment (Vercel-ready)  
+✅ Easy deployment (Railway)  
 
 ### Geliştirilecek Alanlar
 ⏳ Blog modülü  
@@ -1296,7 +1296,7 @@ Bu proje, modern web teknolojilerini kullanarak **enterprise-grade** e-ticaret p
    - TypeScript: https://www.typescriptlang.org/
    - Tailwind CSS: https://tailwindcss.com/
    - NextAuth.js: https://next-auth.js.org/
-   - next-intl: https://next-intl-docs.vercel.app/
+   - next-intl: https://next-intl.dev/
 
 3. **Entegrasyon Kaynakları**:
    - iyzico: https://dev.iyzipay.com/
