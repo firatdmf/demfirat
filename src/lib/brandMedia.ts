@@ -5,10 +5,11 @@ import { SITE_URL } from '@/lib/pageUrls';
  * them from here, so a logo changed here changes everywhere it is used. Apps and
  * Cloudflare keep a picture by its address, so a new drawing gets a new file name.
  * On a page itself the logo is drawn by components/BrandLogo.tsx.
+ * public/media/brand/README.txt says what each file is for: update it with any change here.
  */
 export const BRAND_MEDIA = {
   /** The logo on a soft linen swatch, see-through around its zigzag edge. */
-  swatch: { path: '/media/brand/demfirat-swatch-linen.png', width: 630, height: 630 },
+  swatch: { path: '/media/brand/demfirat-swatch-linen.png', width: 2000, height: 2000 },
   /** The same swatch on ivory, for a shared link. */
   sharedLink: { path: '/media/brand/demfirat-link-linen.jpg', width: 1200, height: 630 },
   /** The double D on linen, for Google. */

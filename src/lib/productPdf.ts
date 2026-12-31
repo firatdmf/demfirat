@@ -112,7 +112,7 @@ function layOut([main, ...side]: Photo[], top: number): Box[] {
 export async function buildProductPdf(data: any, variant: any, imageId: string | null, locale: string): Promise<Buffer> {
     const [doc, swatch, images] = await Promise.all([
         startPdf(),
-        loadLogo(BRAND_MEDIA.swatch, BRAND_MEDIA.swatch.width),
+        loadLogo(BRAND_MEDIA.swatch, 900),
         Promise.all(choosePhotos(data, variant, imageId).map(loadImageAsBase64)),
     ]);
     const photos: Photo[] = images.filter((image): image is string => !!image).map((image) => {
