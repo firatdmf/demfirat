@@ -87,6 +87,10 @@ function Header({ menuTArray, menuGroups }: HeaderProps) {
   }, []);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // These menus open on hover; a click on an item closes them until the pointer comes back.
+  const [megaMenuDismissed, setMegaMenuDismissed] = useState(false);
+  const [userMenuDismissed, setUserMenuDismissed] = useState(false);
+  const [currencyMenuDismissed, setCurrencyMenuDismissed] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<Product[]>([]);
@@ -269,7 +273,13 @@ function Header({ menuTArray, menuGroups }: HeaderProps) {
                 </Link> */}
 
                 {/* PERDELER Dropdown */}
-                <div className={classes.navDropdown}>
+                <div
+                  className={`${classes.navDropdown} ${megaMenuDismissed ? classes.dismissed : ''}`}
+                  onMouseEnter={() => setMegaMenuDismissed(false)}
+                  onClick={(e) => {
+                    if ((e.target as HTMLElement).closest('a')) setMegaMenuDismissed(true);
+                  }}
+                >
                   <Link href={`/${locale}/product/curtain`} className={classes.navLink}>
                     {locale === 'tr' ? 'Perdeler' : locale === 'ru' ? 'Шторы' : locale === 'pl' ? 'Zasłony' : 'Curtains'}
                     <svg className={classes.dropdownArrow} width="10" height="6" viewBox="0 0 10 6" fill="currentColor">
@@ -321,11 +331,19 @@ function Header({ menuTArray, menuGroups }: HeaderProps) {
                 </Link>
 
                 {hasMounted && session?.user ? (
-                  <div className={classes.userDropdown}>
+                  <div
+                    className={`${classes.userDropdown} ${userMenuDismissed ? classes.dismissed : ''}`}
+                    onMouseEnter={() => setUserMenuDismissed(false)}
+                  >
                     <button className={classes.iconButton} title="Account">
                       <FiUser />
                     </button>
-                    <div className={classes.userDropdownMenu}>
+                    <div
+                      className={classes.userDropdownMenu}
+                      onClick={(e) => {
+                        if ((e.target as HTMLElement).closest('a, button')) setUserMenuDismissed(true);
+                      }}
+                    >
                       <Link href={`/${locale}/account/profile`} className={classes.userDropdownItem}>
                         {locale === 'tr' ? 'Profilim' : locale === 'ru' ? 'Мой профиль' : locale === 'pl' ? 'Mój profil' : 'My Profile'}
                       </Link>
@@ -350,28 +368,33 @@ function Header({ menuTArray, menuGroups }: HeaderProps) {
                   )}
                 </Link>
 
-                {/* Currency Selector */}
-                <div className={classes.currencySelector}>
-                  <button className={classes.currencyBtn} title="Select currency">
-                    <span className={classes.currencySymbol}>{hasMounted ? symbol : '₺'}</span>
-                    <span className={classes.currencyCode}>{hasMounted ? currency : 'TRY'}</span>
-                    <svg className={classes.currencyArrow} width="9" height="5" viewBox="0 0 9 5" fill="currentColor">
-                      <path d="M1 1l3.5 3L8 1" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-                    </svg>
-                  </button>
-                  <div className={classes.currencyDropdown}>
-                    {[{ code: 'TRY', sym: '₺' }, { code: 'USD', sym: '$' }, { code: 'EUR', sym: '€' }].map(c => (
-                      <button
-                        key={c.code}
-                        className={`${classes.currencyOption} ${hasMounted ? (currency === c.code ? classes.currencyOptionActive : '') : (c.code === 'TRY' ? classes.currencyOptionActive : '')}`}
-                        onClick={() => setCurrency(c.code)}
-                      >
-                        <span className={classes.currencyOptionSym}>{c.sym}</span>
-                        <span className={classes.currencyOptionCode}>{c.code}</span>
-                      </button>
-                    ))}
+                {/* Currency selector: prices are only shown to signed-in customers */}
+                {hasMounted && session?.user && (
+                  <div
+                    className={`${classes.currencySelector} ${currencyMenuDismissed ? classes.dismissed : ''}`}
+                    onMouseEnter={() => setCurrencyMenuDismissed(false)}
+                  >
+                    <button className={classes.currencyBtn} title="Select currency">
+                      <span className={classes.currencySymbol}>{symbol}</span>
+                      <span className={classes.currencyCode}>{currency}</span>
+                      <svg className={classes.currencyArrow} width="9" height="5" viewBox="0 0 9 5" fill="currentColor">
+                        <path d="M1 1l3.5 3L8 1" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+                      </svg>
+                    </button>
+                    <div className={classes.currencyDropdown}>
+                      {[{ code: 'TRY', sym: '₺' }, { code: 'USD', sym: '$' }, { code: 'EUR', sym: '€' }].map(c => (
+                        <button
+                          key={c.code}
+                          className={`${classes.currencyOption} ${currency === c.code ? classes.currencyOptionActive : ''}`}
+                          onClick={() => { setCurrency(c.code); setCurrencyMenuDismissed(true); }}
+                        >
+                          <span className={classes.currencyOptionSym}>{c.sym}</span>
+                          <span className={classes.currencyOptionCode}>{c.code}</span>
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <div className={classes.localeSwitcherDesktop}>
                   <LocaleSwitcher />
@@ -486,22 +509,24 @@ function Header({ menuTArray, menuGroups }: HeaderProps) {
             </Link>
 
             {/* Currency selector - mobile */}
-            <div className={classes.mobileCurrency}>
-              <span className={classes.mobileCurrencyLabel}>
-                {locale === 'tr' ? 'Para Birimi' : locale === 'ru' ? 'Валюта' : locale === 'pl' ? 'Waluta' : 'Currency'}
-              </span>
-              <div className={classes.mobileCurrencyChips}>
-                {[{ code: 'TRY', sym: '₺' }, { code: 'USD', sym: '$' }, { code: 'EUR', sym: '€' }].map(c => (
-                  <button
-                    key={c.code}
-                    className={`${classes.mobileCurrencyChip} ${currency === c.code ? classes.mobileCurrencyChipActive : ''}`}
-                    onClick={() => { setCurrency(c.code); setMobileMenuOpen(false); }}
-                  >
-                    {c.sym} {c.code}
-                  </button>
-                ))}
+            {session?.user && (
+              <div className={classes.mobileCurrency}>
+                <span className={classes.mobileCurrencyLabel}>
+                  {locale === 'tr' ? 'Para Birimi' : locale === 'ru' ? 'Валюта' : locale === 'pl' ? 'Waluta' : 'Currency'}
+                </span>
+                <div className={classes.mobileCurrencyChips}>
+                  {[{ code: 'TRY', sym: '₺' }, { code: 'USD', sym: '$' }, { code: 'EUR', sym: '€' }].map(c => (
+                    <button
+                      key={c.code}
+                      className={`${classes.mobileCurrencyChip} ${currency === c.code ? classes.mobileCurrencyChipActive : ''}`}
+                      onClick={() => { setCurrency(c.code); setMobileMenuOpen(false); }}
+                    >
+                      {c.sym} {c.code}
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             <div className={classes.mobileLocale} style={{ paddingBottom: 0 }}>
               <LocaleSwitcher />

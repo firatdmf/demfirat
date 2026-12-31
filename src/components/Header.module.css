@@ -177,7 +177,7 @@
   transition: transform 0.3s ease;
 }
 
-.navDropdown:hover .dropdownArrow {
+.navDropdown:not(.dismissed):hover .dropdownArrow {
   transform: rotate(180deg);
 }
 
@@ -196,7 +196,7 @@
   z-index: 1000;
 }
 
-.navDropdown:hover .megaMenu {
+.navDropdown:not(.dismissed):hover .megaMenu {
   opacity: 1;
   visibility: visible;
 }
@@ -391,7 +391,7 @@
   z-index: 1001;
 }
 
-.userDropdown:hover .userDropdownMenu {
+.userDropdown:not(.dismissed):hover .userDropdownMenu {
   opacity: 1;
   visibility: visible;
 }
@@ -808,7 +808,7 @@
   transition: transform 0.25s ease;
 }
 
-.currencySelector:hover .currencyArrow {
+.currencySelector:not(.dismissed):hover .currencyArrow {
   transform: rotate(180deg);
 }
 
@@ -828,7 +828,7 @@
   z-index: 1002;
 }
 
-.currencySelector:hover .currencyDropdown {
+.currencySelector:not(.dismissed):hover .currencyDropdown {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
