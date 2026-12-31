@@ -134,7 +134,7 @@ export default function SimilarProducts({ fabricType, currentProductSku, locale 
                         return (
                             <Link
                                 key={product.sku}
-                                href={`/${locale}/product/fabric/${product.sku}/curtain#ProductDetailCard`}
+                                href={`/${locale}/product/fabric/${product.sku}#ProductDetailCard`}
                                 className={classes.productCard}
                             >
                                 <div className={classes.imageWrapper}>

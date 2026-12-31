@@ -11,8 +11,8 @@ export default function robots(): MetadataRoute.Robots {
                 '/api/',
                 '/tr/api/',
                 '/en/api/',
-                // Filtered / faceted URLs — keep the canonical /curtain pages
-                // (path-based) indexable, but block the query-param variants
+                // Filtered / faceted URLs — keep the product and listing pages
+                // indexable, but block the query-param variants
                 // so Google doesn't index every filter permutation as duplicates.
                 '/*?fabric_type=*',
                 '/*?color=*',

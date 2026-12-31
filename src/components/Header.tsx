@@ -212,11 +212,7 @@ function Header({ menuTArray, menuGroups }: HeaderProps) {
 
   const handleProductClick = (product: Product) => {
     const productIdentifier = product.sku || product.id;
-    if (product.product_category === 'ready-made_curtain') {
-      router.push(`/${locale}/product/ready-made_curtain/${productIdentifier}`);
-    } else {
-      router.push(`/${locale}/product/fabric/${productIdentifier}/curtain#ProductDetailCard`);
-    }
+    router.push(`/${locale}/product/${product.product_category || 'fabric'}/${productIdentifier}#ProductDetailCard`);
     closeSearch();
   };
 

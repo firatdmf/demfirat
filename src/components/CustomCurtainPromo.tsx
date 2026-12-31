@@ -305,7 +305,7 @@ export default function CustomCurtainPromo({ locale }: CustomCurtainPromoProps) 
                             shown.map((product) => (
                                 <Link
                                     key={product.id}
-                                    href={`/${locale}/product/fabric/${product.sku}/curtain#ProductDetailCard`}
+                                    href={`/${locale}/product/fabric/${product.sku}?intent=custom_curtain#ProductDetailCard`}
                                     className={classes.productCard}
                                 >
                                     <div className={classes.imageWrapper}>

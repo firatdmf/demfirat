@@ -207,7 +207,6 @@ export async function GET() {
 
         for (const product of allProducts) {
             const category = (product as any)._category || 'fabric';
-            const isFabric = category === 'fabric';
             const variants = variantsByProduct.get(product.id) || [];
             const trTitle = getTurkishTitle(product);
             const trDescription = getTurkishDescription(product.description)
@@ -228,9 +227,9 @@ export async function GET() {
                 // ID matches pixel content_id (raw SKU)
                 xml += buildItem({
                     id: String(product.sku),
-                    title: isFabric ? `${trTitle} - Özel Perde` : trTitle,
+                    title: trTitle,
                     description: trDescription || trTitle,
-                    link: isFabric ? `${baseLink}/curtain` : baseLink,
+                    link: baseLink,
                     imageLink,
                     price,
                     availability: 'in stock',
@@ -262,9 +261,9 @@ export async function GET() {
                     xml += buildItem({
                         id: itemId,
                         groupId: String(product.sku),
-                        title: isFabric ? `${variantTitle} - Özel Perde` : variantTitle,
+                        title: variantTitle,
                         description: trDescription || variantTitle,
-                        link: isFabric ? `${baseLink}/curtain${queryString}` : `${baseLink}${queryString}`,
+                        link: `${baseLink}${queryString}`,
                         imageLink,
                         price,
                         availability,

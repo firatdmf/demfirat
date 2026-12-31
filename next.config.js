@@ -150,6 +150,18 @@ const nextConfig = {
         destination: '/product/bedding/:path*',
         permanent: true,
       },
+      // Fabrics had a second page at /curtain for the made-to-measure
+      // wizard. It is gone; the query (?variant=…) is carried over.
+      {
+        source: '/:locale(en|tr|ru)/product/:category/:sku/curtain',
+        destination: '/:locale/product/:category/:sku',
+        permanent: true,
+      },
+      {
+        source: '/product/:category/:sku/curtain',
+        destination: '/product/:category/:sku',
+        permanent: true,
+      },
       // One product per embroidery design (ERP catalog cleanup C139,
       // 2026-11-20): the crystal (T) and pearl (İ) versions became variants
       // of the plain design code. Kept 2026-11-21, so permanent (308).

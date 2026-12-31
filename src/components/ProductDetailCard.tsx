@@ -237,7 +237,6 @@ function ProductDetailCardView({
   ]);
 
   // Determine context from category and intent param.
-  // The /curtain route forces intent=custom_curtain server-side, so this is always reliable.
   const isFabricProduct = product_category?.toLowerCase().includes('fabric') || product_category?.toLowerCase().includes('kumaş');
   const isReadyMadeCurtain = product_category?.toLowerCase().includes('ready-made') || product_category?.toLowerCase().includes('curtain') && !isFabricProduct;
   // Ordered in whole units (meters, pieces), from the minimum the ERP sets on
@@ -245,8 +244,8 @@ function ProductDetailCardView({
   // it, or none, still goes through as a production order (see handleAddToCart).
   const minimumOrder = Math.max(1, Math.ceil(product.minimum_order_quantity ?? 1));
   // Gated by CUSTOM_CURTAIN_ENABLED (currently off for the B2B pivot) so this
-  // stays false even if a stray/bookmarked ?intent=custom_curtain URL or the
-  // /curtain route (which always injects that param) is visited directly.
+  // stays false even if a stray/bookmarked ?intent=custom_curtain URL is
+  // visited directly.
   const isCustomCurtainIntent = CUSTOM_CURTAIN_ENABLED && searchParams?.intent === 'custom_curtain';
   const hasStandardCartOptions = !isCustomCurtainIntent;
   const [showWizard, setShowWizard] = useState(false);

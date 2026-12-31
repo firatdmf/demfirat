@@ -337,20 +337,21 @@ function ProductCard({ product, locale = 'en', variant_price, allVariantPrices, 
   let product_category_name = actualCategory;
   const isReadyMadeCurtain = pathname.includes('ready-made_curtain') || productOwnCategory === 'ready-made_curtain';
   const isFabricProduct = productOwnCategory === 'fabric' || pathname.includes('/product/fabric');
-  // Custom (made-to-measure) curtain flow is off for the B2B pivot — fabric
-  // cards link straight to the standard product page instead of /curtain.
+  // Custom (made-to-measure) curtain flow is off for the B2B pivot.
   const isCustomCurtain = CUSTOM_CURTAIN_ENABLED && (intent === 'custom_curtain' || isFabricProduct);
   const isBedCategory = pathname.includes('/product/bedding') || productOwnCategory === 'bedding';
   const isPerPiece = isReadyMadeCurtain || isBedCategory;
 
   const isEmbroidery = actualCategory === 'embroidery' || pathname.includes('/product/fabrics/embroidery') || productOwnCategory === 'embroidery';
 
+  const productParams = new URLSearchParams();
+  if (selectedVariantId) productParams.set('variant', String(selectedVariantId));
+  if (isCustomCurtain) productParams.set('intent', 'custom_curtain');
+  const productQuery = productParams.toString() && `?${productParams}`;
+
   const productHref = isEmbroidery
     ? `/${locale}/product/fabrics/embroidery/${product.sku}#ProductDetailCardPage`
-    : (isCustomCurtain
-        ? `/${locale}/product/${actualCategory}/${product.sku}/curtain${selectedVariantId ? `?variant=${selectedVariantId}#ProductDetailCard` : '#ProductDetailCard'}`
-        : `/${locale}/product/${actualCategory}/${product.sku}${selectedVariantId ? `?variant=${selectedVariantId}#ProductDetailCard` : '#ProductDetailCard'}`
-      );
+    : `/${locale}/product/${actualCategory}/${product.sku}${productQuery}#ProductDetailCard`;
 
   // Format price with currency (using global context)
   // Prefers backend pre-converted prices dict when available.
