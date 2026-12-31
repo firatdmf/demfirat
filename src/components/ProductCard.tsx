@@ -393,12 +393,6 @@ function ProductCard({ product, locale = 'en', variant_price, allVariantPrices, 
     e.preventDefault();
     e.stopPropagation();
 
-    if (!session?.user?.email) {
-      // Redirect to login if not authenticated
-      window.location.href = `/${locale}/login`;
-      return;
-    }
-
     if (favoriteLoading) return;
 
     setFavoriteLoading(true);
