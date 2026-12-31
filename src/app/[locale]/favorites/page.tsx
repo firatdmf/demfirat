@@ -2,7 +2,6 @@
 
 import { useSession } from 'next-auth/react';
 import { useFromPrices } from '@/lib/prices';
-import { useRouter } from 'next/navigation';
 import { useLocale } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { FaHeart, FaTimes } from 'react-icons/fa';
@@ -20,8 +19,7 @@ interface FavoriteItem {
 }
 
 export default function FavoritesPage() {
-  const { data: session, status } = useSession();
-  const router = useRouter();
+  const { status } = useSession();
   const locale = useLocale();
   const { favorites: favoritesSet, toggleFavorite } = useFavorites();
   const { convertPrice } = useCurrency();
@@ -45,12 +43,6 @@ export default function FavoritesPage() {
     const lang = locale === 'tr' ? 'tr' : locale === 'ru' ? 'ru' : locale === 'pl' ? 'pl' : 'en';
     return translations[key]?.[lang] || key;
   };
-
-  useEffect(() => {
-    if (status === 'unauthenticated') {
-      router.push(`/${locale}/login`);
-    }
-  }, [status, router, locale]);
 
   useEffect(() => {
     const loadProducts = async () => {

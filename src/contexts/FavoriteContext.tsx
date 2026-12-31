@@ -1,8 +1,9 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 import { useSession } from 'next-auth/react';
 import { erpFetch } from '@/lib/erpFetch';
+import { moveStorageKey } from '@/lib/moveStorageKey';
 
 interface FavoriteContextType {
   favorites: Set<string>;
@@ -14,38 +15,36 @@ interface FavoriteContextType {
 
 const FavoriteContext = createContext<FavoriteContextType | undefined>(undefined);
 
-const GUEST_FAVORITES_KEY = 'karven_guest_favorites';
+// Favorites of a visitor who is not signed in. Only their own taps are written
+// here, never an account's list: whoever signs in next is given what is here.
+const GUEST_FAVORITES_KEY = 'guest_favorites';
+
+function readGuestFavorites(): Set<string> {
+  try {
+    const saved = JSON.parse(localStorage.getItem(GUEST_FAVORITES_KEY) || '[]');
+    return new Set(Array.isArray(saved) ? saved : []);
+  } catch {
+    return new Set();
+  }
+}
 
 export function FavoriteProvider({ children }: { children: ReactNode }) {
-  const { data: session, status } = useSession();
+  const { data: session } = useSession();
+  const email = session?.user?.email;
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [isLoading, setIsLoading] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  // Whose list is on screen now, so an answer that arrives late for an
+  // account that has since signed out is dropped.
+  const currentEmail = useRef(email);
 
-  const isGuest = status === 'unauthenticated' || (status !== 'loading' && !session);
-
-  // Load guest favorites from localStorage on mount
+  // Start from the visitor's own list, then the account's when signed in.
+  // Runs again when the session ends or changes, so no account's list stays.
   useEffect(() => {
-    if (typeof window !== 'undefined' && !loaded) {
-      try {
-        const saved = localStorage.getItem(GUEST_FAVORITES_KEY);
-        if (saved) {
-          const arr = JSON.parse(saved);
-          if (Array.isArray(arr)) setFavorites(new Set(arr));
-        }
-      } catch { /* ignore */ }
-      setLoaded(true);
-    }
-  }, [loaded]);
-
-  // Load from backend when authenticated; merge guest favorites
-  useEffect(() => {
-    if (!loaded) return;
-    if (session?.user?.email) {
-      loadAndMergeFavorites();
-    }
-    // When logged out, keep whatever is in state (guest favorites from localStorage)
-  }, [session?.user?.email, loaded]);
+    currentEmail.current = email;
+    moveStorageKey('karven_guest_favorites', GUEST_FAVORITES_KEY);
+    setFavorites(readGuestFavorites());
+    if (email) loadAndMergeFavorites();
+  }, [email]);
 
   const loadAndMergeFavorites = async () => {
     if (!session?.user?.email) return;
@@ -58,11 +57,12 @@ export function FavoriteProvider({ children }: { children: ReactNode }) {
 
       if (response.ok) {
         const data = await response.json();
+        if (currentEmail.current !== email) return;
         const backendSkus = new Set<string>((data.favorites || []).map((fav: any) => fav.product_sku));
 
         // Merge guest favorites into backend
         const guestOnly: string[] = [];
-        favorites.forEach(sku => {
+        readGuestFavorites().forEach(sku => {
           if (!backendSkus.has(sku)) guestOnly.push(sku);
         });
 
@@ -81,30 +81,18 @@ export function FavoriteProvider({ children }: { children: ReactNode }) {
           } catch { /* ignore */ }
         }
 
-        setFavorites(backendSkus);
         // Clear guest storage after merge
-        if (typeof window !== 'undefined') {
-          localStorage.removeItem(GUEST_FAVORITES_KEY);
-        }
+        localStorage.removeItem(GUEST_FAVORITES_KEY);
+        if (currentEmail.current === email) setFavorites(backendSkus);
       }
     } catch (error) {
       console.error('[FAVORITES] Error loading:', error);
     }
   };
 
-  // Save guest favorites to localStorage
-  useEffect(() => {
-    if (!loaded || !isGuest) return;
-    if (typeof window !== 'undefined') {
-      try {
-        localStorage.setItem(GUEST_FAVORITES_KEY, JSON.stringify(Array.from(favorites)));
-      } catch { /* quota */ }
-    }
-  }, [favorites, isGuest, loaded]);
-
   const toggleFavorite = async (sku: string) => {
     // Optimistic update
-    const newFavorites = new Set(favorites);
+    const newFavorites = email ? new Set(favorites) : readGuestFavorites();
     if (newFavorites.has(sku)) {
       newFavorites.delete(sku);
     } else {
@@ -112,8 +100,11 @@ export function FavoriteProvider({ children }: { children: ReactNode }) {
     }
     setFavorites(newFavorites);
 
-    // Guest: only localStorage (useEffect handles it)
+    // Guest: only localStorage
     if (!session?.user?.email) {
+      try {
+        localStorage.setItem(GUEST_FAVORITES_KEY, JSON.stringify(Array.from(newFavorites)));
+      } catch { /* quota */ }
       return;
     }
 
@@ -130,11 +121,11 @@ export function FavoriteProvider({ children }: { children: ReactNode }) {
       );
 
       if (!response.ok) {
-        setFavorites(favorites);
+        if (currentEmail.current === email) setFavorites(favorites);
       }
     } catch (error) {
       console.error('[FAVORITES] Error toggling:', error);
-      setFavorites(favorites);
+      if (currentEmail.current === email) setFavorites(favorites);
     }
   };
 

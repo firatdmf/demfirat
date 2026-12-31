@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 import { useSession } from 'next-auth/react';
 import { erpFetch } from '@/lib/erpFetch';
+import { moveStorageKey } from '@/lib/moveStorageKey';
 
 // Guest cart item interface
 interface GuestCartItem {
@@ -48,7 +49,7 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const GUEST_CART_KEY = 'karven_guest_cart';
+const GUEST_CART_KEY = 'guest_cart';
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const { data: session, status } = useSession();
@@ -64,6 +65,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // Load guest cart from localStorage on mount
   useEffect(() => {
     if (typeof window !== 'undefined') {
+      moveStorageKey('karven_guest_cart', GUEST_CART_KEY);
       const savedCart = localStorage.getItem(GUEST_CART_KEY);
       if (savedCart) {
         try {
