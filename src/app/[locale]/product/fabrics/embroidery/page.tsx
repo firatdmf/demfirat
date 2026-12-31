@@ -2,7 +2,7 @@ import EmbroideryClient from './EmbroideryClient';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Embroidery Fabrics - Karven Tekstil',
+  title: 'Embroidery Fabrics | DEMFIRAT',
   description: 'Embroidered sheer curtain fabrics collection',
 };
 
