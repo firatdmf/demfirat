@@ -22,7 +22,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: transparent;
+  /* Soft shade behind the words, for when a bright window passes there */
+  background: radial-gradient(ellipse max(48%, 340px) 62% at 50% 36%, rgba(24, 16, 8, 0.58), rgba(24, 16, 8, 0.4) 50%, transparent);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -68,10 +69,10 @@
   font-weight: 500;
   letter-spacing: 0.35em;
   text-transform: uppercase;
-  color: var(--primary-beige);
+  color: var(--white);
   margin-bottom: 1.25rem;
   animation: fadeInDown 1s ease-out 0.3s both;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65), 0 2px 12px rgba(0, 0, 0, 0.6);
 }
 
 .heroTitle {
@@ -160,13 +161,8 @@
   z-index: 1;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
-}
-
-.ctaIcon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
 }
 
 /* ── Secondary CTA ── */
@@ -217,16 +213,17 @@
 }
 
 /* Sized and placed in parts of the video's width, which fills the banner, so it
-   stays on the patch at every screen size: 92.7% across, 19.8% of the width
-   below the middle. It never runs into the scallops at the bottom. */
+   stays on the patch at every screen size: 88.2% across, 19.8% of the width
+   below the middle. It is wider than the patch so that its words clear the
+   WhatsApp button in the corner. It never runs into the scallops at the bottom. */
 .label {
   --label-h: 10vw;
   position: absolute;
-  left: 92.7%;
+  left: 88.2%;
   top: min(50% + 19.8vw, 100% - var(--label-h) / 2 - 0.9vw);
   transform: translate(-50%, -50%);
   z-index: 2;
-  width: 12vw;
+  width: 18vw;
   height: var(--label-h);
   margin: 0;
   display: flex;

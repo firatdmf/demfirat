@@ -261,27 +261,28 @@ export default async function Home(props: PageProps<'/[locale]'>) {
         <div>
           <HeroVideo
             videoSrc="/media/hero/hero-no-people-60fps.mp4"
-            subtitle={locale === 'tr' ? 'Kumaş · Perde · Yatak Tekstili' :
-              locale === 'ru' ? 'Ткани · Шторы · Постельный текстиль' :
-                'Fabrics · Curtains · Bedding'}
+            subtitle={locale === 'tr' ? 'Fabrikadan Kumaş, Perde ve Yatak Tekstili' :
+              locale === 'ru' ? 'Ткани, шторы и постельный текстиль с фабрики' :
+                locale === 'pl' ? 'Tkaniny, zasłony i pościel prosto z fabryki' :
+                  'Mill-Direct Fabrics, Curtains & Bedding'}
             title={locale === 'tr' ? 'Her Evde Bir Dokunuş' :
               locale === 'ru' ? 'Уют, сотканный для дома' :
                 'Woven Into Every Home'}
             locale={locale}
             showCatalogButton={false}
             primaryCta={{
-              text: locale === 'tr' ? 'Perdeleri Keşfet' :
-                locale === 'ru' ? 'Смотреть шторы' :
-                  locale === 'pl' ? 'Zobacz zasłony' :
-                    'Shop Curtains',
-              link: `/${locale}/product/ready-made_curtain`
+              text: locale === 'tr' ? 'Ürünleri Keşfedin' :
+                locale === 'ru' ? 'Смотреть продукцию' :
+                  locale === 'pl' ? 'Zobacz produkty' :
+                    'Explore Our Products',
+              link: `/${locale}/product`
             }}
             secondaryCta={{
-              text: locale === 'tr' ? 'Kumaş Kataloğu' :
-                locale === 'ru' ? 'Каталог тканей' :
-                  locale === 'pl' ? 'Katalog tkanin' :
-                    'Fabric Catalog',
-              link: `/${locale}/product/fabric`
+              text: locale === 'tr' ? 'Toptan Hesap Açın' :
+                locale === 'ru' ? 'Стать оптовым клиентом' :
+                  locale === 'pl' ? 'Otwórz konto hurtowe' :
+                    'Open a Wholesale Account',
+              link: `/${locale}/register`
             }}
           />
         </div>
