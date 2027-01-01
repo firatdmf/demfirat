@@ -466,6 +466,20 @@
         "question": "Ödemeyi nasıl yapıyorum?",
         "answer": "Sitede ödeme alınmaz; siparişinizden sonra ekibimiz ayrıntıları teyit etmek için sizinle iletişime geçer. Kumaş siparişlerinde ödeme proforma fatura ile peşin, onaylı krediniz varsa 30 gün vadelidir. Üretim, %50 kapora alındıktan sonra başlar. Kalan tutar sevkiyattan 10 gün önce ödenir; gecikirse sevkiyat, ödeme bize ulaşana kadar ertelenir."
       }
+    ],
+    "orderItems": [
+      {
+        "question": "Sipariş durumumu nasıl öğrenebilirim?",
+        "answer": "Giriş yapıp hesabınızdaki Siparişlerim bölümünü açın ya da sipariş takip sayfasına sipariş numaranızı girin. Numara, onay e-postanızda yazar."
+      },
+      {
+        "question": "Geçmiş siparişlerimi nasıl görürüm?",
+        "answer": "Giriş yapıp hesabınızdaki Siparişlerim bölümünü açın. Tüm siparişleriniz orada listelenir."
+      },
+      {
+        "question": "Teslimat adresimi değiştirebilir miyim?",
+        "answer": "Evet, sipariş henüz yola çıkmadıysa. Bize ulaşın, adresi güncelleyelim."
+      }
     ]
   }
 }

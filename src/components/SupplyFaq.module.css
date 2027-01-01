@@ -1,7 +1,7 @@
 .faq {
-  max-width: 800px;
+  max-width: 864px;
   margin: 0 auto;
-  padding: 0 2rem 5rem;
+  padding: 0 2rem 4rem;
   font-family: var(--font-body, 'Montserrat', sans-serif);
   color: var(--text-dark);
 }
@@ -16,44 +16,61 @@
   margin: 0 0 1.5rem;
 }
 
-.item {
-  border-bottom: 1px solid color-mix(in srgb, var(--brand-dark) 18%, transparent);
+.list {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.item + .item {
+  border-top: 1px solid var(--gray-100);
 }
 
 .question {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 1rem;
-  padding: 1.1rem 0;
+  padding: 1rem 1.5rem;
   font-weight: 500;
   line-height: 1.4;
   cursor: pointer;
   list-style: none;
+  transition: background 0.2s ease;
 }
 
 .question::-webkit-details-marker {
   display: none;
 }
 
-.question::after {
-  content: '+';
-  flex: none;
-  font-size: 1.4rem;
-  font-weight: 300;
-  line-height: 1;
-  color: var(--brand-dark);
+.question:hover {
+  background: var(--ivory);
 }
 
-.item[open] .question::after {
-  content: '−';
+/* Inside the box, which would clip an outer ring. */
+.question:focus-visible {
+  outline: 2px solid var(--brand-dark);
+  outline-offset: -2px;
+}
+
+.arrow {
+  flex: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  transition: transform 0.2s ease;
+}
+
+.item[open] .arrow {
+  transform: rotate(180deg);
 }
 
 .answer {
   margin: 0;
-  padding: 0 2rem 1.25rem 0;
+  padding: 0 3.5rem 1.25rem 1.5rem;
   font-size: 0.95rem;
   line-height: 1.7;
+  color: var(--text-muted);
 }
 
 .more {
@@ -70,10 +87,20 @@
 
 @media (max-width: 768px) {
   .faq {
-    padding: 0 1rem 4rem;
+    padding: 0 1rem 3rem;
   }
 
   .title {
     font-size: 1.8rem;
+  }
+
+  .question {
+    padding: 0.9rem 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  .answer {
+    padding: 0 1.1rem 1rem;
+    font-size: 0.9rem;
   }
 }

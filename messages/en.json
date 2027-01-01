@@ -464,6 +464,20 @@
         "question": "How do I pay?",
         "answer": "No payment is taken on the website: after you order, our team contacts you to confirm the details. Fabric orders are prepaid against a proforma invoice, or Net 30 days if you have approved credit with us. Production starts once we receive a 50% deposit. The balance is due 10 days before shipment; if it arrives later, the ship date moves until we receive it."
       }
+    ],
+    "orderItems": [
+      {
+        "question": "How can I check my order status?",
+        "answer": "Log in and open Orders in your account, or enter your order number on the order tracking page. The number is in your confirmation email."
+      },
+      {
+        "question": "How can I see my past orders?",
+        "answer": "Log in and open Orders in your account. All your orders are listed there."
+      },
+      {
+        "question": "Can I change my delivery address?",
+        "answer": "Yes, as long as the order hasn't shipped. Contact us and we'll update it."
+      }
     ]
   }
 }

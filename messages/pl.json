@@ -402,6 +402,20 @@
         "question": "Jak zapłacić?",
         "answer": "Na stronie nie pobieramy płatności: po złożeniu zamówienia nasz zespół skontaktuje się z Tobą, aby potwierdzić szczegóły. Tkaniny opłaca się z góry na podstawie faktury proforma lub w terminie 30 dni, jeśli masz przyznany kredyt kupiecki. Produkcja rusza po otrzymaniu zaliczki 50%. Resztę należy zapłacić 10 dni przed wysyłką; jeśli wpłata się opóźni, wysyłka zostanie przesunięta do czasu jej otrzymania."
       }
+    ],
+    "orderItems": [
+      {
+        "question": "Jak sprawdzić status zamówienia?",
+        "answer": "Zaloguj się i otwórz Zamówienia na swoim koncie albo wpisz numer zamówienia na stronie śledzenia. Numer jest w e-mailu z potwierdzeniem."
+      },
+      {
+        "question": "Jak zobaczyć wcześniejsze zamówienia?",
+        "answer": "Zaloguj się i otwórz Zamówienia na swoim koncie. Znajdziesz tam wszystkie zamówienia."
+      },
+      {
+        "question": "Czy mogę zmienić adres dostawy?",
+        "answer": "Tak, dopóki zamówienie nie zostało wysłane. Skontaktuj się z nami, a zmienimy adres."
+      }
     ]
   }
 }
