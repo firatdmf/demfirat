@@ -240,6 +240,14 @@
       "noCarrierText": "If you don't already work with a carrier in Istanbul, our team is glad to recommend one based on our experience with international buyers.",
       "disclaimer": "Please note that any such recommendation is offered purely as a courtesy. DEMFIRAT is not a party to the agreement between you and the carrier, and accepts no liability or responsibility for that carrier's pricing, service quality, or performance — whether recommended by us or chosen independently. In line with FCA terms, risk and responsibility for the goods transfer to the buyer once they are handed over to the carrier at the agreed location in Istanbul."
     },
+    "payment": {
+      "title": "Payment",
+      "items": [
+        "Fabric orders are prepaid against a proforma invoice, or paid within 30 days (Net 30) if you have approved credit with us.",
+        "Production starts once we receive a 50% deposit.",
+        "The balance is due 10 days before shipment. If it arrives later, the ship date moves until we receive it."
+      ]
+    },
     "cancellations": {
       "title": "Cancellations",
       "text": "Orders can't be cancelled once we have accepted them."

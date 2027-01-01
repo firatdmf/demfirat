@@ -80,6 +80,15 @@ export default function IadeSartlari({ embedded = false, mode = 'all' }: IadeSar
             {mode === 'all' && (
                 <>
                     <section className={classes.section}>
+                        <h2>{t('payment.title')}</h2>
+                        <ul>
+                            {getList('payment.items').map((item) => (
+                                <li key={item}>{item}</li>
+                            ))}
+                        </ul>
+                    </section>
+
+                    <section className={classes.section}>
                         <h2>{t('cancellations.title')}</h2>
                         <p>{t('cancellations.text')}</p>
                     </section>

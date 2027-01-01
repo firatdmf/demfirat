@@ -240,6 +240,14 @@
       "noCarrierText": "İstanbul'da henüz çalıştığınız bir nakliye firması yoksa, ekibimiz uluslararası alıcılarla olan deneyimimize dayanarak size bir öneri sunmaktan memnuniyet duyar.",
       "disclaimer": "Bu öneri yalnızca bir kolaylık olarak sunulmaktadır. DEMFIRAT, sizinle nakliyeci arasındaki anlaşmanın tarafı değildir ve önerilen ya da bağımsız olarak seçtiğiniz nakliye firmasının fiyatlandırması, hizmet kalitesi veya performansı konusunda herhangi bir sorumluluk ya da mesuliyet kabul etmez. FCA koşulları gereği, ürünler İstanbul'da anlaşılan noktada nakliyeciye teslim edildiği andan itibaren risk ve sorumluluk alıcıya geçer."
     },
+    "payment": {
+      "title": "Ödeme",
+      "items": [
+        "Kumaş siparişlerinde ödeme proforma fatura ile peşin, onaylı krediniz varsa 30 gün vadelidir.",
+        "Üretim, %50 kapora alındıktan sonra başlar.",
+        "Kalan tutar sevkiyattan 10 gün önce ödenir. Gecikirse sevkiyat, ödeme bize ulaşana kadar ertelenir."
+      ]
+    },
     "cancellations": {
       "title": "İptal",
       "text": "Kabul ettiğimiz siparişler iptal edilemez."

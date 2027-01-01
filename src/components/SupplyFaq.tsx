@@ -8,7 +8,7 @@ type Item = { question: string; answer: string };
 /** How we supply trade buyers: the site's one FAQ. The products page shows
  *  the buying questions; the help page (fullPage) adds the ones about an order
  *  already placed. The words are in messages/*.json (SupplyFaq); keep them in
- *  step with the FCA terms there (ReturnPolicy.fca). */
+ *  step with the policy page's terms there (ReturnPolicy). */
 export default async function SupplyFaq({ locale, fullPage = false }: { locale: string; fullPage?: boolean }) {
   const t = await getTranslations({ locale, namespace: 'SupplyFaq' });
   const items = [...(t.raw('items') as Item[]), ...(fullPage ? (t.raw('orderItems') as Item[]) : [])];

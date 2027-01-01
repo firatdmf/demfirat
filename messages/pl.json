@@ -235,6 +235,14 @@
       "noCarrierText": "Jeśli nie współpracują Państwo jeszcze z przewoźnikiem w Stambule, nasz zespół chętnie poleci odpowiednią firmę na podstawie doświadczenia we współpracy z klientami międzynarodowymi.",
       "disclaimer": "Prosimy pamiętać, że taka rekomendacja ma charakter wyłącznie pomocniczy. DEMFIRAT nie jest stroną umowy między Państwem a przewoźnikiem i nie ponosi żadnej odpowiedzialności za ceny, jakość usług ani działania przewoźnika — niezależnie od tego, czy został on polecony przez nas, czy wybrany samodzielnie. Zgodnie z warunkami FCA ryzyko i odpowiedzialność za towar przechodzą na kupującego z chwilą przekazania go przewoźnikowi w uzgodnionym miejscu w Stambule."
     },
+    "payment": {
+      "title": "Płatność",
+      "items": [
+        "Tkaniny opłaca się z góry na podstawie faktury proforma lub w terminie 30 dni, jeśli masz przyznany kredyt kupiecki.",
+        "Produkcja rusza po otrzymaniu zaliczki 50%.",
+        "Resztę należy zapłacić 10 dni przed wysyłką. Jeśli wpłata się opóźni, wysyłka zostanie przesunięta do czasu jej otrzymania."
+      ]
+    },
     "cancellations": {
       "title": "Anulowanie",
       "text": "Zamówienia, które przyjęliśmy, nie można anulować."
