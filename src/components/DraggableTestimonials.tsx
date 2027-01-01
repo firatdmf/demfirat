@@ -1,21 +1,27 @@
 "use client";
 import React, { useRef, useState, useEffect } from 'react';
 import ClientTestimonials from './ClientTestimonials';
+import { ETSY_SHOP_URL } from '@/lib/etsyReviews';
 import classes from './DraggableTestimonials.module.css';
 
 interface Review {
   image: string;
-  name: string;
+  name?: string;
   review: string;
   date: string;
+  language?: string;
+  rating?: number;
+  translated?: boolean;
 }
 
 interface DraggableTestimonialsProps {
   reviews: Review[];
   locale: string;
+  /** Read through Etsy's API, whose terms ask for the notice below. */
+  fromEtsy?: boolean;
 }
 
-export default function DraggableTestimonials({ reviews, locale }: DraggableTestimonialsProps) {
+export default function DraggableTestimonials({ reviews, locale, fromEtsy }: DraggableTestimonialsProps) {
   const sliderRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
@@ -54,34 +60,27 @@ export default function DraggableTestimonials({ reviews, locale }: DraggableTest
     sliderRef.current.scrollLeft = scrollLeft - walk;
   };
 
-  // Touch events for mobile
-  const handleTouchStart = (e: React.TouchEvent) => {
-    if (!sliderRef.current) return;
-    setIsDragging(true);
-    setStartX(e.touches[0].pageX - sliderRef.current.offsetLeft);
-    setScrollLeft(sliderRef.current.scrollLeft);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (!isDragging || !sliderRef.current) return;
-    const x = e.touches[0].pageX - sliderRef.current.offsetLeft;
-    const walk = (x - startX) * 2;
-    sliderRef.current.scrollLeft = scrollLeft - walk;
-  };
-
-  const handleTouchEnd = () => {
-    setIsDragging(false);
-  };
+  // Touch needs no handlers: phones scroll the row themselves, with momentum.
 
   return (
-    <div className={classes.clientReviews}>
+    <div id="reviews" className={classes.clientReviews}>
       <h2>
-        {locale === 'tr' ? 'Müşterilerimizden Fotoğraflar' :
-         locale === 'ru' ? 'Фотографии от наших клиентов' :
-         locale === 'pl' ? 'Zdjęcia od naszych klientów' :
-         locale === 'de' ? 'Fotos von unseren Kunden' :
-         'Photos from our Clients'}
+        {locale === 'tr' ? 'Sizin Evlerinizden' :
+         locale === 'ru' ? 'В ваших интерьерах' :
+         locale === 'pl' ? 'W Waszych wnętrzach' :
+         locale === 'de' ? 'Bei Ihnen zu Hause' :
+         'Styled by You'}
       </h2>
+      {fromEtsy && (
+        <p className={classes.source}>
+          <a href={`${ETSY_SHOP_URL}#reviews`} target="_blank" rel="noopener">
+            {locale === 'tr' ? 'Pearlins Linen müşterilerinin Etsy yorumları' :
+             locale === 'ru' ? 'Отзывы покупателей Pearlins Linen на Etsy' :
+             locale === 'pl' ? 'Opinie klientów Pearlins Linen na Etsy' :
+             'Etsy reviews from Pearlins Linen customers'}
+          </a>
+        </p>
+      )}
       <div className={classes.clientReviewsContainer}>
         <div
           ref={sliderRef}
@@ -90,9 +89,6 @@ export default function DraggableTestimonials({ reviews, locale }: DraggableTest
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseLeave}
           onMouseMove={handleMouseMove}
-          onTouchStart={handleTouchStart}
-          onTouchMove={handleTouchMove}
-          onTouchEnd={handleTouchEnd}
         >
           {reviews.map((review, index) => (
             <ClientTestimonials
@@ -101,11 +97,19 @@ export default function DraggableTestimonials({ reviews, locale }: DraggableTest
               name={review.name}
               review={review.review}
               date={review.date}
+              language={review.language}
+              rating={review.rating}
+              translated={review.translated}
               locale={locale}
             />
           ))}
         </div>
       </div>
+      {fromEtsy && (
+        <p className={classes.notice} lang="en">
+          The term &lsquo;Etsy&rsquo; is a trademark of Etsy, Inc. This application uses the Etsy API but is not endorsed or certified by Etsy, Inc.
+        </p>
+      )}
     </div>
   );
 }

@@ -18,6 +18,10 @@ export const BRAND_MEDIA = {
   horizontalCream: { path: '/media/brand/demfirat-horizontal-cream.svg', width: 813, height: 100 },
   /** The logo at the top of an email, at the size it is shown. */
   email: { path: '/media/brand/demfirat-email-logo.png', width: 131, height: 60 },
+  /** The Karven logo in gold on charcoal linen, for the home page's brands section. */
+  karven: { path: '/media/brand/karven-logo-linen.webp', width: 1500, height: 375 },
+  /** The Pearlins Linen logo in navy, see-through around the letters, for the same section. */
+  pearlinsLinen: { path: '/media/brand/pearlins-linen-logo.png', width: 942, height: 537 },
 } as const;
 
 export type BrandMedia = (typeof BRAND_MEDIA)[keyof typeof BRAND_MEDIA];

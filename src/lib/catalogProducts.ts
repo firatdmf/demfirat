@@ -1,7 +1,6 @@
 // Shapes raw catalogue data into the product payload the PDF generator expects.
-// Shared by the product grid's "Download catalog" button (which sends whatever
-// the shopper has filtered down to) and the homepage catalog band (which sends
-// the whole curtain range), so both produce the same PDF.
+// Used by the product grid's "Download catalog" button, which sends whatever
+// the shopper has filtered down to.
 
 export type CatalogProduct = {
     sku: string;

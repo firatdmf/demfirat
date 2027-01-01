@@ -393,7 +393,7 @@ function Header({ menuTArray, menuGroups }: HeaderProps) {
                 )}
 
                 <div className={classes.localeSwitcherDesktop}>
-                  <LocaleSwitcher />
+                  <LocaleSwitcher align="right" />
                 </div>
               </div>
             </>

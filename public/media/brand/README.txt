@@ -22,6 +22,10 @@ demfirat-logo-linen-512.png    The logo given to Google.
                                Double D on linen, 512 px.
 demfirat-horizontal-cream.svg  Catalog PDF, in the brown header.
 demfirat-email-logo.png        Top of the email that brings the catalog.
+karven-logo-linen.webp         Home page, "Our Brands" section.
+                               Karven logo in gold on charcoal linen, 1500 x 375.
+pearlins-linen-logo.png        Same section. Pearlins Linen logo in navy (#151948),
+                               clear background, 942 x 537. For light backgrounds.
 
 
 NOT USED BY THE WEBSITE, READY FOR OTHER WORK

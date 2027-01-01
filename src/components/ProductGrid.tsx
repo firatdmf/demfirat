@@ -218,7 +218,7 @@ function ProductGridView({ products, product_variants, product_variant_attribute
   const handleLeadSubmit = async (data: { name: string; email: string; phone: string }) => {
     setIsGeneratingCatalog(true);
     try {
-      // Prepare products for PDF — same shaping the homepage catalog band uses.
+      // Prepare products for PDF.
       const catalogProducts = buildCatalogProducts(
         filteredProducts ?? [],
         product_variants,

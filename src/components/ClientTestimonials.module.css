@@ -14,11 +14,6 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.reviewCard:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-}
-
 .reviewImage {
   position: relative;
   width: 100%;
@@ -34,8 +29,16 @@
   transition: transform 0.3s ease;
 }
 
-.reviewCard:hover .reviewImage .Image {
-  transform: scale(1.03);
+/* Only with a mouse: on a phone a touch would leave the card stuck in its hover state */
+@media (hover: hover) {
+  .reviewCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .reviewCard:hover .reviewImage .Image {
+    transform: scale(1.03);
+  }
 }
 
 .cardBody {

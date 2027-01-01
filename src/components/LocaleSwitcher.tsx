@@ -1,16 +1,67 @@
 "use client";
-import React, { useState, ChangeEvent } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useLocale } from "next-intl";
+import { FiCheck } from "react-icons/fi";
+import classes from "./LocaleSwitcher.module.css";
 
-const LOCALES = ["en", "tr", "ru"];
+// Each language under its own name, so a visitor who can't read the current
+// page still finds theirs; `flag` names a file in public/flags.
+const LANGUAGES = [
+  { code: "en", name: "English", flag: "US" },
+  { code: "tr", name: "Türkçe", flag: "TR" },
+  { code: "ru", name: "Русский", flag: "RU" },
+];
+const LOCALES = LANGUAGES.map((l) => l.code);
 const DEFAULT_LOCALE = "en";
 
-export default function LocaleSwitcher() {
-  const [isPending, setIsPending] = useState(false);
-  const localActive = useLocale();
+// An image, not an emoji flag: Windows shows those as two letters.
+const Flag = ({ code }: { code: string }) => (
+  <img src={`/flags/${code}.svg`} alt="" width={22} height={16} className={classes.flag} />
+);
 
-  const onSelectChange = (e: ChangeEvent<HTMLSelectElement>) => {
-    const nextLocale = e.target.value;
+/** `align`: the side of the button the list lines up with. */
+export default function LocaleSwitcher({ align = "left" }: { align?: "left" | "right" }) {
+  const [isPending, setIsPending] = useState(false);
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const locale = useLocale();
+  const active = LANGUAGES.find((l) => l.code === locale) ?? LANGUAGES[0];
+
+  // Opening puts the focus on the current language; a click elsewhere closes.
+  useEffect(() => {
+    if (!open) return;
+    list.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
+    const onPointerDown = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open]);
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (!open) return;
+    if (e.key === "Escape") {
+      setOpen(false);
+      button.current?.focus();
+    } else if (e.key === "Tab") {
+      setOpen(false);
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const options = Array.from(list.current?.querySelectorAll<HTMLElement>("button") ?? []);
+      const step = e.key === "ArrowDown" ? 1 : -1;
+      const next = options.indexOf(document.activeElement as HTMLElement) + step;
+      options[(next + options.length) % options.length]?.focus();
+    }
+  };
+
+  const choose = (nextLocale: string) => {
+    setOpen(false);
+    if (nextLocale === locale) {
+      button.current?.focus();
+      return;
+    }
     const { pathname, search, hash } = window.location;
 
     const segments = pathname.split("/");
@@ -27,73 +78,44 @@ export default function LocaleSwitcher() {
     setIsPending(true);
     window.location.assign(`${target}${search}${hash}`);
   };
+
   return (
-    <div className="locale-switcher">
-      <svg className="globe-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="2" y1="12" x2="22" y2="12"></line>
-        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-      </svg>
-      <select
-        value={localActive || DEFAULT_LOCALE}
-        onChange={onSelectChange}
+    <div ref={root} className={classes.switcher} onKeyDown={onKeyDown}>
+      <button
+        ref={button}
+        type="button"
+        className={classes.button}
+        onClick={() => setOpen(!open)}
         disabled={isPending}
-        className="locale-select"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={active.name}
       >
-        <option value="en">EN</option>
-        <option value="tr">TR</option>
-        <option value="ru">RU</option>
-      </select>
-      <svg className="arrow-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-        <path d="M6 9L1 4h10z" />
-      </svg>
-      <style jsx>{`
-        .locale-switcher {
-          position: relative;
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
-        }
-        .globe-icon {
-          color: var(--text-dark);
-          flex-shrink: 0;
-        }
-        .locale-select {
-          appearance: none;
-          background: transparent;
-          border: none;
-          padding: 0;
-          padding-right: 1.25rem;
-          font-size: 0.95rem;
-          font-weight: 500;
-          color: var(--text-dark);
-          cursor: pointer;
-          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-          font-family: var(--font-body, 'Montserrat', sans-serif);
-        }
-        .locale-select:hover {
-          color: var(--brand-dark);
-        }
-        .locale-select:focus {
-          outline: none;
-          color: var(--brand-dark);
-        }
-        .locale-select:disabled {
-          opacity: 0.5;
-          cursor: not-allowed;
-        }
-        .arrow-icon {
-          position: absolute;
-          right: 0;
-          color: var(--text-dark);
-          pointer-events: none;
-        }
-        .locale-select option {
-          padding: 0.5rem;
-          background: #ffffff;
-          color: var(--text-dark);
-        }
-      `}</style>
+        <Flag code={active.flag} />
+        {active.code.toUpperCase()}
+        <svg className={`${classes.arrow} ${open ? classes.arrowOpen : ""}`} width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+          <path d="M6 9L1 4h10z" />
+        </svg>
+      </button>
+      {open && (
+        <div ref={list} role="menu" className={`${classes.menu} ${classes[align]}`}>
+          {LANGUAGES.map((l) => (
+            <button
+              key={l.code}
+              type="button"
+              role="menuitemradio"
+              aria-checked={l.code === active.code}
+              lang={l.code}
+              className={`${classes.option} ${l.code === active.code ? classes.active : ""}`}
+              onClick={() => choose(l.code)}
+            >
+              <Flag code={l.flag} />
+              {l.name}
+              {l.code === active.code && <FiCheck className={classes.check} aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

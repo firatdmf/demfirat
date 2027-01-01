@@ -52,14 +52,15 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
     },
   };
 }
-import HeroVideo from "@/components/HeroVideo";
 import CategoryCards from "@/components/CategoryCards";
+import HeroVideo from "@/components/HeroVideo";
 import ProductShowcase from "@/components/ProductShowcase";
 import DraggableTestimonials from "@/components/DraggableTestimonials";
 import BlogStrip from "@/components/BlogStrip";
-import CatalogCta from "@/components/CatalogCta";
 import CustomCurtainPromo from "@/components/CustomCurtainPromo";
 import BrandHistoryPromo from "@/components/BrandHistoryPromo";
+import OurBrands from "@/components/OurBrands";
+import { etsyCardPhoto, fetchEtsyReviews } from "@/lib/etsyReviews";
 import { CUSTOM_CURTAIN_ENABLED } from "@/lib/featureFlags";
 // below is irrelevant
 // import { getDictionary } from "@/app/[locale]/dictionaries/dictionaries";
@@ -111,50 +112,63 @@ export default async function Home(props: PageProps<'/[locale]'>) {
 
   const homeReviewsLocale = await getTranslations({ locale, namespace: "HomeReviews" });
 
-  const reviews = [
+  // Shown only when the ERP cannot give the live ones from Etsy.
+  const savedReviews = [
     {
       image: "/media/client-images/iris.webp",
-      name: "Iris",
+      name: "I***",
       review: homeReviewsLocale("review_1_text"),
-      date: "2025-08-12",
+      date: "2024-03-21",
     },
     {
       image: "/media/client-images/jeanmarie.webp",
-      name: "Jeanmarie",
+      name: "J***",
       review: homeReviewsLocale("review_2_text"),
-      date: "2025-09-03",
+      date: "2023-04-16",
     },
     {
       image: "/media/client-images/mary.webp",
-      name: "Mary",
+      name: "M***",
       review: homeReviewsLocale("review_3_text"),
-      date: "2025-10-18",
+      date: "2023-03-03",
     },
     {
       image: "/media/client-images/meredith.webp",
-      name: "Meredith",
+      name: "M***",
       review: homeReviewsLocale("review_4_text"),
-      date: "2025-11-05",
+      date: "2023-03-03",
     },
     {
       image: "/media/client-images/maria.webp",
-      name: "Maria",
+      name: "M***",
       review: homeReviewsLocale("review_5_text"),
-      date: "2025-12-22",
+      date: "2023-01-06",
     },
     {
       image: "/media/client-images/jane.webp",
-      name: "Jane",
+      name: "J***",
       review: homeReviewsLocale("review_6_text"),
-      date: "2026-01-14",
+      date: "2022-11-19",
     },
     {
       image: "/media/client-images/ava.webp",
-      name: "Ava",
+      name: "A***",
       review: homeReviewsLocale("review_7_text"),
-      date: "2026-02-08",
+      date: "2022-11-08",
     },
   ];
+
+  const etsyReviews = (await fetchEtsyReviews())?.reviews
+    .filter((review) => review.image && review.text)
+    .map((review) => ({
+      image: etsyCardPhoto(review.image!),
+      review: review.translations?.[locale] ?? review.text,
+      language: review.translations?.[locale] ? locale : review.language,
+      translated: !!review.translations?.[locale],
+      rating: review.rating,
+      date: new Date(review.created * 1000).toISOString(),
+    }));
+  const reviews = etsyReviews?.length ? etsyReviews : savedReviews;
 
   // JSON-LD Structured Data for the Homepage
   const organizationSchema = {
@@ -280,17 +294,17 @@ export default async function Home(props: PageProps<'/[locale]'>) {
         <div>
           <BrandHistoryPromo locale={locale} />
         </div>
+        <OurBrands locale={locale} />
+        <div>
+          <DraggableTestimonials reviews={reviews} locale={locale} fromEtsy={!!etsyReviews?.length} />
+        </div>
         <div>
           <ProductShowcase
             title={productsLocale("Headline")}
             locale={locale}
           />
         </div>
-        <div>
-          <DraggableTestimonials reviews={reviews} locale={locale} />
-        </div>
         <BlogStrip locale={locale} />
-        <CatalogCta locale={locale} />
       </div>
     </main>
   );
