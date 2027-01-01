@@ -142,7 +142,7 @@ async function fetchProductDetails(sku: string, locale: string): Promise<{
         let attributes: any[] = [];
         if (data.product_attributes && Array.isArray(data.product_attributes)) {
             attributes = data.product_attributes.map((attr: any) => ({
-                name: attr.attribute?.name || attr.name || 'Özellik',
+                name: attr.attribute?.name || attr.name || '',
                 value: attr.attribute_value?.value || attr.value || ''
             })).filter((a: any) => a.value);
         }
@@ -750,7 +750,7 @@ export async function buildCatalogPdf(products: CatalogPdfProduct[], locale: str
                 doc.setFontSize(16);
                 doc.setFont('Roboto', 'bold');
                 doc.setTextColor(44, 44, 44);
-                doc.text(`${product.title || 'Ürün'} - ${translatedVariantColor}`, margin, vYPos);
+                doc.text(`${product.title || product.sku} - ${translatedVariantColor}`, margin, vYPos);
                 vYPos += 10;
 
                 // Price

@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
 
         if (!orderNumber) {
             return NextResponse.json(
-                { success: false, error: 'Sipariş numarası gerekli' },
+                { success: false, error: 'no_order_number' },
                 { status: 400 }
             );
         }
@@ -28,6 +28,11 @@ export async function GET(request: NextRequest) {
 
         const data = await response.json();
 
+        if (response.status >= 500) {
+            console.error('Order tracking: ERP answered', response.status, data);
+            return NextResponse.json({ success: false, error: 'order_lookup_failed' }, { status: response.status });
+        }
+
         if (!response.ok) {
             return NextResponse.json(data, { status: response.status });
         }
@@ -38,7 +43,7 @@ export async function GET(request: NextRequest) {
         return NextResponse.json(
             {
                 success: false,
-                error: 'Sipariş sorgulama hatası',
+                error: 'order_lookup_failed',
                 details: error.message,
             },
             { status: 500 }

@@ -270,7 +270,7 @@ export default function ProductReviewSection({ productSku, productTitle }: Produ
                                 id="reviewComment"
                                 value={comment}
                                 onChange={(e) => setComment(e.target.value)}
-                                placeholder={locale === 'tr' ? 'Düşüncelerinizi paylaşın...' : 'Share your thoughts...'}
+                                placeholder={locale === 'tr' ? 'Düşüncelerinizi paylaşın...' : locale === 'ru' ? 'Поделитесь своими мыслями...' : locale === 'pl' ? 'Podziel się swoją opinią...' : 'Share your thoughts...'}
                                 rows={4}
                             />
                         </div>

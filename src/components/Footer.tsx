@@ -3,6 +3,7 @@ import { memo, useState } from "react";
 import classes from "@/components/Footer.module.css";
 import Link from "next/link";
 import { FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
+import { errorText } from '@/lib/errorText';
 
 interface FooterProps {
   StayConnected: string;
@@ -47,11 +48,11 @@ function Footer({ StayConnected, OurStory, ContactUs, AllRightsReserved, locale 
         setNewsletterEmail('');
       } else {
         setNewsletterStatus('error');
-        setNewsletterMsg(data.error || (locale === 'tr' ? 'Bir hata oluştu' : 'An error occurred'));
+        setNewsletterMsg(errorText(data.error, locale));
       }
     } catch {
       setNewsletterStatus('error');
-      setNewsletterMsg(locale === 'tr' ? 'Bir hata oluştu' : 'An error occurred');
+      setNewsletterMsg(errorText('server', locale));
     }
   };
 

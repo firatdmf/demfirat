@@ -10,16 +10,16 @@ const SITE = 'https://www.demfirat.com';
 const text = {
     blog: {
         subject: {
-            en: "You're subscribed to the Demfirat blog",
-            tr: 'Demfirat blog aboneliğiniz tamamlandı',
-            ru: 'Вы подписались на блог Demfirat',
-            pl: 'Subskrybujesz blog Demfirat',
+            en: "You're subscribed to the DEMFIRAT blog",
+            tr: 'DEMFIRAT blog aboneliğiniz tamamlandı',
+            ru: 'Вы подписались на блог DEMFIRAT',
+            pl: 'Subskrybujesz blog DEMFIRAT',
         },
         heading: {
-            en: 'Welcome to the Demfirat blog',
-            tr: 'Demfirat bloguna hoş geldiniz',
-            ru: 'Добро пожаловать в блог Demfirat',
-            pl: 'Witamy na blogu Demfirat',
+            en: 'Welcome to the DEMFIRAT blog',
+            tr: 'DEMFIRAT bloguna hoş geldiniz',
+            ru: 'Добро пожаловать в блог DEMFIRAT',
+            pl: 'Witamy na blogu DEMFIRAT',
         },
         body: {
             en: "We've been making home textiles since 1991, and the blog is where we share what that has taught us: how to choose a fabric, how it is made and how to make it last. We'll only email you when a new post is out.",
@@ -32,16 +32,16 @@ const text = {
     },
     footer: {
         subject: {
-            en: "You're on the Demfirat list",
-            tr: 'Demfirat listesine katıldınız',
-            ru: 'Вы подписались на новости Demfirat',
-            pl: 'Jesteś na liście Demfirat',
+            en: "You're on the DEMFIRAT list",
+            tr: 'DEMFIRAT listesine katıldınız',
+            ru: 'Вы подписались на новости DEMFIRAT',
+            pl: 'Jesteś na liście DEMFIRAT',
         },
         heading: {
-            en: 'Welcome to Demfirat',
-            tr: "Demfirat'a hoş geldiniz",
-            ru: 'Добро пожаловать в Demfirat',
-            pl: 'Witamy w Demfirat',
+            en: 'Welcome to DEMFIRAT',
+            tr: "DEMFIRAT'a hoş geldiniz",
+            ru: 'Добро пожаловать в DEMFIRAT',
+            pl: 'Witamy w DEMFIRAT',
         },
         body: {
             en: "We've been making home textiles since 1991. We'll write to you when there is a new collection to see or a new post on our blog, and not otherwise.",

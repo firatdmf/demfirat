@@ -188,7 +188,7 @@ export default function CurtainWizard({
     const handleFabricOnly = () => {
         if (!width || !height) {
             setDimMissing(true);
-            showToast(locale === 'tr' ? 'Lütfen perde enini ve boyunu seçiniz.' : 'Please select curtain width and height.');
+            showToast(locale === 'tr' ? 'Lütfen perde enini ve boyunu seçiniz.' : locale === 'ru' ? 'Выберите ширину и высоту шторы.' : locale === 'pl' ? 'Wybierz szerokość i wysokość zasłony.' : 'Please select curtain width and height.');
             return;
         }
         setDimMissing(false);
@@ -213,7 +213,7 @@ export default function CurtainWizard({
     const handleSubmit = (isBuyNow: boolean) => {
         if (!width || !height) {
             setDimMissing(true);
-            showToast(locale === 'tr' ? 'Lütfen perde enini ve boyunu seçiniz.' : 'Please select curtain width and height.');
+            showToast(locale === 'tr' ? 'Lütfen perde enini ve boyunu seçiniz.' : locale === 'ru' ? 'Выберите ширину и высоту шторы.' : locale === 'pl' ? 'Wybierz szerokość i wysokość zasłony.' : 'Please select curtain width and height.');
             return;
         }
         setDimMissing(false);
@@ -280,7 +280,7 @@ export default function CurtainWizard({
                     </div>
                     {onSizeGuideClick && (
                         <span className={classes.sizeGuideLink} onClick={onSizeGuideClick}>
-                            ({locale === 'tr' ? 'Ölçü Rehberi' : 'Size Guide'})
+                            ({locale === 'tr' ? 'Ölçü Rehberi' : locale === 'ru' ? 'Таблица размеров' : locale === 'pl' ? 'Przewodnik po rozmiarach' : 'Size Guide'})
                         </span>
                     )}
                 </div>
@@ -293,12 +293,15 @@ export default function CurtainWizard({
                                 <polygon points="18,8 22,12 18,16"></polygon>
                             </svg>
                             {unit === 'in'
-                                ? (locale === 'tr' ? 'En Ölçüsü (inç)' : 'Width (in)')
-                                : (locale === 'tr' ? 'En Ölçüsü (cm)' : 'Width (cm)')}
+                                ? (locale === 'tr' ? 'En Ölçüsü (inç)' : locale === 'ru' ? 'Ширина (дюймы)' : locale === 'pl' ? 'Szerokość (cale)' : 'Width (in)')
+                                : (locale === 'tr' ? 'En Ölçüsü (cm)' : locale === 'ru' ? 'Ширина (см)' : locale === 'pl' ? 'Szerokość (cm)' : 'Width (cm)')}
                         </label>
                         <select className={`${classes.dimSelect} ${dimMissing && !width ? classes.dimInputError : ''}`} value={width} onChange={e => { setWidth(e.target.value); if (e.target.value) setDimMissing(false); }}>
                             <option value="" disabled>
-                                {locale === 'tr' ? 'En Seçiniz' : (unit === 'in' ? 'Select Width (in)' : 'Select Width (cm)')}
+                                {locale === 'tr' ? 'En Seçiniz'
+                                    : locale === 'ru' ? (unit === 'in' ? 'Выберите ширину (дюймы)' : 'Выберите ширину (см)')
+                                    : locale === 'pl' ? (unit === 'in' ? 'Wybierz szerokość (cale)' : 'Wybierz szerokość (cm)')
+                                    : (unit === 'in' ? 'Select Width (in)' : 'Select Width (cm)')}
                             </option>
                             {widthOptions.map(opt => (
                                 <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -313,12 +316,15 @@ export default function CurtainWizard({
                                 <polygon points="8,18 12,22 16,18"></polygon>
                             </svg>
                             {unit === 'in'
-                                ? (locale === 'tr' ? 'Boy Ölçüsü (inç)' : 'Height (in)')
-                                : (locale === 'tr' ? 'Boy Ölçüsü (cm)' : 'Height (cm)')}
+                                ? (locale === 'tr' ? 'Boy Ölçüsü (inç)' : locale === 'ru' ? 'Высота (дюймы)' : locale === 'pl' ? 'Wysokość (cale)' : 'Height (in)')
+                                : (locale === 'tr' ? 'Boy Ölçüsü (cm)' : locale === 'ru' ? 'Высота (см)' : locale === 'pl' ? 'Wysokość (cm)' : 'Height (cm)')}
                         </label>
                         <select className={`${classes.dimSelect} ${(heightError || (dimMissing && !height)) ? classes.dimInputError : ''}`} value={height} onChange={e => { setHeight(e.target.value); if (e.target.value) setDimMissing(false); }}>
                             <option value="" disabled>
-                                {locale === 'tr' ? 'Boy Seçiniz' : (unit === 'in' ? 'Select Height (in)' : 'Select Height (cm)')}
+                                {locale === 'tr' ? 'Boy Seçiniz'
+                                    : locale === 'ru' ? (unit === 'in' ? 'Выберите высоту (дюймы)' : 'Выберите высоту (см)')
+                                    : locale === 'pl' ? (unit === 'in' ? 'Wybierz wysokość (cale)' : 'Wybierz wysokość (cm)')
+                                    : (unit === 'in' ? 'Select Height (in)' : 'Select Height (cm)')}
                             </option>
                             {heightOptions.map(opt => (
                                 <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -337,7 +343,7 @@ export default function CurtainWizard({
                     </div>
                     {onPleatGuideClick && (
                         <span className={classes.sizeGuideLink} onClick={onPleatGuideClick}>
-                            ({locale === 'tr' ? 'Pile Rehberi' : 'Pleat Guide'})
+                            ({locale === 'tr' ? 'Pile Rehberi' : locale === 'ru' ? 'Руководство по складкам' : locale === 'pl' ? 'Przewodnik po fałdach' : 'Pleat Guide'})
                         </span>
                     )}
                 </div>
@@ -355,12 +361,12 @@ export default function CurtainWizard({
                     </button>
                     <button className={`${classes.densityBtn} ${isBasicActive('1x2') ? classes.densityActive : ''}`}
                         onClick={() => handleBasicPleatSelect('1x2')}>
-                        <span className={classes.densName}>{locale === 'tr' ? 'Seyrek Pile' : 'Light'}</span>
+                        <span className={classes.densName}>{locale === 'tr' ? 'Seyrek Pile' : locale === 'ru' ? 'Редкие складки' : locale === 'pl' ? 'Rzadkie fałdy' : 'Light'}</span>
                         <span className={classes.densRatio}>1x2</span>
                     </button>
                     <button className={`${classes.densityBtn} ${isBasicActive('1x2.5') ? classes.densityActive : ''}`}
                         onClick={() => handleBasicPleatSelect('1x2.5')}>
-                        <span className={classes.densName}>{locale === 'tr' ? 'Normal Pile' : 'Normal'}</span>
+                        <span className={classes.densName}>{locale === 'tr' ? 'Normal Pile' : locale === 'ru' ? 'Обычные складки' : locale === 'pl' ? 'Normalne fałdy' : 'Normal'}</span>
                         <span className={classes.densRatio}>1x2.5</span>
                     </button>
                     <button className={`${classes.densityBtn} ${isBasicActive('1x3') ? classes.densityActive : ''}`}
@@ -376,7 +382,7 @@ export default function CurtainWizard({
                         }}>
                             {locale === 'tr' ? 'ÖNERİLEN' : locale === 'ru' ? 'РЕКОМЕНДУЕТСЯ' : locale === 'pl' ? 'POLECANE' : 'RECOMMENDED'}
                         </span>
-                        <span className={classes.densName}>{locale === 'tr' ? 'Sık Pile' : 'Dense'}</span>
+                        <span className={classes.densName}>{locale === 'tr' ? 'Sık Pile' : locale === 'ru' ? 'Частые складки' : locale === 'pl' ? 'Gęste fałdy' : 'Dense'}</span>
                         <span className={classes.densRatio}>1x3</span>
                     </button>
                 </div>
@@ -385,7 +391,7 @@ export default function CurtainWizard({
             {/* Advanced Toggle */}
             <div className={classes.advancedToggleWrapper} style={{ marginTop: '1rem' }}>
                 <button className={classes.advancedToggleBtn} onClick={() => setShowAdvanced(!showAdvanced)}>
-                    {showAdvanced ? '-' : '+'} {locale === 'tr' ? 'Ek Pile Özellikleri Ekle' : 'Advanced Pleat Options'}
+                    {showAdvanced ? '-' : '+'} {locale === 'tr' ? 'Ek Pile Özellikleri Ekle' : locale === 'ru' ? 'Дополнительные параметры складок' : locale === 'pl' ? 'Dodatkowe opcje fałd' : 'Advanced Pleat Options'}
                 </button>
             </div>
 
@@ -403,7 +409,7 @@ export default function CurtainWizard({
                         >
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
                                 <div style={{ background: 'var(--brand-dark)', color: 'white', borderRadius: '50%', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 'bold' }}>1</div>
-                                <span style={{ fontFamily: "var(--font-body, 'Montserrat', sans-serif)", fontSize: '0.9rem', fontWeight: 600 }}>{locale === 'tr' ? 'Pile Tipleri' : 'Pleat Types'}</span>
+                                <span style={{ fontFamily: "var(--font-body, 'Montserrat', sans-serif)", fontSize: '0.9rem', fontWeight: 600 }}>{locale === 'tr' ? 'Pile Tipleri' : locale === 'ru' ? 'Типы складок' : locale === 'pl' ? 'Rodzaje fałd' : 'Pleat Types'}</span>
                             </div>
                             <div className={classes.imageGrid3}>
                                 {([
@@ -431,7 +437,7 @@ export default function CurtainWizard({
                         <div style={{ pointerEvents: 'auto', opacity: 1 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.75rem' }}>
                                 <div style={{ background: 'var(--brand-dark)', color: 'white', borderRadius: '50%', width: '20px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 'bold' }}>2</div>
-                                <span style={{ fontFamily: "var(--font-body, 'Montserrat', sans-serif)", fontSize: '0.9rem', fontWeight: 600 }}>{locale === 'tr' ? 'Montaj Tipi' : 'Mounting Type'}</span>
+                                <span style={{ fontFamily: "var(--font-body, 'Montserrat', sans-serif)", fontSize: '0.9rem', fontWeight: 600 }}>{locale === 'tr' ? 'Montaj Tipi' : locale === 'ru' ? 'Тип крепления' : locale === 'pl' ? 'Typ montażu' : 'Mounting Type'}</span>
                             </div>
                             <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', background: 'var(--primary-beige)', padding: '0.75rem', borderRadius: '8px', border: mountingType === 'rustic' ? '1px solid var(--brand-dark)' : '1px solid transparent' }}>
                                 <label style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer', fontFamily: "var(--font-body, 'Montserrat', sans-serif)", fontSize: '0.85rem', fontWeight: 600, flex: 1 }}>
@@ -447,7 +453,7 @@ export default function CurtainWizard({
                                         }}
                                         style={{ width: '18px', height: '18px', cursor: 'pointer', accentColor: 'var(--brand-dark)' }}
                                     />
-                                    {locale === 'tr' ? 'Montaj Tipi Rustik Olsun' : 'Use Rustic Mounting'}
+                                    {locale === 'tr' ? 'Montaj Tipi Rustik Olsun' : locale === 'ru' ? 'Крепление «Рустик»' : locale === 'pl' ? 'Montaż rustykalny' : 'Use Rustic Mounting'}
                                 </label>
 
                                 {/* Decorative Mini Rustic Image */}
@@ -497,7 +503,7 @@ export default function CurtainWizard({
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={classes.buyNowIcon}>
                             <path d="M5 12h14M12 5l7 7-7 7" />
                         </svg>
-                        {locale === 'tr' ? 'Şimdi Al' : 'Buy Now'}
+                        {locale === 'tr' ? 'Şimdi Al' : locale === 'ru' ? 'Купить сейчас' : locale === 'pl' ? 'Kup teraz' : 'Buy Now'}
                     </button>
                 </div>
 

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import styles from './page.module.css';
 import { countryName } from '@/lib/countries';
+import { errorText } from '@/lib/errorText';
 
 interface OrderItem {
     product_sku: string;
@@ -87,7 +88,7 @@ export default function OrderTrackingPage() {
             const data = await response.json();
 
             if (!response.ok || !data.success) {
-                setError(data.error || t('notFound'));
+                setError(errorText(data.error, locale, t('notFound')));
                 return;
             }
 

@@ -7,6 +7,7 @@ import { FaStar, FaRegStar, FaTimes } from 'react-icons/fa';
 import styles from './ProductRateModal.module.css';
 import { createPortal } from 'react-dom';
 import { erpFetch } from '@/lib/erpFetch';
+import { errorText } from '@/lib/errorText';
 
 interface ProductRateModalProps {
     isOpen: boolean;
@@ -133,7 +134,7 @@ export default function ProductRateModal({
                 }, 2000);
             } else {
                 const data = await response.json();
-                setError(data.error || t('error'));
+                setError(errorText(data.error, locale, t('error')));
             }
         } catch (err) {
             console.error(err);

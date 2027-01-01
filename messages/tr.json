@@ -1,7 +1,7 @@
 {
   "AboutUsPage": {
     "Section1Headline": "KURUCUSUN HİKAYESİ",
-    "Section1Text": "Ana şirketimiz Dem Fırat Karven Tekstil, 1991 yılında Cuma Öztürk tarafından İstanbul'da kuruldu. Cuma, 21 çocuklu bir ailenin en büyük çocuğuydu. Türkiye'nin kırsal kesiminde, İran sınırına yakın bir yerde büyüdü. Çocukluğunda kaynak yetersizliği nedeniyle dokuz yaşında okulu bırakıp yerel dükkanlarda çalışmaya başladı.",
+    "Section1Text": "Ana şirketimiz DEMFIRAT, 1991 yılında Cuma Öztürk tarafından İstanbul'da kuruldu. Cuma, 21 çocuklu bir ailenin en büyük çocuğuydu. Türkiye'nin kırsal kesiminde, İran sınırına yakın bir yerde büyüdü. Çocukluğunda kaynak yetersizliği nedeniyle dokuz yaşında okulu bırakıp yerel dükkanlarda çalışmaya başladı.",
     "Section2Headline": "GENİŞ OMUZLAR",
     "Section2Text1": "Cuma'nın ebeveynlerinin ihmali ve kardeşleri arasında en büyüğü olması, ona çok çalışma ve ailesinin geçimini sağlama konusunda büyük bir sorumluluk yükledi. Bu yüzden hızlı para kazanmak için çocukluğunda İran sınırını geçerek daha ucuza mal satın almaya başladı, sonra bunları Türkiye'ye getirip ticaretini yaptı.",
     "Section2Text2": "Ancak yetkililer tarafından defalarca yakalanıp cezalandırıldıktan sonra uzun vadeli, daha az riskli bir alternatif bulması gerektiğini biliyordu. Böylece 13 yaşında daha iyi iş fırsatları için tek başına Türkiye'nin Batısına taşındı. Ülkenin Batı yakasındaki şantiyelerde, restoranlarda ve perakende mağazalarında on yıl süren zorlu ve zahmetli çalışmanın ardından, 1991 yılında, 23 yaşındayken, bir iş ortağıyla birlikte ilk tekstil mağazasını İstanbul Laleli'de açtı. Ancak 1997 yılında ilk çocuğu doğduğunda (benim!), partnerler arasında anlaşmazlıklar oluştu ve bu da onları ayrı yollara sürükledi.",
@@ -13,7 +13,7 @@
     "Section5Text": "Çok geçmeden Cuma'nın üretim ortakları büyüyen pazar talebini karşılayamaz hale geldi. Böylece, üretimi tam olarak denetlemek ve müşterilerinin üstlendiği gereksiz maliyetleri azaltmak için 60.000 SF boş arazi satın aldı ve ilk tekstil fabrikasını İstanbul'dan sadece bir saat uzaklıkta kurdu.",
     "Section6Headline": "MİNNETTARLIK",
     "Section6Text1": "Başarılı bir şirket kuran ve kardeşlerini işe alarak onlara bakabilmesi Cuma'nın hayallerini gerçeğe dönüştürdü.",
-    "Section6Text2": "Dem Fırat Karven, 1991 yılında İstanbul'da küçük bir aile işletmesi olarak tekstil mağazası olarak faaliyete başladı. Bugün, her ay 20 milyon metreden fazla kumaş üreten ve güçlü tedarik zinciri ağıyla dünyanın dört bir yanına tedarik sağlayan bir üretim tesisine dönüştük.",
+    "Section6Text2": "DEMFIRAT, 1991 yılında İstanbul'da küçük bir aile işletmesi olarak tekstil mağazası olarak faaliyete başladı. Bugün, kendi kumaşını üreten ve güçlü tedarik zinciri ağıyla dünyanın dört bir yanına tedarik sağlayan bir üretim tesisine dönüştük.",
     "Section6Text3": "Büyüme heyecan verici ve sürekli değişen bir yolculuk oldu. Ancak temel değerlerimiz hep aynı kaldı. Büyüyen ailemiz, bizi yüksek kaliteli ürünler ve olağanüstü müşteri hizmetleri sunmaya devam etmeye teşvik eden şeydir."
   },
   "ContactPage": {
@@ -149,6 +149,13 @@
     "pleatDensity": "Pile Sıklığı",
     "pleatType": "Pile Tipi",
     "pleatTypes": {
+      "pencil_pleat": "Sık Pile",
+      "pinch_pleat": "Tutam Pile",
+      "wave": "Dalga Pile",
+      "wave_pleat": "Dalga Pile",
+      "goblet_pleat": "Kadeh Pile",
+      "eyelet": "Halkalı",
+      "grommet": "Halkalı",
       "american": "Amerikan Pile",
       "extrafor": "Ekstrafor",
       "flat": "Yatık Pile",
@@ -216,7 +223,7 @@
     "SearchBar": "Tasarım numarasını buraya girin."
   },
   "ReturnPolicy": {
-    "summary": "Demfirat.com üzerinden yaptığınız alışverişlerde, ürünü teslim aldığınız tarihten itibaren 14 gün içinde, herhangi bir gerekçe göstermeden cayma hakkınızı kullanabilirsiniz. Cayma talebinizi e-posta, telefon veya yazılı bildirim yoluyla iletmeniz yeterlidir. Bildirim sonrası ürünü 10 gün içinde, kullanılmamış ve hasarsız şekilde tarafımıza göndermeniz gerekir. Ürün hatalı veya ayıplı ise iade kargo ücreti tarafımızca karşılanır; cayma hakkı kapsamında yapılan iadelerde kargo ücreti müşteriye aittir. Ödediğiniz tutar, ürün tarafımıza ulaştıktan sonra en geç 14 gün içinde ödeme yönteminize göre iade edilir.\n\nKişiye özel ölçüyle üretilen ürünlerde, ürün hatalı değilse iade kabul edilmemektedir. Ayıplı ürün durumunda ise onarım, değişim, indirim veya ücret iadesi haklarınız saklıdır. Detaylı bilgi için ilgili iade ve cayma hakkı sayfamızı inceleyebilirsiniz.",
+    "summary": "DEMFIRAT.com üzerinden yaptığınız alışverişlerde, ürünü teslim aldığınız tarihten itibaren 14 gün içinde, herhangi bir gerekçe göstermeden cayma hakkınızı kullanabilirsiniz. Cayma talebinizi e-posta, telefon veya yazılı bildirim yoluyla iletmeniz yeterlidir. Bildirim sonrası ürünü 10 gün içinde, kullanılmamış ve hasarsız şekilde tarafımıza göndermeniz gerekir. Ürün hatalı veya ayıplı ise iade kargo ücreti tarafımızca karşılanır; cayma hakkı kapsamında yapılan iadelerde kargo ücreti müşteriye aittir. Ödediğiniz tutar, ürün tarafımıza ulaştıktan sonra en geç 14 gün içinde ödeme yönteminize göre iade edilir.\n\nKişiye özel ölçüyle üretilen ürünlerde, ürün hatalı değilse iade kabul edilmemektedir. Ayıplı ürün durumunda ise onarım, değişim, indirim veya ücret iadesi haklarınız saklıdır. Detaylı bilgi için ilgili iade ve cayma hakkı sayfamızı inceleyebilirsiniz.",
     "readMore": "Tümünü Oku",
     "delivery": {
       "text": "Tüm ürünlerimiz sipariş onayından sonra 1-3 iş günü içinde kargoya teslim edilmektedir.",
@@ -226,10 +233,10 @@
     "fca": {
       "title": "FCA (Free Carrier) İstanbul",
       "highlight": "500 $ üzeri toptan siparişlerde ücretsiz",
-      "text": "500 ABD Doları üzerindeki toptan siparişlerde, Demfirat ürünlerinizi FCA (Free Carrier), Incoterms® 2020 kuralları çerçevesinde, İstanbul içinde dilediğiniz nakliye firmasına, kargo şirketine veya konsolidasyon deposuna ücretsiz olarak teslim eder. Uluslararası sevkiyatın devamını, tarafımızdan herhangi bir ek ücret alınmaksızın, kendi güvendiğiniz lojistik ortağınızla planlayabilirsiniz.",
+      "text": "500 ABD Doları üzerindeki toptan siparişlerde, DEMFIRAT ürünlerinizi FCA (Free Carrier), Incoterms® 2020 kuralları çerçevesinde, İstanbul içinde dilediğiniz nakliye firmasına, kargo şirketine veya konsolidasyon deposuna ücretsiz olarak teslim eder. Uluslararası sevkiyatın devamını, tarafımızdan herhangi bir ek ücret alınmaksızın, kendi güvendiğiniz lojistik ortağınızla planlayabilirsiniz.",
       "noCarrierTitle": "Nakliye firmanız yok mu?",
       "noCarrierText": "İstanbul'da henüz çalıştığınız bir nakliye firması yoksa, ekibimiz uluslararası alıcılarla olan deneyimimize dayanarak size bir öneri sunmaktan memnuniyet duyar.",
-      "disclaimer": "Bu öneri yalnızca bir kolaylık olarak sunulmaktadır. Demfirat, sizinle nakliyeci arasındaki anlaşmanın tarafı değildir ve önerilen ya da bağımsız olarak seçtiğiniz nakliye firmasının fiyatlandırması, hizmet kalitesi veya performansı konusunda herhangi bir sorumluluk ya da mesuliyet kabul etmez. FCA koşulları gereği, ürünler İstanbul'da anlaşılan noktada nakliyeciye teslim edildiği andan itibaren risk ve sorumluluk alıcıya geçer."
+      "disclaimer": "Bu öneri yalnızca bir kolaylık olarak sunulmaktadır. DEMFIRAT, sizinle nakliyeci arasındaki anlaşmanın tarafı değildir ve önerilen ya da bağımsız olarak seçtiğiniz nakliye firmasının fiyatlandırması, hizmet kalitesi veya performansı konusunda herhangi bir sorumluluk ya da mesuliyet kabul etmez. FCA koşulları gereği, ürünler İstanbul'da anlaşılan noktada nakliyeciye teslim edildiği andan itibaren risk ve sorumluluk alıcıya geçer."
     },
     "disclaimer": "Tüketici Hakem Heyeti ve Tüketici Mahkemeleri: İşbu sözleşmeden doğabilecek uyuşmazlıklarda, her yıl Ticaret Bakanlığı tarafından ilan edilen parasal sınırlar dâhilinde tüketicinin yerleşim yerinin veya tüketici işleminin yapıldığı yerdeki İl/İlçe Tüketici Hakem Heyetine veya Tüketici Mahkemesine başvurabilirsiniz.",
     "lastUpdate": "Son güncelleme: 10 Aralık 2024",

@@ -68,10 +68,10 @@ export default async function BlogPostPage({ params, searchParams }: BlogPostPag
             pl: 'Szukasz tekstyliów domowych dla swojej firmy?'
         },
         ctaText: {
-            tr: 'Demfirat 1991\'den beri perde, banyo ve yatak tekstili üretiyor. Ürünlerimize göz atın ya da neye ihtiyacınız olduğunu bize yazın.',
-            en: 'Demfirat has been making curtain, bath and bedding textiles since 1991. Browse the range, or tell us what you need.',
-            ru: 'Demfirat производит текстиль для окон, ванной и спальни с 1991 года. Посмотрите ассортимент или напишите нам, что вам нужно.',
-            pl: 'Demfirat produkuje tekstylia okienne, łazienkowe i pościelowe od 1991 roku. Zobacz ofertę lub napisz, czego potrzebujesz.'
+            tr: 'DEMFIRAT 1991\'den beri perde, banyo ve yatak tekstili üretiyor. Ürünlerimize göz atın ya da neye ihtiyacınız olduğunu bize yazın.',
+            en: 'DEMFIRAT has been making curtain, bath and bedding textiles since 1991. Browse the range, or tell us what you need.',
+            ru: 'DEMFIRAT производит текстиль для окон, ванной и спальни с 1991 года. Посмотрите ассортимент или напишите нам, что вам нужно.',
+            pl: 'DEMFIRAT produkuje tekstylia okienne, łazienkowe i pościelowe od 1991 roku. Zobacz ofertę lub napisz, czego potrzebujesz.'
         },
         ctaProducts: {
             tr: 'Ürünleri gör',

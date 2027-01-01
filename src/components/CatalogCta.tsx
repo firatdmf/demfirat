@@ -63,7 +63,7 @@ export default function CatalogCta({ locale }: CatalogCtaProps) {
 
             if (!response.ok) {
                 const errData = await response.json().catch(() => ({}));
-                throw new Error(errData.error || 'Gönderim başarısız oldu.');
+                throw new Error(errData.error);
             }
 
             setIsOpen(false);

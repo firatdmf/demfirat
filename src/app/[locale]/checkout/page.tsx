@@ -224,6 +224,7 @@ export default function CheckoutPage() {
       discount: { en: 'Discount', tr: 'İndirim', ru: 'Скидка', pl: 'Rabat' },
       invalidDiscountCode: { en: 'Invalid discount code', tr: 'Geçersiz indirim kodu', ru: 'Неверный код скидки', pl: 'Nieprawidłowy kod rabatowy' },
       discountApplied: { en: 'Discount applied!', tr: 'İndirim uygulandı!', ru: 'Скидка применена!', pl: 'Rabat zastosowany!' },
+      orderFailed: { en: 'Could not create order. Please check your information.', tr: 'Sipariş oluşturulamadı. Lütfen bilgilerinizi kontrol edin.', ru: 'Не удалось создать заказ. Проверьте введённые данные.', pl: 'Nie udało się złożyć zamówienia. Sprawdź swoje dane.' },
       sample: { en: 'Sample', tr: 'Numune', ru: 'Образец', pl: 'Próbka' },
     };
     const lang = locale === 'tr' ? 'tr' : locale === 'ru' ? 'ru' : locale === 'pl' ? 'pl' : 'en';
@@ -631,13 +632,13 @@ export default function CheckoutPage() {
     if (isGuestCheckout) {
       const emailVal = userInfo.email.trim();
       if (!emailVal) {
-        const msg = locale === 'tr' ? 'Lütfen e-posta adresinizi girin' : 'Please enter your email address';
+        const msg = locale === 'tr' ? 'Lütfen e-posta adresinizi girin' : locale === 'ru' ? 'Введите адрес электронной почты' : locale === 'pl' ? 'Podaj swój adres e-mail' : 'Please enter your email address';
         setEmailError(msg);
         showToast(msg);
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-        const msg = locale === 'tr' ? 'Geçerli bir e-posta adresi girin (örn: ad@email.com)' : 'Enter a valid email address (e.g. name@email.com)';
+        const msg = locale === 'tr' ? 'Geçerli bir e-posta adresi girin (örn: ad@email.com)' : locale === 'ru' ? 'Введите действительный адрес (например, name@email.com)' : locale === 'pl' ? 'Podaj prawidłowy adres e-mail (np. name@email.com)' : 'Enter a valid email address (e.g. name@email.com)';
         setEmailError(msg);
         showToast(msg);
         return;
@@ -658,7 +659,7 @@ export default function CheckoutPage() {
     // Validate address - for guests, check inline form; for users, check selected address
     if (isGuestCheckout) {
       if (!newAddress.address_line.trim() || !newAddress.city.trim() || !newAddress.country.trim()) {
-        showToast(locale === 'tr' ? 'Lütfen teslimat adresini girin' : 'Please enter delivery address');
+        showToast(locale === 'tr' ? 'Lütfen teslimat adresini girin' : locale === 'ru' ? 'Введите адрес доставки' : locale === 'pl' ? 'Podaj adres dostawy' : 'Please enter delivery address');
         return;
       }
     } else {
@@ -717,7 +718,7 @@ export default function CheckoutPage() {
           : addresses.find(addr => addr.id === selectedBillingAddressId)!;
 
         if (!deliveryAddress || !billingAddress) {
-          showToast(locale === 'tr' ? 'Adres bilgisi eksik' : 'Address information missing');
+          showToast(locale === 'tr' ? 'Adres bilgisi eksik' : locale === 'ru' ? 'Не указан адрес' : locale === 'pl' ? 'Brak danych adresowych' : 'Address information missing');
           return;
         }
       }
@@ -727,6 +728,7 @@ export default function CheckoutPage() {
       // (see the notice in the Payment section). subtotal/total are USD,
       // the site's base currency.
       const orderPayload = {
+        locale,
         userId,
         isGuestCheckout,
         guestInfo: isGuestCheckout ? {
@@ -791,9 +793,7 @@ export default function CheckoutPage() {
       router.push(`/${locale}/order/confirmation${confirmationQuery}`);
     } catch (error) {
       console.error('Error creating order:', error);
-      showToast(locale === 'tr'
-        ? 'Sipariş oluşturulamadı. Lütfen bilgilerinizi kontrol edin.'
-        : 'Could not create order. Please check your information.');
+      showToast(t('orderFailed'));
     } finally {
       setProcessingOrder(false);
     }
@@ -803,27 +803,27 @@ export default function CheckoutPage() {
     try {
       // Validate required fields
       if (!newAddress.title.trim()) {
-        showToast(t('addressTitle') + ' ' + (locale === 'tr' ? 'gerekli' : 'is required'));
+        showToast(t('addressTitle') + ' ' + (locale === 'tr' ? 'gerekli' : locale === 'ru' ? '— обязательное поле' : locale === 'pl' ? '— pole wymagane' : 'is required'));
         return;
       }
       if (!newAddress.first_name.trim() || !newAddress.last_name.trim()) {
-        showToast(t('fullName') + ' ' + (locale === 'tr' ? 'gerekli' : 'is required'));
+        showToast(t('fullName') + ' ' + (locale === 'tr' ? 'gerekli' : locale === 'ru' ? '— обязательное поле' : locale === 'pl' ? '— pole wymagane' : 'is required'));
         return;
       }
       if (!newAddress.phone.trim()) {
-        showToast(t('phone') + ' ' + (locale === 'tr' ? 'gerekli' : 'is required'));
+        showToast(t('phone') + ' ' + (locale === 'tr' ? 'gerekli' : locale === 'ru' ? '— обязательное поле' : locale === 'pl' ? '— pole wymagane' : 'is required'));
         return;
       }
       if (!newAddress.address_line.trim()) {
-        showToast(t('addressLine') + ' ' + (locale === 'tr' ? 'gerekli' : 'is required'));
+        showToast(t('addressLine') + ' ' + (locale === 'tr' ? 'gerekli' : locale === 'ru' ? '— обязательное поле' : locale === 'pl' ? '— pole wymagane' : 'is required'));
         return;
       }
       if (!newAddress.city.trim()) {
-        showToast(t('city') + ' ' + (locale === 'tr' ? 'gerekli' : 'is required'));
+        showToast(t('city') + ' ' + (locale === 'tr' ? 'gerekli' : locale === 'ru' ? '— обязательное поле' : locale === 'pl' ? '— pole wymagane' : 'is required'));
         return;
       }
       if (!newAddress.country.trim()) {
-        showToast(t('country') + ' ' + (locale === 'tr' ? 'gerekli' : 'is required'));
+        showToast(t('country') + ' ' + (locale === 'tr' ? 'gerekli' : locale === 'ru' ? '— обязательное поле' : locale === 'pl' ? '— pole wymagane' : 'is required'));
         return;
       }
 
@@ -917,11 +917,10 @@ export default function CheckoutPage() {
       setShowNewAddressForm(false);
     } catch (error: any) {
       console.error('Error saving address:', error);
-      showToast(locale === 'tr'
-        ? 'Adres kaydedilemedi: ' + (error.message || 'Bilinmeyen hata')
-        : locale === 'ru' ? 'Не удалось сохранить адрес: ' + (error.message || 'Неизвестная ошибка')
-          : locale === 'pl' ? 'Nie udało się zapisać adresu: ' + (error.message || 'Nieznany błąd')
-            : 'Failed to save address: ' + (error.message || 'Unknown error'));
+      showToast(locale === 'tr' ? 'Adres kaydedilemedi'
+        : locale === 'ru' ? 'Не удалось сохранить адрес'
+          : locale === 'pl' ? 'Nie udało się zapisać adresu'
+            : 'Failed to save address');
     }
   };
 
@@ -1155,7 +1154,7 @@ export default function CheckoutPage() {
                           formatPrice(item.product?.price)
                         ) : (
                           <span className={classes.contactForPrice}>
-                            {locale === 'tr' ? 'İletişim' : 'Contact'}
+                            {locale === 'tr' ? 'İletişim' : locale === 'ru' ? 'Связаться' : locale === 'pl' ? 'Kontakt' : 'Contact'}
                           </span>
                         )}
                       </div>
@@ -1216,7 +1215,7 @@ export default function CheckoutPage() {
                   onBlur={() => {
                     if (isGuestCheckout && userInfo.email.trim()) {
                       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(userInfo.email.trim())) {
-                        const msg = locale === 'tr' ? 'Geçerli bir e-posta adresi girin (örn: ad@email.com)' : 'Enter a valid email address (e.g. name@email.com)';
+                        const msg = locale === 'tr' ? 'Geçerli bir e-posta adresi girin (örn: ad@email.com)' : locale === 'ru' ? 'Введите действительный адрес (например, name@email.com)' : locale === 'pl' ? 'Podaj prawidłowy adres e-mail (np. name@email.com)' : 'Enter a valid email address (e.g. name@email.com)';
                         setEmailError(msg);
                         showToast(msg);
                       } else {
@@ -1661,7 +1660,7 @@ export default function CheckoutPage() {
                   type="text"
                   value={discountCode}
                   onChange={(e) => setDiscountCode(e.target.value.toUpperCase())}
-                  placeholder={locale === 'tr' ? 'Kodu girin' : 'Enter code'}
+                  placeholder={locale === 'tr' ? 'Kodu girin' : locale === 'ru' ? 'Введите код' : locale === 'pl' ? 'Wpisz kod' : 'Enter code'}
                   className={classes.discountInput}
                   disabled={!!appliedDiscountCode}
                 />
@@ -1749,9 +1748,9 @@ export default function CheckoutPage() {
                     }}
                     className={classes.legalLink}
                   >
-                    {locale === 'tr' ? 'Ön bilgilendirme formu' : 'Preliminary Information Form'}
+                    {locale === 'tr' ? 'Ön bilgilendirme formu' : locale === 'ru' ? 'Предварительную информационную форму' : locale === 'pl' ? 'Formularz informacji wstępnych' : 'Preliminary Information Form'}
                   </button>
-                  {locale === 'tr' ? "'nu ve " : ' and '}
+                  {locale === 'tr' ? "'nu ve " : locale === 'ru' ? ' и ' : locale === 'pl' ? ' i ' : ' and '}
                   <button
                     type="button"
                     onClick={(e) => {
@@ -1760,9 +1759,9 @@ export default function CheckoutPage() {
                     }}
                     className={classes.legalLink}
                   >
-                    {locale === 'tr' ? 'Mesafeli satış sözleşmesi' : 'Distance Sales Agreement'}
+                    {locale === 'tr' ? 'Mesafeli satış sözleşmesi' : locale === 'ru' ? 'Договор дистанционной продажи' : locale === 'pl' ? 'Umowę sprzedaży na odległość' : 'Distance Sales Agreement'}
                   </button>
-                  {locale === 'tr' ? "'ni onaylıyorum." : ' I approve.'}
+                  {locale === 'tr' ? "'ni onaylıyorum." : locale === 'ru' ? ' принимаю.' : locale === 'pl' ? ' akceptuję.' : ' I approve.'}
                 </span>
               </label>
             </div>
@@ -1782,7 +1781,7 @@ export default function CheckoutPage() {
               {processingOrder ? (
                 <>
                   <div className={classes.btnSpinner}></div>
-                  {locale === 'tr' ? 'İşleniyor...' : 'Processing...'}
+                  {locale === 'tr' ? 'İşleniyor...' : locale === 'ru' ? 'Обработка...' : locale === 'pl' ? 'Przetwarzanie...' : 'Processing...'}
                 </>
               ) : (
                 t('completeOrder')

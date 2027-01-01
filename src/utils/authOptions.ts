@@ -16,7 +16,7 @@ export const authOptions: NextAuthOptions = {
             clientSecret: process.env.GOOGLE_OAUTH_CLIENT_SECRET || '',
         }),
         CredentialsProvider({
-            name: 'Demfirat',
+            name: 'DEMFIRAT',
             credentials: {
                 username: {
                     label: 'Username',

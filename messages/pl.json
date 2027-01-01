@@ -1,7 +1,7 @@
 {
   "AboutUsPage": {
     "Section1Headline": "HISTORIA ZAŁOŻYCIELA",
-    "Section1Text": "Nasza spółka-matka, Dem Fąrat Karven Tekstil, została założona w 1991 roku w Stambule przez Cumę Ozturk. Cuma był najstarszym dzieckiem w rodzinie liczącej 21 dzieci. Dorastał w pobliżu granicy z Iranem, w wiejskiej części Turcji. Z powodu braku środków w dzieciństwie rzucił szkołę w wieku dziewięciu lat i rozpoczął pracę w lokalnych sklepach.",
+    "Section1Text": "Nasza spółka-matka, DEMFIRAT, została założona w 1991 roku w Stambule przez Cumę Ozturk. Cuma był najstarszym dzieckiem w rodzinie liczącej 21 dzieci. Dorastał w pobliżu granicy z Iranem, w wiejskiej części Turcji. Z powodu braku środków w dzieciństwie rzucił szkołę w wieku dziewięciu lat i rozpoczął pracę w lokalnych sklepach.",
     "Section2Headline": "SZEROKIE RAMIONA",
     "Section2Text1": "Zaniedbania rodziców Cumy i bycie najstarszym z rodzeństwa pozostawiły na nim ogromną odpowiedzialność za ciężką pracę i utrzymanie rodziny. Aby więc szybko zarobić pieniądze, jako dziecko zaczął przekraczać granicę z Iranem, aby kupić towary po tańszej cenie, a następnie przywiózł je i sprzedał w Turcji.",
     "Section2Text2": "Jednak po licznych przyłapaniach i ukaraniach przez władze wiedział, że musi znaleźć długoterminową, mniej ryzykowną alternatywę. Dlatego w wieku 13 lat sam przeniósł się na zachód Turcji w poszukiwaniu lepszych możliwości zatrudnienia. Po dziesięciu latach ciężkiej i żmudnej pracy na budowach, w restauracjach i sklepach detalicznych w zachodniej części kraju, w 1991 roku, w wieku 23 lat, wraz z partnerem biznesowym otworzył swój pierwszy sklep tekstylny w Laleli w Stambule. Jednak w 1997 roku, kiedy urodziło się jego pierwsze dziecko (to ja!), między partnerami doszło do nieporozumień, które doprowadziły ich do rozstania.",
@@ -13,7 +13,7 @@
     "Section5Text": "Wkrótce partnerzy produkcyjni Cumy nie byli w stanie sprostać rosnącemu zapotrzebowaniu rynku. Nabył więc 60 000 SF pustej ziemi i zaledwie godzinę drogi od Stambułu zbudował swoją pierwszą fabrykę tekstyliów, aby w pełni nadzorować produkcję i ograniczać niepotrzebne koszty ponoszone przez swoich klientów.",
     "Section6Headline": "WDZIĘCZNOŚĆ",
     "Section6Text1": "Założenie odnoszącej sukcesy firmy i możliwość opieki nad rodzeństwem poprzez ich zatrudnienie spełniły marzenia Cumy.",
-    "Section6Text2": "Dem FĘ±rat Karven zaczynał jako mały rodzinny sklep tekstylny w Stambule w 1991 roku. Dziś rozwinęliśmy się w zakład produkcyjny, który co miesiąc produkuje ponad 20 milionów metrów tkanin i zaopatruje cały świat za pośrednictwem silnej sieci łańcucha dostaw.",
+    "Section6Text2": "DEMFIRAT zaczynał jako mały rodzinny sklep tekstylny w Stambule w 1991 roku. Dziś rozwinęliśmy się w zakład produkcyjny, który produkuje własne tkaniny i zaopatruje cały świat za pośrednictwem silnej sieci łańcucha dostaw.",
     "Section6Text3": "Rozwój był ekscytującą i ciągle zmieniającą się podróżą. Jednak nasze podstawowe wartości zawsze pozostały takie same. Nasza powiększająca się rodzina zachęca nas do dalszego dostarczania wysokiej jakości produktów i wyjątkowej obsługi klienta."
   },
   "ContactPage": {
@@ -149,6 +149,13 @@
     "pleatDensity": "Gęstość fałd",
     "pleatType": "Typ fałdy",
     "pleatTypes": {
+      "pencil_pleat": "Fałda ołówkowa",
+      "pinch_pleat": "Fałda szczypana",
+      "wave": "Fałda falista",
+      "wave_pleat": "Fałda falista",
+      "goblet_pleat": "Fałda pucharowa",
+      "eyelet": "Oczka",
+      "grommet": "Oczka",
       "american": "Amerykańska",
       "extrafor": "Ekstrafor",
       "flat": "Płaska",
@@ -211,7 +218,7 @@
     "SearchBar": "Wpisz tutaj numer projektu."
   },
   "ReturnPolicy": {
-    "summary": "W przypadku zakupów za pośrednictwem Demfirat.com można skorzystać z prawa do odstąpienia od umowy w ciągu 14 dni od daty dostawy bez podania przyczyny. Wystarczy przesłać prośbę o odstąpienie od umowy pocztą elektroniczną, telefoniczną lub pisemną. Po otrzymaniu powiadomienia produkt musi zostać odesłany do nas w ciągu 10 dni, nieużywany i nieuszkodzony. Jeśli produkt jest wadliwy lub uszkodzony, koszt wysyłki zwrotnej pokrywamy my; w przypadku zwrotów w ramach prawa do odstąpienia od umowy koszt wysyłki ponosi klient. Zapłacona kwota zostanie zwrócona zgodnie z wybraną metodą płatności w ciągu maksymalnie 14 dni od otrzymania przez nas produktu.\n\nW przypadku produktów wykonanych według indywidualnych pomiarów zwroty nie są przyjmowane, chyba że produkt jest wadliwy. W przypadku wadliwego produktu zachowane zostają prawa do naprawy, wymiany, zniżki lub zwrotu pieniędzy. Aby uzyskać szczegółowe informacje, zapoznaj się z naszą stroną dotyczącą zwrotów i prawa do odstąpienia od umowy.",
+    "summary": "W przypadku zakupów za pośrednictwem DEMFIRAT.com można skorzystać z prawa do odstąpienia od umowy w ciągu 14 dni od daty dostawy bez podania przyczyny. Wystarczy przesłać prośbę o odstąpienie od umowy pocztą elektroniczną, telefoniczną lub pisemną. Po otrzymaniu powiadomienia produkt musi zostać odesłany do nas w ciągu 10 dni, nieużywany i nieuszkodzony. Jeśli produkt jest wadliwy lub uszkodzony, koszt wysyłki zwrotnej pokrywamy my; w przypadku zwrotów w ramach prawa do odstąpienia od umowy koszt wysyłki ponosi klient. Zapłacona kwota zostanie zwrócona zgodnie z wybraną metodą płatności w ciągu maksymalnie 14 dni od otrzymania przez nas produktu.\n\nW przypadku produktów wykonanych według indywidualnych pomiarów zwroty nie są przyjmowane, chyba że produkt jest wadliwy. W przypadku wadliwego produktu zachowane zostają prawa do naprawy, wymiany, zniżki lub zwrotu pieniędzy. Aby uzyskać szczegółowe informacje, zapoznaj się z naszą stroną dotyczącą zwrotów i prawa do odstąpienia od umowy.",
     "readMore": "Czytaj więcej",
     "delivery": {
       "text": "Wszystkie nasze produkty są przekazywane kurierowi w ciągu 1-3 dni roboczych od potwierdzenia zamówienia.",
@@ -221,10 +228,10 @@
     "fca": {
       "title": "FCA (Free Carrier) Stambuł",
       "highlight": "Bezpłatnie przy zamówieniach hurtowych powyżej 500 $",
-      "text": "Przy zamówieniach hurtowych powyżej 500 USD Demfirat bezpłatnie przekazuje towar — na warunkach FCA (Free Carrier), Incoterms® 2020 — dowolnej firmie spedycyjnej, przewoźnikowi lub magazynowi konsolidacyjnemu wybranemu przez Państwa w Stambule. Mogą Państwo zorganizować dalszy transport międzynarodowy z zaufanym partnerem logistycznym, bez żadnych dodatkowych kosztów obsługi z naszej strony.",
+      "text": "Przy zamówieniach hurtowych powyżej 500 USD DEMFIRAT bezpłatnie przekazuje towar — na warunkach FCA (Free Carrier), Incoterms® 2020 — dowolnej firmie spedycyjnej, przewoźnikowi lub magazynowi konsolidacyjnemu wybranemu przez Państwa w Stambule. Mogą Państwo zorganizować dalszy transport międzynarodowy z zaufanym partnerem logistycznym, bez żadnych dodatkowych kosztów obsługi z naszej strony.",
       "noCarrierTitle": "Nie mają Państwo przewoźnika?",
       "noCarrierText": "Jeśli nie współpracują Państwo jeszcze z przewoźnikiem w Stambule, nasz zespół chętnie poleci odpowiednią firmę na podstawie doświadczenia we współpracy z klientami międzynarodowymi.",
-      "disclaimer": "Prosimy pamiętać, że taka rekomendacja ma charakter wyłącznie pomocniczy. Demfirat nie jest stroną umowy między Państwem a przewoźnikiem i nie ponosi żadnej odpowiedzialności za ceny, jakość usług ani działania przewoźnika — niezależnie od tego, czy został on polecony przez nas, czy wybrany samodzielnie. Zgodnie z warunkami FCA ryzyko i odpowiedzialność za towar przechodzą na kupującego z chwilą przekazania go przewoźnikowi w uzgodnionym miejscu w Stambule."
+      "disclaimer": "Prosimy pamiętać, że taka rekomendacja ma charakter wyłącznie pomocniczy. DEMFIRAT nie jest stroną umowy między Państwem a przewoźnikiem i nie ponosi żadnej odpowiedzialności za ceny, jakość usług ani działania przewoźnika — niezależnie od tego, czy został on polecony przez nas, czy wybrany samodzielnie. Zgodnie z warunkami FCA ryzyko i odpowiedzialność za towar przechodzą na kupującego z chwilą przekazania go przewoźnikowi w uzgodnionym miejscu w Stambule."
     },
     "disclaimer": "Komisje Arbitrażowe i Sądy Konsumenckie: W przypadku sporów wynikających z tej umowy, możesz skierować sprawę do Komisji Arbitrażowej ds. Konsumentów.",
     "lastUpdate": "Ostatnia aktualizacja: 10 grudnia 2024",

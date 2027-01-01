@@ -53,7 +53,7 @@ export async function GET(
       });
     } else {
       return NextResponse.json(
-        { error: linkResponse.ErrorMessage || 'PDF linki alınamadı' },
+        { error: linkResponse.ErrorMessage || 'Could not get the PDF link' },
         { status: 400 }
       );
     }

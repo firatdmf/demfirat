@@ -25,7 +25,7 @@ function About() {
     en: {
       hero: {
         title: "FOUNDER'S STORY",
-        subtitle: 'Our parent company, Demfirat Karven Tekstil, was established in 1991 in Istanbul by Cuma Ozturk. Cuma was the eldest child in his family. He grew up in the east, rural side of Turkey. Due to limited resources during his childhood, he decided to pursue an entrepreneurial journey to support his family.'
+        subtitle: 'Our parent company, DEMFIRAT, was established in 1991 in Istanbul by Cuma Ozturk. Cuma was the eldest child in his family. He grew up in the east, rural side of Turkey. Due to limited resources during his childhood, he decided to pursue an entrepreneurial journey to support his family.'
       },
       timeline: [
         {
@@ -39,7 +39,7 @@ function About() {
         {
           year: '2004',
           title: 'FIRST STEP TO OVERSEAS',
-          description: 'Demfirat Karven opened its first abroad warehouse in Moscow and started supplying Turkish textiles to the Russian market, later expanding to Ukraine, Belarus, and Kazakhstan.'        },
+          description: 'DEMFIRAT opened its first abroad warehouse in Moscow and started supplying Turkish textiles to the Russian market, later expanding to Ukraine, Belarus, and Kazakhstan.'        },
         {
           year: '2014',
           title: 'MANUFACTURING',
@@ -47,17 +47,17 @@ function About() {
         {
           year: '2018',
           title: 'FACE TO FACE',
-          description: 'With the mill running at capacity, the priority shifted from supplying the market to standing in it. Demfirat Karven began exhibiting at home textile fairs around the world, meeting the buyers who had only ever seen the fabric arrive in a container. Those conversations shaped the collections that followed and turned standing wholesale accounts into long partnerships.'        },
+          description: 'With the mill running at capacity, the priority shifted from supplying the market to standing in it. DEMFIRAT began exhibiting at home textile fairs around the world, meeting the buyers who had only ever seen the fabric arrive in a container. Those conversations shaped the collections that followed and turned standing wholesale accounts into long partnerships.'        },
         {
           year: '2025',
           title: 'GRATITUDE',
-          description: 'Having started a successful company and being able take care of his family has made the dreams come true. Demfirat Karven started as a small family-run textile shop in Istanbul in 1991. Today we grew into a manufacturing plant that produces over 20 million yards of fabric every month and supplies all around the globe with its strong supply chain network. The growth has been an exciting and ever-changing journey. However, our core values have always stayed the same. Our growing family is what encourages us to continue providing high-quality products and exceptional customer service.'        }
+          description: 'Having started a successful company and being able take care of his family has made the dreams come true. DEMFIRAT started as a small family-run textile shop in Istanbul in 1991. Today we grew into a manufacturing plant that produces its own fabric and supplies all around the globe with its strong supply chain network. The growth has been an exciting and ever-changing journey. However, our core values have always stayed the same. Our growing family is what encourages us to continue providing high-quality products and exceptional customer service.'        }
       ]
     },
     tr: {
       hero: {
         title: "KURUCUNUN HİKAYESİ",
-        subtitle: 'Ana şirketimiz Demfirat Karven Tekstil, 1991 yılında İstanbul\'da Cuma Öztürk tarafından kurulmuştur. Cuma, ailesinin en büyük çocuğuydu. Türkiye\'nin doğusundaki kırsal kesimde büyüdü. Çocukluğundaki kısıtlı imkanlar nedeniyle, ailesini desteklemek için girişimcilik yolculuğuna çıkmaya karar verdi.'
+        subtitle: 'Ana şirketimiz DEMFIRAT, 1991 yılında İstanbul\'da Cuma Öztürk tarafından kurulmuştur. Cuma, ailesinin en büyük çocuğuydu. Türkiye\'nin doğusundaki kırsal kesimde büyüdü. Çocukluğundaki kısıtlı imkanlar nedeniyle, ailesini desteklemek için girişimcilik yolculuğuna çıkmaya karar verdi.'
       },
       timeline: [
         {
@@ -71,7 +71,7 @@ function About() {
         {
           year: '2004',
           title: 'YURT DIŞINA İLK ADIM',
-          description: 'Demfirat Karven, Moskova\'da ilk yurt dışı deposunu açtı ve Türk tekstillerini Rusya pazarına sunmaya başladı; daha sonra Ukrayna, Belarus ve Kazakistan\'a genişledi.'        },
+          description: 'DEMFIRAT, Moskova\'da ilk yurt dışı deposunu açtı ve Türk tekstillerini Rusya pazarına sunmaya başladı; daha sonra Ukrayna, Belarus ve Kazakistan\'a genişledi.'        },
         {
           year: '2014',
           title: 'ÜRETİM',
@@ -79,17 +79,17 @@ function About() {
         {
           year: '2018',
           title: 'YÜZ YÜZE',
-          description: 'Fabrika tam kapasiteye ulaştığında öncelik, pazara mal vermekten pazarın içinde durmaya kaydı. Demfirat Karven, dünyanın dört bir yanındaki ev tekstili fuarlarında stant açmaya başladı ve kumaşı yalnızca konteynerden çıkarken görmüş alıcılarla ilk kez yüz yüze geldi. O görüşmeler sonraki koleksiyonları şekillendirdi ve mevcut toptan hesapları uzun soluklu iş ortaklıklarına dönüştürdü.'        },
+          description: 'Fabrika tam kapasiteye ulaştığında öncelik, pazara mal vermekten pazarın içinde durmaya kaydı. DEMFIRAT, dünyanın dört bir yanındaki ev tekstili fuarlarında stant açmaya başladı ve kumaşı yalnızca konteynerden çıkarken görmüş alıcılarla ilk kez yüz yüze geldi. O görüşmeler sonraki koleksiyonları şekillendirdi ve mevcut toptan hesapları uzun soluklu iş ortaklıklarına dönüştürdü.'        },
         {
           year: '2025',
           title: 'MİNNETTARLIK',
-          description: 'Başarılı bir şirket kurmak ve ailesine bakabilmek hayallerini gerçeğe dönüştürdü. Demfirat Karven, 1991 yılında İstanbul\'da küçük bir aile tekstil dükkanı olarak başladı. Bugün her ay 20 milyon metreden fazla kumaş üreten ve güçlü tedarik zinciri ağıyla dünya geneline ürün sağlayan bir üretim tesisine dönüştük. Bu büyüme heyecan verici ve sürekli değişen bir yolculuk oldu. Ancak temel değerlerimiz her zaman aynı kaldı. Büyüyen ailemiz, yüksek kaliteli ürünler ve olağanüstü müşteri hizmeti sunmaya devam etmemiz için bizi motive ediyor.'        }
+          description: 'Başarılı bir şirket kurmak ve ailesine bakabilmek hayallerini gerçeğe dönüştürdü. DEMFIRAT, 1991 yılında İstanbul\'da küçük bir aile tekstil dükkanı olarak başladı. Bugün kendi kumaşını üreten ve güçlü tedarik zinciri ağıyla dünya geneline ürün sağlayan bir üretim tesisine dönüştük. Bu büyüme heyecan verici ve sürekli değişen bir yolculuk oldu. Ancak temel değerlerimiz her zaman aynı kaldı. Büyüyen ailemiz, yüksek kaliteli ürünler ve olağanüstü müşteri hizmeti sunmaya devam etmemiz için bizi motive ediyor.'        }
       ]
     },
     ru: {
       hero: {
         title: "ИСТОРИЯ ОСНОВАТЕЛЯ",
-        subtitle: 'Наша материнская компания Demfirat Karven Tekstil была основана в 1991 году в Стамбуле Джумой Озтюрком. Джума был старшим ребенком в семье. Он вырос в сельской местности на востоке Турции. Из-за ограниченных ресурсов в детстве он решил начать предпринимательский путь, чтобы поддержать свою семью.'
+        subtitle: 'Наша материнская компания DEMFIRAT была основана в 1991 году в Стамбуле Джумой Озтюрком. Джума был старшим ребенком в семье. Он вырос в сельской местности на востоке Турции. Из-за ограниченных ресурсов в детстве он решил начать предпринимательский путь, чтобы поддержать свою семью.'
       },
       timeline: [
         {
@@ -103,7 +103,7 @@ function About() {
         {
           year: '2004',
           title: 'ПЕРВЫЙ ШАГ ЗА РУБЕЖ',
-          description: 'Demfirat Karven открыл свой первый зарубежный склад в Москве и начал поставлять турецкий текстиль на российский рынок, позже расширившись на Украину, Беларусь и Казахстан.'        },
+          description: 'DEMFIRAT открыл свой первый зарубежный склад в Москве и начал поставлять турецкий текстиль на российский рынок, позже расширившись на Украину, Беларусь и Казахстан.'        },
         {
           year: '2014',
           title: 'ПРОИЗВОДСТВО',
@@ -111,17 +111,17 @@ function About() {
         {
           year: '2018',
           title: 'ЛИЦОМ К ЛИЦУ',
-          description: 'Когда фабрика вышла на полную мощность, задача изменилась: не просто снабжать рынок, а быть на нем представленными. Demfirat Karven начал участвовать в выставках домашнего текстиля по всему миру и впервые встретился лицом к лицу с покупателями, которые до того видели ткань только из контейнера. Эти разговоры определили следующие коллекции и превратили оптовых клиентов в долгосрочных партнеров.'        },
+          description: 'Когда фабрика вышла на полную мощность, задача изменилась: не просто снабжать рынок, а быть на нем представленными. DEMFIRAT начал участвовать в выставках домашнего текстиля по всему миру и впервые встретился лицом к лицу с покупателями, которые до того видели ткань только из контейнера. Эти разговоры определили следующие коллекции и превратили оптовых клиентов в долгосрочных партнеров.'        },
         {
           year: '2025',
           title: 'БЛАГОДАРНОСТЬ',
-          description: 'Создание успешной компании и возможность заботиться о своей семье воплотили мечты в реальность. Demfirat Karven начинался как небольшой семейный текстильный магазин в Стамбуле в 1991 году. Сегодня мы выросли в производственное предприятие, которое производит более 20 миллионов метров ткани каждый месяц и поставляет продукцию по всему миру благодаря своей мощной сети поставок. Рост был захватывающим и постоянно меняющимся путешествием. Однако наши основные ценности всегда оставались неизменными. Наша растущая семья - это то, что побуждает нас продолжать предоставлять высококачественную продукцию и исключительное обслуживание клиентов.'        }
+          description: 'Создание успешной компании и возможность заботиться о своей семье воплотили мечты в реальность. DEMFIRAT начинался как небольшой семейный текстильный магазин в Стамбуле в 1991 году. Сегодня мы выросли в производственное предприятие, которое производит собственные ткани и поставляет продукцию по всему миру благодаря своей мощной сети поставок. Рост был захватывающим и постоянно меняющимся путешествием. Однако наши основные ценности всегда оставались неизменными. Наша растущая семья - это то, что побуждает нас продолжать предоставлять высококачественную продукцию и исключительное обслуживание клиентов.'        }
       ]
     },
     pl: {
       hero: {
         title: "HISTORIA ZAŁOŻYCIELA",
-        subtitle: 'Nasza firma macierzysta, Demfirat Karven Tekstil, została założona w 1991 roku w Stambule przez Cumę Ozturka. Cuma był najstarszym dzieckiem w rodzinie. Dorastał na wiejskich terenach wschodniej Turcji. Z powodu ograniczonych zasobów w dzieciństwie postanowił rozpocząć podróż przedsiębiorczą, aby wesprzeć swoją rodzinę.'
+        subtitle: 'Nasza firma macierzysta, DEMFIRAT, została założona w 1991 roku w Stambule przez Cumę Ozturka. Cuma był najstarszym dzieckiem w rodzinie. Dorastał na wiejskich terenach wschodniej Turcji. Z powodu ograniczonych zasobów w dzieciństwie postanowił rozpocząć podróż przedsiębiorczą, aby wesprzeć swoją rodzinę.'
       },
       timeline: [
         {
@@ -135,7 +135,7 @@ function About() {
         {
           year: '2004',
           title: 'PIERWSZY KROK ZA GRANICĘ',
-          description: 'Demfirat Karven otworzył swój pierwszy zagraniczny magazyn w Moskwie i zaczął dostarczać tureckie tekstylia na rynek rosyjski, później rozszerzając działalność na Ukrainę, Białoruś i Kazachstan.'        },
+          description: 'DEMFIRAT otworzył swój pierwszy zagraniczny magazyn w Moskwie i zaczął dostarczać tureckie tekstylia na rynek rosyjski, później rozszerzając działalność na Ukrainę, Białoruś i Kazachstan.'        },
         {
           year: '2014',
           title: 'PRODUKCJA',
@@ -143,11 +143,11 @@ function About() {
         {
           year: '2018',
           title: 'TWARZĄ W TWARZ',
-          description: 'Gdy tkalnia osiągnęła pełną moc, priorytet przesunął się z zaopatrywania rynku na obecność na nim. Demfirat Karven zaczął wystawiać się na targach tekstyliów domowych na całym świecie, spotykając kupców, którzy wcześniej widzieli tkaninę dopiero po rozładunku kontenera. Te rozmowy ukształtowały kolejne kolekcje i zmieniły stałych odbiorców hurtowych w długoletnich partnerów.'        },
+          description: 'Gdy tkalnia osiągnęła pełną moc, priorytet przesunął się z zaopatrywania rynku na obecność na nim. DEMFIRAT zaczął wystawiać się na targach tekstyliów domowych na całym świecie, spotykając kupców, którzy wcześniej widzieli tkaninę dopiero po rozładunku kontenera. Te rozmowy ukształtowały kolejne kolekcje i zmieniły stałych odbiorców hurtowych w długoletnich partnerów.'        },
         {
           year: '2025',
           title: 'WDZIĘCZNOŚĆ',
-          description: 'Założenie udanej firmy i możliwość zaopiekowania się rodziną sprawiły, że marzenia się spełniły. Demfirat Karven zaczynał jako mały rodzinny sklep tekstylny w Stambule w 1991 roku. Dziś wyrosliśmy na zakład produkcyjny, który produkuje ponad 20 milionów metrów tkaniny miesięcznie i dostarcza produkty na cały świat dzięki silnej sieci dostaw. Wzrost był ekscytującą i stale zmieniającą się podróżą. Jednak nasze podstawowe wartości zawsze pozostawały takie same. Nasza rosnąca rodzina jest tym, co motywuje nas do dalszego dostarczania wysokiej jakości produktów i wyjątkowej obsługi klienta.'        }
+          description: 'Założenie udanej firmy i możliwość zaopiekowania się rodziną sprawiły, że marzenia się spełniły. DEMFIRAT zaczynał jako mały rodzinny sklep tekstylny w Stambule w 1991 roku. Dziś wyrosliśmy na zakład produkcyjny, który produkuje własne tkaniny i dostarcza produkty na cały świat dzięki silnej sieci dostaw. Wzrost był ekscytującą i stale zmieniającą się podróżą. Jednak nasze podstawowe wartości zawsze pozostawały takie same. Nasza rosnąca rodzina jest tym, co motywuje nas do dalszego dostarczania wysokiej jakości produktów i wyjątkowej obsługi klienta.'        }
       ]
     }
   };

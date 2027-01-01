@@ -149,7 +149,7 @@ Perdenin penceremde nasıl duracağını gösteren resim üret.`;
             console.error('Gemini API error:', response.status, errorText);
 
             return NextResponse.json(
-                { success: false, error: `AI hatası: ${response.status}` },
+                { success: false, error: 'server' },
                 { status: 500 }
             );
         }
@@ -179,7 +179,7 @@ Perdenin penceremde nasıl duracağını gösteren resim üret.`;
             return NextResponse.json(
                 {
                     success: false,
-                    error: textResponse || 'Görsel oluşturulamadı. Pencereli bir oda fotoğrafı deneyin.'
+                    error: 'no_picture'
                 },
                 { status: 400 }
             );
@@ -193,7 +193,7 @@ Perdenin penceremde nasıl duracağını gösteren resim üret.`;
     } catch (error) {
         console.error('API error:', error);
         return NextResponse.json(
-            { success: false, error: 'Hata: ' + (error instanceof Error ? error.message : 'Bilinmeyen') },
+            { success: false, error: 'server' },
             { status: 500 }
         );
     }

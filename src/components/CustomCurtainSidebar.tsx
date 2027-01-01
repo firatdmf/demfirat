@@ -206,6 +206,8 @@ export default function CustomCurtainSidebar({
       setStockError(
         locale === 'tr'
           ? `Yetersiz stok! Gerekli: ${requiredMeters.toFixed(2)}m, Mevcut: ${availableMeters.toFixed(2)}m`
+          : locale === 'ru' ? `Недостаточно на складе! Требуется: ${requiredMeters.toFixed(2)} м, доступно: ${availableMeters.toFixed(2)} м`
+          : locale === 'pl' ? `Niewystarczające zapasy! Wymagane: ${requiredMeters.toFixed(2)} m, dostępne: ${availableMeters.toFixed(2)} m`
           : `Insufficient stock! Required: ${requiredMeters.toFixed(2)}m, Available: ${availableMeters.toFixed(2)}m`
       );
       setIsStockSufficient(false);
@@ -247,6 +249,8 @@ export default function CustomCurtainSidebar({
       setHeightError(
         locale === 'tr'
           ? `Maksimum yükseklik ${maxHeight} cm olabilir.`
+          : locale === 'ru' ? `Максимальная высота — ${maxHeight} см.`
+          : locale === 'pl' ? `Maksymalna wysokość to ${maxHeight} cm.`
           : `Maximum height can be ${maxHeight} cm.`
       );
       setIsHeightValid(false);
@@ -520,7 +524,7 @@ export default function CustomCurtainSidebar({
             <div className={classes.section}>
               <label className={classes.label}>
                 <FaInfoCircle className={classes.icon} />
-                {locale === 'tr' ? 'Mevcut Stok' : 'Available Stock'}
+                {locale === 'tr' ? 'Mevcut Stok' : locale === 'ru' ? 'В наличии' : locale === 'pl' ? 'Dostępny zapas' : 'Available Stock'}
               </label>
               <div className={classes.stockBadge}>
                 {(() => {

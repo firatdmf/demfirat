@@ -556,8 +556,8 @@ export default function CartPage() {
                             'wave': { tr: 'Dalga Pile', ru: 'Волнообразная складка', pl: 'Fałda falista', en: 'Wave Pleat' },
                             'wave_pleat': { tr: 'Dalga Pile', ru: 'Волнообразная складка', pl: 'Fałda falista', en: 'Wave Pleat' },
                             'goblet_pleat': { tr: 'Kadeh Pile', ru: 'Бокальная складка', pl: 'Fałda pucharowa', en: 'Goblet Pleat' },
-                            'eyelet': { tr: 'Halkalı', ru: 'С люверсами', pl: 'Z oczkami', en: 'Eyelet' },
-                            'grommet': { tr: 'Halkalı', ru: 'С люверсами', pl: 'Z oczkami', en: 'Eyelet' },
+                            'eyelet': { tr: 'Halkalı', ru: 'Люверсы', pl: 'Oczka', en: 'Grommet' },
+                            'grommet': { tr: 'Halkalı', ru: 'Люверсы', pl: 'Oczka', en: 'Grommet' },
                           }[item.custom_attributes.pleatType]?.[locale === 'tr' ? 'tr' : locale === 'ru' ? 'ru' : locale === 'pl' ? 'pl' : 'en'] || item.custom_attributes.pleatType.replace(/_/g, ' ')}
                         </span>
                       )}

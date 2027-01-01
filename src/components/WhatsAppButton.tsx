@@ -13,11 +13,13 @@ export default function WhatsAppButton() {
 
     const message = locale === 'tr'
         ? 'Merhaba, bir siparişle ilgili bilgi almak istiyorum.'
+        : locale === 'ru' ? 'Здравствуйте! Хочу получить информацию о заказе.'
+        : locale === 'pl' ? 'Dzień dobry, chcę uzyskać informacje o składaniu zamówienia.'
         : 'Hello, I would like some information about placing an order.';
 
     const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-    const label = locale === 'tr' ? "WhatsApp'tan yazın" : 'Chat on WhatsApp';
+    const label = locale === 'tr' ? "WhatsApp'tan yazın" : locale === 'ru' ? 'Написать в WhatsApp' : locale === 'pl' ? 'Napisz na WhatsApp' : 'Chat on WhatsApp';
 
     return (
         <a

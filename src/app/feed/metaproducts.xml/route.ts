@@ -200,9 +200,9 @@ export async function GET() {
         let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
   <channel>
-    <title>Demfirat Karven Ürün Kataloğu</title>
+    <title>DEMFIRAT | Karven Ürün Kataloğu</title>
     <link>https://www.demfirat.com</link>
-    <description>Demfirat Karven ürün kataloğu - Meta/Google Ads</description>
+    <description>DEMFIRAT | Karven ürün kataloğu - Meta/Google Ads</description>
 `;
 
         for (const product of allProducts) {

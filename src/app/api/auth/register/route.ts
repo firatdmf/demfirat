@@ -1,12 +1,13 @@
 
 import { NextResponse } from 'next/server';
 import { sendEmail } from '@/lib/email';
+import { verifyEmail } from '@/lib/authEmail';
 import jwt from 'jsonwebtoken';
 import { authSecret } from '@/lib/authSecret';
 
 export async function POST(request: Request) {
   try {
-    const { name, email, username, password, company_name, phone, country } = await request.json();
+    const { name, email, username, password, company_name, phone, country, locale } = await request.json();
 
     // Basic validation: a business name or a contact name is enough.
     if (!(name || company_name) || !email || !username || !password) {
@@ -56,18 +57,8 @@ export async function POST(request: Request) {
     );
 
     // Send verification email
-    const verifyUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/verify-email?token=${token}`;
-
-    await sendEmail(
-      email,
-      'Verify Your Email',
-      `
-        <h1>Welcome to Demfirat Karven!</h1>
-        <p>Please verify your email address by clicking the link below:</p>
-        <a href="${verifyUrl}">${verifyUrl}</a>
-        <p>This link will expire in 24 hours.</p>
-      `
-    );
+    const mail = verifyEmail(token, locale);
+    await sendEmail(email, mail.subject, mail.html);
 
     return NextResponse.json({
       message: 'Registration successful. Please check your email to verify your account.',

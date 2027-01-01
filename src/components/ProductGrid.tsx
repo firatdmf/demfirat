@@ -248,8 +248,8 @@ function ProductGridView({ products, product_variants, product_variant_attribute
             locale === 'pl' ? 'Katalog został wysłany na Twój e-mail!' :
               'The catalog is on its way to your inbox.');
       } else {
-        const errData = await response.json();
-        throw new Error(errData.error || (locale === 'tr' ? 'Gönderim başarısız oldu.' : 'Sending failed. Please try again.'));
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error);
       }
     } catch (error: any) {
       console.error('Catalog email error:', error);
@@ -664,7 +664,7 @@ function ProductGridView({ products, product_variants, product_variant_attribute
               scroll={false}
               className={`${classes.categoryTab} ${activeCurtainFilter === 'tulle' && !activeFabricType ? classes.categoryTabActive : ''}`}
             >
-              {locale === 'tr' ? 'Tüm Tül Perdeler' : 'All Tulle Curtains'}
+              {locale === 'tr' ? 'Tüm Tül Perdeler' : locale === 'ru' ? 'Весь тюль' : locale === 'pl' ? 'Wszystkie firany' : 'All Tulle Curtains'}
               <span className={classes.tabCount}>{tabCounts.tulle}</span>
             </Link>
             <Link
@@ -674,7 +674,7 @@ function ProductGridView({ products, product_variants, product_variant_attribute
               className={`${classes.categoryTab} ${activeFabricType === 'embroidery' ? classes.categoryTabActive : ''}`}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" /></svg>
-              {locale === 'tr' ? 'Nakışlı Tül Perdeler' : 'Embroidered Tulle'}
+              {locale === 'tr' ? 'Nakışlı Tül Perdeler' : locale === 'ru' ? 'Вышитый тюль' : locale === 'pl' ? 'Firany haftowane' : 'Embroidered Tulle'}
               <span className={classes.tabCount}>{tabCounts.embroidery}</span>
             </Link>
             <Link
@@ -684,7 +684,7 @@ function ProductGridView({ products, product_variants, product_variant_attribute
               className={`${classes.categoryTab} ${activeFabricType === 'solid' ? classes.categoryTabActive : ''}`}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="3" y1="12" x2="21" y2="12" /></svg>
-              {locale === 'tr' ? 'Düz Modeller' : 'Solid Patterns'}
+              {locale === 'tr' ? 'Düz Modeller' : locale === 'ru' ? 'Гладкие модели' : locale === 'pl' ? 'Gładkie wzory' : 'Solid Patterns'}
               <span className={classes.tabCount}>{tabCounts.solid}</span>
             </Link>
             <Link
@@ -694,7 +694,7 @@ function ProductGridView({ products, product_variants, product_variant_attribute
               className={`${classes.categoryTab} ${activeFabricType === 'blackout' ? classes.categoryTabActive : ''}`}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="9" /><path d="M12 3a9 9 0 010 18" fill="currentColor" opacity="0.3" /></svg>
-              {locale === 'tr' ? 'Fon Perdeler' : 'Blackout'}
+              {locale === 'tr' ? 'Fon Perdeler' : locale === 'ru' ? 'Блэкаут' : locale === 'pl' ? 'Zaciemniające' : 'Blackout'}
               <span className={classes.tabCount}>{tabCounts.blackout}</span>
             </Link>
             <Link
@@ -704,7 +704,7 @@ function ProductGridView({ products, product_variants, product_variant_attribute
               className={`${classes.categoryTab} ${activeCurtainFilter === 'rustic' ? classes.categoryTabActive : ''}`}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 6h18M5 6v12a2 2 0 002 2h10a2 2 0 002-2V6M9 10v6M12 10v6M15 10v6" /></svg>
-              {locale === 'tr' ? 'Rustik Perdeler' : 'Rustic Curtains'}
+              {locale === 'tr' ? 'Rustik Perdeler' : locale === 'ru' ? 'Рустикальные шторы' : locale === 'pl' ? 'Zasłony rustykalne' : 'Rustic Curtains'}
               <span className={classes.tabCount}>{tabCounts.rustic}</span>
             </Link>
           </div>
@@ -931,7 +931,7 @@ function ProductGridView({ products, product_variants, product_variant_attribute
                         <input
                           type="number"
                           className={classes.priceInput}
-                          placeholder={locale === 'tr' ? 'En Az' : 'Min'}
+                          placeholder={locale === 'tr' ? 'En Az' : locale === 'ru' ? 'От' : locale === 'pl' ? 'Od' : 'Min'}
                           value={tempPriceMin}
                           onChange={(e) => { setTempPriceMin(e.target.value); setTempActivePriceRange(''); }}
                         />
@@ -939,7 +939,7 @@ function ProductGridView({ products, product_variants, product_variant_attribute
                         <input
                           type="number"
                           className={classes.priceInput}
-                          placeholder={locale === 'tr' ? 'En Çok' : 'Max'}
+                          placeholder={locale === 'tr' ? 'En Çok' : locale === 'ru' ? 'До' : locale === 'pl' ? 'Do' : 'Max'}
                           value={tempPriceMax}
                           onChange={(e) => { setTempPriceMax(e.target.value); setTempActivePriceRange(''); }}
                         />
@@ -1124,7 +1124,7 @@ function ProductGridView({ products, product_variants, product_variant_attribute
                     <input
                       type="number"
                       className={classes.priceInput}
-                      placeholder={locale === 'tr' ? 'En Az' : 'Min'}
+                      placeholder={locale === 'tr' ? 'En Az' : locale === 'ru' ? 'От' : locale === 'pl' ? 'Od' : 'Min'}
                       value={priceMin}
                       onChange={(e) => { setPriceMin(e.target.value); setActivePriceRange(''); }}
                     />
@@ -1132,7 +1132,7 @@ function ProductGridView({ products, product_variants, product_variant_attribute
                     <input
                       type="number"
                       className={classes.priceInput}
-                      placeholder={locale === 'tr' ? 'En Çok' : 'Max'}
+                      placeholder={locale === 'tr' ? 'En Çok' : locale === 'ru' ? 'До' : locale === 'pl' ? 'Do' : 'Max'}
                       value={priceMax}
                       onChange={(e) => { setPriceMax(e.target.value); setActivePriceRange(''); }}
                     />

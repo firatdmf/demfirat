@@ -9,7 +9,7 @@
 
 ## 1️⃣ PROJE ÖZETİ
 
-**DEMFIRAT KARVEN**, Dem Fırat Karven Tekstil şirketi tarafından işletilen premium ev tekstili e-ticaret platformudur. Türkiye'nin en büyük kumaş üreticilerinden biri olan şirket, nakışlı tül perdeleri, döşemelik kumaşlar ve diğer ev tekstili ürünlerini online olarak satmaktadır.
+**DEMFIRAT KARVEN**, DEMFIRAT şirketi tarafından işletilen premium ev tekstili e-ticaret platformudur. Türkiye'nin en büyük kumaş üreticilerinden biri olan şirket, nakışlı tül perdeleri, döşemelik kumaşlar ve diğer ev tekstili ürünlerini online olarak satmaktadır.
 
 ### Şirket Bilgileri
 - **Kuruluş**: 1991 (İstanbul)
@@ -1276,7 +1276,7 @@ Bu proje, modern web teknolojilerini kullanarak **enterprise-grade** e-ticaret p
 **Son Güncelleme**: 16 Aralık 2024  
 **Versiyon**: 0.1.0  
 **Geliştirici**: Enes (Founder's Son) + AI Assistant  
-**Lisans**: Tüm hakları saklıdır © Dem Fırat Karven Tekstil
+**Lisans**: Tüm hakları saklıdır © DEMFIRAT
 
 ---
 

@@ -11,6 +11,7 @@ import Link from 'next/link';
 import CountryPicker from '@/components/CountryPicker';
 import PhoneInput from '@/components/PhoneInput';
 import { defaultCountry } from '@/lib/visitorCountry';
+import { errorText } from '@/lib/errorText';
 
 // The wholesale sign-up form. A business name or a contact name is enough,
 // and the email is required (it signs in and verifies the account); the
@@ -91,7 +92,7 @@ const translations = {
     phone: 'Telefon',
     country: 'Kraj',
     password: 'Hasło (min. 6 znaków)',
-    nameRequired: 'Enter a business name or a contact name',
+    nameRequired: 'Podaj nazwę firmy lub osobę kontaktową',
     submit: 'Utwórz konto',
     submitting: 'Tworzenie konta...',
     haveAccount: 'Masz już konto?',
@@ -157,13 +158,14 @@ export default function RegisterPage() {
           company_name: formData.companyName,
           phone: formData.phone,
           country: formData.country,
+          locale,
         }),
       });
 
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.error || t.genericError);
+        setError(errorText(data.error, locale, t.genericError));
         setLoading(false);
         return;
       }

@@ -1,5 +1,6 @@
 import { Order, OrderItem } from "@/lib/interfaces";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import RateProductButton from "@/components/RateProductButton";
 
 function getStatusClass(status: string) {
@@ -30,7 +31,14 @@ function getStatusClass(status: string) {
 }
 
 export default async function Page(props: PageProps<'/[locale]/order/[order_id]'>) {
-    const { order_id } = await props.params;
+    const { order_id, locale } = await props.params;
+    const t = await getTranslations({ locale, namespace: 'OrderTracking' });
+    const tCurtain = await getTranslations({ locale, namespace: 'CustomCurtain' });
+    // Older orders spell it "pinch pleat", newer ones "pinch_pleat"
+    const pleatName = (type: string) => {
+        const key = `pleatTypes.${type.trim().replace(/ /g, '_')}`;
+        return t.has(key) ? t(key) : type.replace(/_/g, ' ');
+    };
     const nejum_api_link = new URL(`${process.env.NEXT_PUBLIC_NEJUM_API_URL}/operating/api/get_order_status/${order_id}`);
     const nejum_response = await fetch(nejum_api_link)
     let order: Order = {} as Order;
@@ -77,39 +85,29 @@ export default async function Page(props: PageProps<'/[locale]/order/[order_id]'
                                             {item.is_custom_curtain && (
                                                 <div className="flex flex-col items-start gap-1 mt-1">
                                                     <span className="inline-block px-2 py-0.5 bg-purple-600 text-white text-xs font-bold rounded-full">
-                                                        ✂️ ÖZEL PERDE
+                                                        ✂️ {t('customCurtain')}
                                                     </span>
                                                     {item.custom_attributes && (
                                                         <div className="text-xs text-gray-600 text-left mt-1 bg-purple-50 p-2 rounded">
                                                             {item.custom_attributes.width && item.custom_attributes.height && (
-                                                                <p className="mb-0.5">📏 Boyut: {item.custom_attributes.width}cm x {item.custom_attributes.height}cm</p>
+                                                                <p className="mb-0.5">📏 {t('dimensions')}: {item.custom_attributes.width}cm x {item.custom_attributes.height}cm</p>
                                                             )}
                                                             {item.custom_attributes.pleat_type && (
-                                                                <p className="mb-0.5">🧵 Pile: {{
-                                                                    'pencil_pleat': 'Sık Pile',
-                                                                    'pencil pleat': 'Sık Pile',
-                                                                    'pinch_pleat': 'Tutam Pile',
-                                                                    'pinch pleat': 'Tutam Pile',
-                                                                    'wave': 'Dalga Pile',
-                                                                    'wave_pleat': 'Dalga Pile',
-                                                                    'goblet_pleat': 'Kadeh Pile',
-                                                                    'eyelet': 'Halkalı',
-                                                                    'grommet': 'Halkalı',
-                                                                }[item.custom_attributes.pleat_type] || item.custom_attributes.pleat_type}</p>
+                                                                <p className="mb-0.5">🧵 {t('pleatType')}: {pleatName(item.custom_attributes.pleat_type)}</p>
                                                             )}
                                                             {item.custom_attributes.pleat_density && (
-                                                                <p className="mb-0.5">📊 Pile Sıklığı: {item.custom_attributes.pleat_density}</p>
+                                                                <p className="mb-0.5">📊 {t('pleatDensity')}: {item.custom_attributes.pleat_density}</p>
                                                             )}
                                                             {item.custom_attributes.mounting_type && (
-                                                                <p className="mb-0.5">🔧 Montaj: {item.custom_attributes.mounting_type === 'cornice' ? 'Korniş' : 'Rustik'}</p>
+                                                                <p className="mb-0.5">🔧 {t('mountingType')}: {t(item.custom_attributes.mounting_type === 'cornice' ? 'mountingTypes.cornice' : 'mountingTypes.rustic')}</p>
                                                             )}
                                                             {item.custom_attributes.wing_type && (
-                                                                <p>🔧 Montaj Tipi: {item.custom_attributes.wing_type === 'single' ? 'Tek Kanat' : 'Çift Kanat'}</p>
+                                                                <p>🔧 {tCurtain('wing')}: {tCurtain(item.custom_attributes.wing_type === 'single' ? 'singleWing' : 'doubleWing')}</p>
                                                             )}
                                                         </div>
                                                     )}
                                                     {item.custom_fabric_used_meters && (
-                                                        <p className="text-xs text-purple-700 font-medium">🧶 Kumaş: {item.custom_fabric_used_meters} metre</p>
+                                                        <p className="text-xs text-purple-700 font-medium">🧶 {tCurtain('fabricUsage')}: {item.custom_fabric_used_meters} {tCurtain('meter')}</p>
                                                     )}
                                                 </div>
                                             )}

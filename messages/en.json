@@ -1,7 +1,7 @@
 {
   "AboutUsPage": {
     "Section1Headline": "FOUNDER'S STORY",
-    "Section1Text": "Our parent company, Dem Fırat Karven Tekstil, was established in 1991 in Istanbul by Cuma Ozturk. Cuma was the eldest child in a family with 21 kids. He grew up near the Iranian border on the rural side of Turkey. Because of the lack of resources during his childhood, he dropped out of school at the age of nine and started working at local shops.",
+    "Section1Text": "Our parent company, DEMFIRAT, was established in 1991 in Istanbul by Cuma Ozturk. Cuma was the eldest child in a family with 21 kids. He grew up near the Iranian border on the rural side of Turkey. Because of the lack of resources during his childhood, he dropped out of school at the age of nine and started working at local shops.",
     "Section2Headline": "BROAD SHOULDERS",
     "Section2Text1": "Cuma's parents' negligence and being the eldest among his siblings left him with an immense responsibility to work hard and provide for his family. So to make money fast, he started crossing the Iranian border as a kid to buy goods at a cheaper rate, then brought and traded them in Turkey.",
     "Section2Text2": "Yet, after getting caught numerously and punished by the authorities, he knew he needed to find a long-term, less risky alternative. So at 13, he moved to the West of Turkey all by himself for better job opportunities. After a decade of hard, laborious work at construction sites, restaurants, and retail shops on the West side of the country, in 1991, at the age of 23, he opened his first textile shop in Laleli, Istanbul, with a business partner. However, in 1997, when his first child was born (that's me!), the partners had disagreements, leading them to separate ways.",
@@ -13,7 +13,7 @@
     "Section5Text": "Soon Cuma's manufacturing partners could not meet his growing market demand. So, he acquired 60,000 SF of empty land and built his first textile mill just an hour from Istanbul to fully supervise the production and cut unnecessary costs bearing his clients.",
     "Section6Headline": "GRATITUDE",
     "Section6Text1": "Having started a successful company and being able take care of his siblings by employing them has made Cuma's dreams come true.",
-    "Section6Text2": "Dem Fırat Karven started as a small family-run textile shop in Istanbul in 1991. Today we grew into a manufacturing plant that produces over 20 million yards of fabric every month and supplies all around the globe with its strong supply chain network.",
+    "Section6Text2": "DEMFIRAT started as a small family-run textile shop in Istanbul in 1991. Today we grew into a manufacturing plant that produces its own fabric and supplies all around the globe with its strong supply chain network.",
     "Section6Text3": "The growth has been an exciting and ever-changing journey. However, our core values have always stayed the same. Our growing family is what encourages us to continue providing high-quality products and exceptional customer service."
   },
   "ContactPage": {
@@ -149,6 +149,13 @@
     "pleatDensity": "Pleat Density",
     "pleatType": "Pleat Type",
     "pleatTypes": {
+      "pencil_pleat": "Pencil Pleat",
+      "pinch_pleat": "Pinch Pleat",
+      "wave": "Wave Pleat",
+      "wave_pleat": "Wave Pleat",
+      "goblet_pleat": "Goblet Pleat",
+      "eyelet": "Grommet",
+      "grommet": "Grommet",
       "american": "American",
       "extrafor": "Extrafor",
       "flat": "Flat",
@@ -162,14 +169,14 @@
     "searching": "Searching...",
     "shippedAt": "Shipped Date",
     "status": {
-      "cancelled": "[TRANSLATE] İptal Edildi",
+      "cancelled": "Cancelled",
       "confirmed": "Confirmed",
       "delivered": "Delivered",
       "in_transit": "In Transit",
-      "out_for_delivery": "[TRANSLATE] Dağıtımda",
+      "out_for_delivery": "Out for Delivery",
       "pending": "Pending",
       "preparing": "Preparing",
-      "returned": "[TRANSLATE] İade Edildi",
+      "returned": "Returned",
       "shipped": "Shipped"
     },
     "subtitle": "Enter your order number to track your order status",
@@ -216,7 +223,7 @@
     "SearchBar": "Enter the design number here."
   },
   "ReturnPolicy": {
-    "summary": "For your purchases via Demfirat.com, you can exercise your right of withdrawal within 14 days from the date of delivery without giving any reason. It is sufficient to convey your withdrawal request via e-mail, telephone, or written notification. After the notification, the product must be sent to us within 10 days, unused and undamaged. If the product is faulty or defective, the return shipping fee is covered by us; for returns within the scope of the right of withdrawal, the shipping fee belongs to the customer. The amount you paid will be refunded according to your payment method within 14 days at the latest after the product is received by us.\n\nFor products produced with personalized measurements, returns are not accepted unless the product is faulty. In the case of a defective product, your rights to repair, replacement, discount, or refund are reserved. For detailed information, you can review our relevant return and withdrawal rights page.",
+    "summary": "For your purchases via DEMFIRAT.com, you can exercise your right of withdrawal within 14 days from the date of delivery without giving any reason. It is sufficient to convey your withdrawal request via e-mail, telephone, or written notification. After the notification, the product must be sent to us within 10 days, unused and undamaged. If the product is faulty or defective, the return shipping fee is covered by us; for returns within the scope of the right of withdrawal, the shipping fee belongs to the customer. The amount you paid will be refunded according to your payment method within 14 days at the latest after the product is received by us.\n\nFor products produced with personalized measurements, returns are not accepted unless the product is faulty. In the case of a defective product, your rights to repair, replacement, discount, or refund are reserved. For detailed information, you can review our relevant return and withdrawal rights page.",
     "readMore": "Read More",
     "delivery": {
       "text": "All our products are delivered to the courier within 1-3 business days after order confirmation.",
@@ -226,10 +233,10 @@
     "fca": {
       "title": "FCA (Free Carrier) Istanbul",
       "highlight": "Free on wholesale orders over $500",
-      "text": "On wholesale orders over $500 USD, Demfirat hands off your goods free of charge — under FCA (Free Carrier), Incoterms® 2020 — to any carrier, freight forwarder, or consolidation warehouse of your choice within Istanbul. You're free to arrange the onward international leg with your own trusted logistics partner, at no handling cost from us.",
+      "text": "On wholesale orders over $500 USD, DEMFIRAT hands off your goods free of charge — under FCA (Free Carrier), Incoterms® 2020 — to any carrier, freight forwarder, or consolidation warehouse of your choice within Istanbul. You're free to arrange the onward international leg with your own trusted logistics partner, at no handling cost from us.",
       "noCarrierTitle": "No carrier yet?",
       "noCarrierText": "If you don't already work with a carrier in Istanbul, our team is glad to recommend one based on our experience with international buyers.",
-      "disclaimer": "Please note that any such recommendation is offered purely as a courtesy. Demfirat is not a party to the agreement between you and the carrier, and accepts no liability or responsibility for that carrier's pricing, service quality, or performance — whether recommended by us or chosen independently. In line with FCA terms, risk and responsibility for the goods transfer to the buyer once they are handed over to the carrier at the agreed location in Istanbul."
+      "disclaimer": "Please note that any such recommendation is offered purely as a courtesy. DEMFIRAT is not a party to the agreement between you and the carrier, and accepts no liability or responsibility for that carrier's pricing, service quality, or performance — whether recommended by us or chosen independently. In line with FCA terms, risk and responsibility for the goods transfer to the buyer once they are handed over to the carrier at the agreed location in Istanbul."
     },
     "disclaimer": "Consumer Arbitration Committees and Consumer Courts: In case of disputes arising from this contract, you can apply to the Consumer Arbitration Committee or Consumer Court in your place of residence or where the transaction took place, within the monetary limits announced annually by the Ministry of Trade.",
     "lastUpdate": "Last update: December 10, 2024",

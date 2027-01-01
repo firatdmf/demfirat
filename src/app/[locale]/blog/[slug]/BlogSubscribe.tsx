@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { errorText } from '@/lib/errorText';
 import classes from './page.module.css';
 
 type Lang = 'en' | 'tr' | 'ru' | 'pl';
@@ -70,7 +71,7 @@ export default function BlogSubscribe({ locale }: { locale: Lang }) {
                 setEmail('');
             } else {
                 setStatus('error');
-                setMessage(data.error || text.failed[locale]);
+                setMessage(errorText(data.error, locale, text.failed[locale]));
             }
         } catch {
             setStatus('error');

@@ -15,7 +15,7 @@ interface CatalogLeadModalProps {
 const translations = {
     tr: {
         title: 'Kataloğunuzu İndirin',
-        subtitle: 'Bilgilerinizi girin, Karven & Demfirat PDF kataloğunu anında e-posta adresinize gönderelim.',
+        subtitle: 'Bilgilerinizi girin, DEMFIRAT | Karven PDF kataloğunu anında e-posta adresinize gönderelim.',
         name: 'Ad Soyad',
         namePlaceholder: 'Örn: Ayşe Yılmaz',
         phone: 'Telefon Numarası',
@@ -31,7 +31,7 @@ const translations = {
     },
     en: {
         title: 'Download Your Catalog',
-        subtitle: 'Enter your details and we will email you the Karven & Demfirat PDF catalog right away.',
+        subtitle: 'Enter your details and we will email you the DEMFIRAT | Karven PDF catalog right away.',
         name: 'Full Name',
         namePlaceholder: 'e.g. Jane Smith',
         phone: 'Phone Number',
@@ -47,7 +47,7 @@ const translations = {
     },
     ru: {
         title: 'Скачайте каталог',
-        subtitle: 'Оставьте свои данные, и мы сразу отправим PDF-каталог Karven & Demfirat на вашу почту.',
+        subtitle: 'Оставьте свои данные, и мы сразу отправим PDF-каталог DEMFIRAT | Karven на вашу почту.',
         name: 'Имя и фамилия',
         namePlaceholder: 'Напр.: Анна Иванова',
         phone: 'Номер телефона',
@@ -63,7 +63,7 @@ const translations = {
     },
     pl: {
         title: 'Pobierz katalog',
-        subtitle: 'Podaj swoje dane, a od razu wyślemy katalog PDF Karven & Demfirat na Twój e-mail.',
+        subtitle: 'Podaj swoje dane, a od razu wyślemy katalog PDF DEMFIRAT | Karven na Twój e-mail.',
         name: 'Imię i nazwisko',
         namePlaceholder: 'Np. Anna Kowalska',
         phone: 'Numer telefonu',
@@ -109,7 +109,8 @@ export function CatalogLeadModal({ isOpen, onClose, onSubmit, isLoading, locale 
             setEmail('');
             setPhone('');
         } catch (err: any) {
-            setError(err.message || t.genericError);
+            // A TypeError is the browser's own "Failed to fetch", in English
+            setError((!(err instanceof TypeError) && err.message) || t.genericError);
         }
     };
 

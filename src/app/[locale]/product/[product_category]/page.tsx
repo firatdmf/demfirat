@@ -40,39 +40,39 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   // Calculate generic localized title
   const categoryName = getCategoryName(product_category, locale);
 
-  // SEO metadata block — title format avoids competing with homepage for "Demfirat Karven" brand queries
+  // SEO metadata block — title format avoids competing with homepage for "DEMFIRAT | Karven" brand queries
   const categoryDescriptions: Record<string, Record<string, string>> = {
     curtain: {
-      tr: `Demfirat Karven perde koleksiyonu: tül perdeler, fon perdeler ve rustik hazır perdeler tek sayfada. Yüzlerce model, renk ve desen.`,
-      en: `The Demfirat Karven curtain collection: tulle, blackout and ready-made rustic curtains in one place. Hundreds of patterns, colors and designs.`,
-      ru: `Коллекция штор Demfirat Karven: тюль, шторы блэкаут и готовые рустикальные шторы на одной странице. Сотни узоров, цветов и дизайнов.`,
-      pl: `Kolekcja zasłon Demfirat Karven: firany, zasłony zaciemniające i gotowe zasłony rustykalne w jednym miejscu. Setki wzorów, kolorów i projektów.`,
+      tr: `DEMFIRAT | Karven perde koleksiyonu: tül perdeler, fon perdeler ve rustik hazır perdeler tek sayfada. Yüzlerce model, renk ve desen.`,
+      en: `The DEMFIRAT | Karven curtain collection: tulle, blackout and ready-made rustic curtains in one place. Hundreds of patterns, colors and designs.`,
+      ru: `Коллекция штор DEMFIRAT | Karven: тюль, шторы блэкаут и готовые рустикальные шторы на одной странице. Сотни узоров, цветов и дизайнов.`,
+      pl: `Kolekcja zasłon DEMFIRAT | Karven: firany, zasłony zaciemniające i gotowe zasłony rustykalne w jednym miejscu. Setki wzorów, kolorów i projektów.`,
     },
     fabric: {
-      tr: `Demfirat Karven'in özel kumaş ve tül perde koleksiyonunu keşfedin. Yüzlerce model, renk ve desen seçeneği ile hayalinizdeki perdeyi tasarlayın.`,
-      en: `Explore Demfirat Karven's exclusive fabric & tulle curtain collection. Hundreds of patterns, colors, and designs to create your dream curtain.`,
-      ru: `Откройте для себя эксклюзивную коллекцию тканей и тюлевых штор Demfirat Karven. Сотни узоров, цветов и дизайнов для создания штор вашей мечты.`,
-      pl: `Odkryj ekskluzywną kolekcję tkanin i firan Demfirat Karven. Setki wzorów, kolorów i projektów, aby stworzyć wymarzone zasłony.`,
+      tr: `DEMFIRAT | Karven'in özel kumaş ve tül perde koleksiyonunu keşfedin. Yüzlerce model, renk ve desen seçeneği ile hayalinizdeki perdeyi tasarlayın.`,
+      en: `Explore DEMFIRAT | Karven's exclusive fabric & tulle curtain collection. Hundreds of patterns, colors, and designs to create your dream curtain.`,
+      ru: `Откройте для себя эксклюзивную коллекцию тканей и тюлевых штор DEMFIRAT | Karven. Сотни узоров, цветов и дизайнов для создания штор вашей мечты.`,
+      pl: `Odkryj ekskluzywną kolekcję tkanin i firan DEMFIRAT | Karven. Setki wzorów, kolorów i projektów, aby stworzyć wymarzone zasłony.`,
     },
     'ready-made_curtain': {
-      tr: `Demfirat Karven hazır perde koleksiyonu. Kaliteli kumaşlar, zarif tasarımlar ve hızlı teslimat ile evinizi güzelleştirin.`,
-      en: `Demfirat Karven ready-made curtain collection. Quality fabrics, elegant designs, and fast delivery to beautify your home.`,
-      ru: `Коллекция готовых штор Demfirat Karven. Качественные ткани, элегантные дизайны и быстрая доставка для украшения вашего дома.`,
-      pl: `Kolekcja gotowych zasłon Demfirat Karven. Wysokiej jakości tkaniny, eleganckie wzory i szybka dostawa, by upiększyć Twój dom.`,
+      tr: `DEMFIRAT | Karven hazır perde koleksiyonu. Kaliteli kumaşlar, zarif tasarımlar ve hızlı teslimat ile evinizi güzelleştirin.`,
+      en: `DEMFIRAT | Karven ready-made curtain collection. Quality fabrics, elegant designs, and fast delivery to beautify your home.`,
+      ru: `Коллекция готовых штор DEMFIRAT | Karven. Качественные ткани, элегантные дизайны и быстрая доставка для украшения вашего дома.`,
+      pl: `Kolekcja gotowych zasłon DEMFIRAT | Karven. Wysokiej jakości tkaniny, eleganckie wzory i szybka dostawa, by upiększyć Twój dom.`,
     },
     bedding: {
-      tr: `Demfirat Karven yatak tekstili koleksiyonu: saten nevresim takımları. 1991'den beri Türkiye'de üretiyoruz.`,
-      en: `The Demfirat Karven bedding collection: sateen duvet cover sets from a Turkish home textile maker, in business since 1991.`,
-      ru: `Коллекция постельного белья Demfirat Karven: комплекты из сатина от турецкого производителя домашнего текстиля, работающего с 1991 года.`,
+      tr: `DEMFIRAT | Karven yatak tekstili koleksiyonu: saten nevresim takımları. 1991'den beri Türkiye'de üretiyoruz.`,
+      en: `The DEMFIRAT | Karven bedding collection: sateen duvet cover sets from a Turkish home textile maker, in business since 1991.`,
+      ru: `Коллекция постельного белья DEMFIRAT | Karven: комплекты из сатина от турецкого производителя домашнего текстиля, работающего с 1991 года.`,
     },
   };
 
   const descriptionText = categoryDescriptions[product_category]?.[locale]
-    || `Shop the finest collection of ${categoryName.toLowerCase()} at Demfirat Karven.`;
+    || `Shop the finest collection of ${categoryName.toLowerCase()} at DEMFIRAT | Karven.`;
 
   return {
     // Russian-speaking clients know the brand as Karven.
-    title: `${categoryName} | ${locale === 'ru' ? 'DEMFIRAT KARVEN' : 'DEMFIRAT'}`,
+    title: `${categoryName} | ${locale === 'ru' ? 'DEMFIRAT | Karven' : 'DEMFIRAT'}`,
     description: descriptionText,
     alternates: pageAlternates(locale, `/product/${product_category}`),
     // If heavy filters are active, do not index the permutation, but follow the product links

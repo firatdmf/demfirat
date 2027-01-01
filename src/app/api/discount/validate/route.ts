@@ -5,7 +5,7 @@ export async function POST(request: NextRequest) {
         const { code } = await request.json();
 
         if (!code) {
-            return NextResponse.json({ success: false, error: 'Kod girilmedi' }, { status: 400 });
+            return NextResponse.json({ success: false, error: 'no_code' }, { status: 400 });
         }
 
         // Call Django backend to validate discount code
@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     } catch (error) {
         console.error('Discount code validation error:', error);
         return NextResponse.json(
-            { success: false, error: 'İndirim kodu doğrulanamadı' },
+            { success: false, error: 'server' },
             { status: 500 }
         );
     }

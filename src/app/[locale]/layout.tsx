@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.demfirat.com'),
   title: "DEMFIRAT | Karven Home Collection",
   description: "Your premium home textiles provider.",
-  openGraph: { type: 'website', siteName: 'DEMFIRAT KARVEN', images: [SHARE_IMAGE] },
+  openGraph: { type: 'website', siteName: 'DEMFIRAT | Karven', images: [SHARE_IMAGE] },
 };
 export default async function RootLayout(props: LayoutProps<'/[locale]'>) {
   const params = await props.params;

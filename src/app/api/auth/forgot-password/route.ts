@@ -1,12 +1,13 @@
 
 import { NextResponse } from 'next/server';
 import { sendEmail } from '@/lib/email';
+import { resetPasswordEmail } from '@/lib/authEmail';
 import jwt from 'jsonwebtoken';
 import { authSecret } from '@/lib/authSecret';
 
 export async function POST(request: Request) {
     try {
-        const { email } = await request.json();
+        const { email, locale } = await request.json();
 
         if (!email) {
             return NextResponse.json({ error: 'Email is required' }, { status: 400 });
@@ -50,21 +51,14 @@ export async function POST(request: Request) {
         );
 
         // Send email
-        const resetUrl = `${process.env.NEXT_PUBLIC_BASE_URL}/reset-password?token=${token}`;
         console.log(`[ForgotPassword] Sending reset email to: ${user.email}`);
 
-        const emailResult = await sendEmail(
-            user.email,
-            'Reset Your Password',
-            `
-        <p>Hello <strong>${user.name || user.email.split('@')[0]}</strong>,</p>
-        <p>You requested a password reset.</p>
-        <p><strong>Your username:</strong> ${user.username}</p>
-        <p>Click the link below to reset your password:</p>
-        <a href="${resetUrl}">${resetUrl}</a>
-        <p>This link will expire in 1 hour.</p>
-      `
+        const mail = resetPasswordEmail(
+            { name: user.name || user.email.split('@')[0], username: user.username },
+            token,
+            locale
         );
+        const emailResult = await sendEmail(user.email, mail.subject, mail.html);
 
         console.log('[ForgotPassword] Email send result:', emailResult);
 

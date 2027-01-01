@@ -17,17 +17,17 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
   const title = 'DEMFIRAT | Karven Home Collection';
 
   const descriptions: Record<string, string> = {
-    tr: "Demfirat Karven'den kumaş, perde, tül ve yatak tekstili. 1991'den beri Türkiye'de üretiliyor. Koleksiyonlarımızı inceleyin ve hayalinizdeki perdeyi tasarlayın.",
-    en: 'Fabrics, curtains, tulle and bedding by Demfirat Karven, made in Türkiye since 1991. Explore our collections and design your dream curtain.',
-    ru: 'Ткани, шторы, тюль и постельное бельё от Demfirat Karven. Производство в Турции с 1991 года. Откройте наши коллекции и создайте штору мечты.',
-    pl: 'Tkaniny, zasłony, firany i pościel od Demfirat Karven, produkowane w Turcji od 1991 roku. Poznaj nasze kolekcje i zaprojektuj wymarzoną zasłonę.',
+    tr: "DEMFIRAT | Karven'den kumaş, perde, tül ve yatak tekstili. 1991'den beri Türkiye'de üretiliyor. Koleksiyonlarımızı inceleyin ve hayalinizdeki perdeyi tasarlayın.",
+    en: 'Fabrics, curtains, tulle and bedding by DEMFIRAT | Karven, made in Türkiye since 1991. Explore our collections and design your dream curtain.',
+    ru: 'Ткани, шторы, тюль и постельное бельё от DEMFIRAT | Karven. Производство в Турции с 1991 года. Откройте наши коллекции и создайте штору мечты.',
+    pl: 'Tkaniny, zasłony, firany i pościel od DEMFIRAT | Karven, produkowane w Turcji od 1991 roku. Poznaj nasze kolekcje i zaprojektuj wymarzoną zasłonę.',
   };
 
   const keywords: Record<string, string> = {
-    tr: 'Demfirat, Karven, Demfirat, perde, tül, kumaş, ev tekstili, lüks perde, özel dikim perde, hazır perde, Türk perde üreticisi, nakışlı perde',
-    en: 'Demfirat, Karven, Demfirat, curtain, tulle, fabric, home textiles, luxury curtains, custom curtains, ready-made curtains, Turkish curtain manufacturer',
-    ru: 'Demfirat, Karven, Дем Фырат, шторы, тюль, ткани, домашний текстиль, роскошные шторы, шторы на заказ, турецкий производитель штор',
-    pl: 'Demfirat, Karven, Demfirat, zasłony, firany, tkaniny, tekstylia domowe, luksusowe zasłony, zasłony na wymiar, turecki producent zasłon',
+    tr: 'DEMFIRAT, Karven, DEMFIRAT, perde, tül, kumaş, ev tekstili, lüks perde, özel dikim perde, hazır perde, Türk perde üreticisi, nakışlı perde',
+    en: 'DEMFIRAT, Karven, DEMFIRAT, curtain, tulle, fabric, home textiles, luxury curtains, custom curtains, ready-made curtains, Turkish curtain manufacturer',
+    ru: 'DEMFIRAT, Karven, Дем Фырат, шторы, тюль, ткани, домашний текстиль, роскошные шторы, шторы на заказ, турецкий производитель штор',
+    pl: 'DEMFIRAT, Karven, DEMFIRAT, zasłony, firany, tkaniny, tekstylia domowe, luksusowe zasłony, zasłony na wymiar, turecki producent zasłon',
   };
 
   return {
@@ -39,7 +39,7 @@ export async function generateMetadata(props: PageProps<'/[locale]'>): Promise<M
       title,
       description: descriptions[locale] || descriptions['en'],
       url: canonicalUrl,
-      siteName: 'DEMFIRAT KARVEN',
+      siteName: 'DEMFIRAT | Karven',
       locale: locale === 'tr' ? 'tr_TR' : locale === 'ru' ? 'ru_RU' : locale === 'pl' ? 'pl_PL' : 'en_US',
       type: 'website',
       images: [SHARE_IMAGE],
@@ -161,8 +161,8 @@ export default async function Home(props: PageProps<'/[locale]'>) {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.demfirat.com'}/#organization`,
-    name: 'DEMFIRAT KARVEN',
-    alternateName: ['Demfirat', 'Demfirat Karven', 'Karven Home', 'Demfirat Karven', 'Karven Home Decor'],
+    name: 'DEMFIRAT',
+    alternateName: ['DEMFIRAT', 'DEMFIRAT Karven', 'Karven Home', 'DEMFIRAT Karven', 'Karven Home Decor'],
     url: 'https://www.demfirat.com',
     logo: {
       '@type': 'ImageObject',
@@ -172,8 +172,10 @@ export default async function Home(props: PageProps<'/[locale]'>) {
     },
     image: brandMediaUrl(BRAND_MEDIA.searchLogo),
     description: locale === 'tr'
-      ? "1991'den beri lüks ev tekstili, tül ve perde üretimi yapan Demfirat Karven."
-      : 'Demfirat Karven — luxury home textiles, tulle, and curtain manufacturer since 1991.',
+      ? "1991'den beri lüks ev tekstili, tül ve perde üretimi yapan DEMFIRAT."
+      : locale === 'ru' ? 'DEMFIRAT — производитель роскошного домашнего текстиля, тюля и штор с 1991 года.'
+      : locale === 'pl' ? 'DEMFIRAT — producent luksusowych tekstyliów domowych, firan i zasłon od 1991 roku.'
+      : 'DEMFIRAT — luxury home textiles, tulle, and curtain manufacturer since 1991.',
     foundingDate: '1991',
     founder: {
       '@type': 'Person',
@@ -196,8 +198,8 @@ export default async function Home(props: PageProps<'/[locale]'>) {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     '@id': `${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.demfirat.com'}/#website`,
-    name: 'DEMFIRAT KARVEN',
-    alternateName: 'Demfirat Karven',
+    name: 'DEMFIRAT | Karven',
+    alternateName: 'DEMFIRAT Karven',
     url: 'https://www.demfirat.com',
     publisher: {
       '@id': `${process.env.NEXT_PUBLIC_BASE_URL || 'https://www.demfirat.com'}/#organization`,
@@ -220,7 +222,7 @@ export default async function Home(props: PageProps<'/[locale]'>) {
       {
         '@type': 'ListItem',
         position: 1,
-        name: locale === 'tr' ? 'Ana Sayfa' : 'Home',
+        name: locale === 'tr' ? 'Ana Sayfa' : locale === 'ru' ? 'Главная' : locale === 'pl' ? 'Strona główna' : 'Home',
         item: pageUrl(locale),
       },
     ],

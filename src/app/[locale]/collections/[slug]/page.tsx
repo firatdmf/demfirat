@@ -41,7 +41,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const title = data?.collection?.title || slug;
   return {
     // Russian-speaking clients know the brand as Karven.
-    title: `${title} | ${locale === 'ru' ? 'DEMFIRAT KARVEN' : 'DEMFIRAT'}`,
+    title: `${title} | ${locale === 'ru' ? 'DEMFIRAT | Karven' : 'DEMFIRAT'}`,
     description: data?.collection?.description || undefined,
     alternates: pageAlternates(locale, `/collections/${slug}`),
   };

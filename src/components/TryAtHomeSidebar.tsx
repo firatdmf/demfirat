@@ -3,6 +3,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { FaTimes, FaCamera, FaUpload, FaDownload, FaRedo, FaSpinner } from 'react-icons/fa';
 import classes from './TryAtHomeSidebar.module.css';
+import { errorText } from '@/lib/errorText';
 
 interface TryAtHomeSidebarProps {
     isOpen: boolean;
@@ -171,7 +172,7 @@ export default function TryAtHomeSidebar({
             if (data.success && data.generatedImage) {
                 setGeneratedImage(data.generatedImage);
             } else {
-                setError(data.error || t('error'));
+                setError(errorText(data.error, locale, t('error')));
             }
         } catch (err) {
             console.error('Try at home error:', err);

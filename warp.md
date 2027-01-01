@@ -4,7 +4,7 @@
 
 **DEMFIRAT KARVEN** - Premium ev tekstili e-ticaret platformu. Next.js 15.5.0 ile geliştirilmiş, çok dilli (4 dil), ürün kataloğu ve CRM özellikleri içeren full-stack web uygulaması.
 
-**Şirket Hikayesi**: Dem Fırat Karven Tekstil, 1991'de İstanbul'da Cuma Öztürk tarafından kuruldu. Küçük bir aile tekstil dükkanından başlayarak, kendi kumaşını üreten bir üretim tesisine dönüştü.
+**Şirket Hikayesi**: DEMFIRAT, 1991'de İstanbul'da Cuma Öztürk tarafından kuruldu. Küçük bir aile tekstil dükkanından başlayarak, kendi kumaşını üreten bir üretim tesisine dönüştü.
 
 ---
 
@@ -375,7 +375,7 @@ NODE_PATH=/src/app/[locale]
 
 ## 👥 Şirket Bilgileri
 
-**Şirket Adı**: Dem Fırat Karven Tekstil  
+**Şirket Adı**: DEMFIRAT  
 **Kuruluş**: 1991, İstanbul  
 **Fabrika**: 60,000 SF, İstanbul yakınları  
 **Ürün Kategorileri**:
@@ -450,7 +450,7 @@ Proje şu an aktif geliştirme aşamasında. TODO listesindeki görevler için k
 
 ## 📄 Lisans
 
-Tüm hakları saklıdır © Dem Fırat Karven Tekstil
+Tüm hakları saklıdır © DEMFIRAT
 
 ---
 

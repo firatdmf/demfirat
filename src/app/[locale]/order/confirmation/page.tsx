@@ -43,8 +43,8 @@ export default function OrderConfirmationPage() {
         const trackingItems = parsedOrderData.cartItems?.map((item: any) => ({
           product_id: item.product_sku || item.sku || item.id,
           id: item.product_sku || item.sku || item.id,
-          title: item.product?.title || item.title || item.name || 'Ürün',
-          name: item.product?.title || item.title || item.name || 'Ürün',
+          title: item.product?.title || item.title || item.name || 'Product',
+          name: item.product?.title || item.title || item.name || 'Product',
           category: 'product',
           price: parseFloat(item.price || item.product?.price) || 0,
           quantity: parseInt(item.quantity) || 1

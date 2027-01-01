@@ -2,7 +2,7 @@
 
 import { useSession } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState, useEffect } from 'react';
 import classes from './page.module.css';
 import { FaUser, FaEnvelope, FaPhone, FaMapMarkerAlt, FaBirthdayCake, FaSave, FaEdit, FaLock, FaTimes, FaCheck, FaUserCircle, FaBoxOpen, FaTruck, FaClock, FaCog, FaBox, FaTimesCircle, FaChevronRight, FaCreditCard, FaBell, FaGlobe, FaPalette, FaLink, FaStar } from 'react-icons/fa';
@@ -69,6 +69,7 @@ import CountryPicker from '@/components/CountryPicker';
 import PhoneInput, { formatPhone } from '@/components/PhoneInput';
 import { countryName } from '@/lib/countries';
 import { defaultCountry } from '@/lib/visitorCountry';
+import { errorText } from '@/lib/errorText';
 
 // Reviews Tab Content Component
 interface UserReview {
@@ -135,7 +136,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
   }, [userId]);
 
   const handleDeleteReview = async (reviewId: number) => {
-    if (!confirm(locale === 'tr' ? 'Bu değerlendirmeyi silmek istediğinize emin misiniz?' : 'Are you sure you want to delete this review?')) return;
+    if (!confirm(locale === 'tr' ? 'Bu değerlendirmeyi silmek istediğinize emin misiniz?' : locale === 'ru' ? 'Вы уверены, что хотите удалить этот отзыв?' : locale === 'pl' ? 'Czy na pewno chcesz usunąć tę opinię?' : 'Are you sure you want to delete this review?')) return;
 
     try {
       const response = await erpFetch(
@@ -144,11 +145,11 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
       );
       if (response.ok) {
         setReviews(prev => prev.filter(r => r.id !== reviewId));
-        onShowToast('success', locale === 'tr' ? 'Değerlendirme silindi' : 'Review deleted');
+        onShowToast('success', locale === 'tr' ? 'Değerlendirme silindi' : locale === 'ru' ? 'Отзыв удалён' : locale === 'pl' ? 'Opinia została usunięta' : 'Review deleted');
       }
     } catch (error) {
       console.error('Error deleting review:', error);
-      onShowToast('error', locale === 'tr' ? 'Silinemedi' : 'Failed to delete');
+      onShowToast('error', locale === 'tr' ? 'Silinemedi' : locale === 'ru' ? 'Не удалось удалить' : locale === 'pl' ? 'Nie udało się usunąć' : 'Failed to delete');
     }
   };
 
@@ -160,7 +161,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString(locale === 'tr' ? 'tr-TR' : 'en-US', {
+    return date.toLocaleDateString(locale === 'tr' ? 'tr-TR' : locale === 'ru' ? 'ru-RU' : locale === 'pl' ? 'pl-PL' : 'en-US', {
       year: 'numeric', month: 'long', day: 'numeric'
     });
   };
@@ -189,7 +190,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
 
   const pendingItems = getPendingItems();
 
-  if (loading) return <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>{locale === 'tr' ? 'Yükleniyor...' : 'Loading...'}</div>;
+  if (loading) return <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>{locale === 'tr' ? 'Yükleniyor...' : locale === 'ru' ? 'Загрузка...' : locale === 'pl' ? 'Ładowanie...' : 'Loading...'}</div>;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -257,7 +258,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
                 <div style={{ flex: 1 }}>
                   <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '1rem', fontWeight: 600, color: 'var(--text-dark)' }}>{item.product_title}</h4>
                   <div style={{ display: 'flex', gap: '1rem', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-                    <span>{locale === 'tr' ? 'Sipariş Tarihi:' : 'Order Date:'} {formatDate(item.order_date)}</span>
+                    <span>{locale === 'tr' ? 'Sipariş Tarihi:' : locale === 'ru' ? 'Дата заказа:' : locale === 'pl' ? 'Data zamówienia:' : 'Order Date:'} {formatDate(item.order_date)}</span>
                   </div>
                 </div>
                 <RateProductButton
@@ -280,7 +281,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           {reviews.length === 0 ? (
             <div style={{ padding: '3rem 2rem', textAlign: 'center', color: 'var(--gray-400)' }}>
-              <p>{locale === 'tr' ? 'Henüz değerlendirme yapmadınız.' : 'You have not written any reviews yet.'}</p>
+              <p>{locale === 'tr' ? 'Henüz değerlendirme yapmadınız.' : locale === 'ru' ? 'Вы ещё не оставили ни одного отзыва.' : locale === 'pl' ? 'Nie masz jeszcze żadnych opinii.' : 'You have not written any reviews yet.'}</p>
             </div>
           ) : (
             reviews.map((review) => (
@@ -315,7 +316,7 @@ function ReviewsTabContent({ userId, locale, onShowToast, t }: { userId: number;
                         fontSize: '0.8rem'
                       }}
                     >
-                      {locale === 'tr' ? 'Sil' : 'Delete'}
+                      {locale === 'tr' ? 'Sil' : locale === 'ru' ? 'Удалить' : locale === 'pl' ? 'Usuń' : 'Delete'}
                     </button>
                   </div>
                   {review.comment && (
@@ -339,6 +340,7 @@ export default function ProfilePage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const locale = useLocale();
+  const tOrder = useTranslations('OrderTracking');
   const [isEditing, setIsEditing] = useState(false);
   const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -583,7 +585,7 @@ export default function ProfilePage() {
   const formatPrice = (price: string | null, currency: string) => {
     if (!price) return t('notAvailable');
     const numPrice = parseFloat(price);
-    return new Intl.NumberFormat(locale === 'tr' ? 'tr-TR' : 'en-US', {
+    return new Intl.NumberFormat(locale === 'tr' ? 'tr-TR' : locale === 'ru' ? 'ru-RU' : locale === 'pl' ? 'pl-PL' : 'en-US', {
       style: 'currency', currency: currency || 'TRY',
     }).format(numPrice);
   };
@@ -764,27 +766,27 @@ export default function ProfilePage() {
     try {
       // Validate required fields
       if (!newAddress.title.trim()) {
-        alert(t('addressTitle') + ' ' + (locale === 'tr' ? 'gerekli' : 'is required'));
+        alert(t('addressTitle') + ' ' + (locale === 'tr' ? 'gerekli' : locale === 'ru' ? '— обязательное поле' : locale === 'pl' ? '— pole wymagane' : 'is required'));
         return;
       }
       if (!newAddress.first_name.trim() || !newAddress.last_name.trim()) {
-        alert(t('fullName') + ' ' + (locale === 'tr' ? 'gerekli' : 'is required'));
+        alert(t('fullName') + ' ' + (locale === 'tr' ? 'gerekli' : locale === 'ru' ? '— обязательное поле' : locale === 'pl' ? '— pole wymagane' : 'is required'));
         return;
       }
       if (!newAddress.phone.trim()) {
-        alert(t('phone') + ' ' + (locale === 'tr' ? 'gerekli' : 'is required'));
+        alert(t('phone') + ' ' + (locale === 'tr' ? 'gerekli' : locale === 'ru' ? '— обязательное поле' : locale === 'pl' ? '— pole wymagane' : 'is required'));
         return;
       }
       if (!newAddress.address.trim()) {
-        alert(t('addressLine') + ' ' + (locale === 'tr' ? 'gerekli' : 'is required'));
+        alert(t('addressLine') + ' ' + (locale === 'tr' ? 'gerekli' : locale === 'ru' ? '— обязательное поле' : locale === 'pl' ? '— pole wymagane' : 'is required'));
         return;
       }
       if (!newAddress.city.trim()) {
-        alert(t('city') + ' ' + (locale === 'tr' ? 'gerekli' : 'is required'));
+        alert(t('city') + ' ' + (locale === 'tr' ? 'gerekli' : locale === 'ru' ? '— обязательное поле' : locale === 'pl' ? '— pole wymagane' : 'is required'));
         return;
       }
       if (!newAddress.country.trim()) {
-        alert(t('country') + ' ' + (locale === 'tr' ? 'gerekli' : 'is required'));
+        alert(t('country') + ' ' + (locale === 'tr' ? 'gerekli' : locale === 'ru' ? '— обязательное поле' : locale === 'pl' ? '— pole wymagane' : 'is required'));
         return;
       }
 
@@ -867,11 +869,10 @@ export default function ProfilePage() {
       setIsAddingAddress(false);
     } catch (error: any) {
       console.error('Error adding address:', error);
-      showToast('error', locale === 'tr'
-        ? 'Adres kaydedilemedi: ' + (error.message || 'Bilinmeyen hata')
-        : locale === 'ru' ? 'Не удалось сохранить адрес: ' + (error.message || 'Неизвестная ошибка')
-          : locale === 'pl' ? 'Nie udało się zapisać adresu: ' + (error.message || 'Nieznany błąd')
-            : 'Failed to save address: ' + (error.message || 'Unknown error'));
+      showToast('error', locale === 'tr' ? 'Adres kaydedilemedi'
+        : locale === 'ru' ? 'Не удалось сохранить адрес'
+          : locale === 'pl' ? 'Nie udało się zapisać adresu'
+            : 'Failed to save address');
     } finally {
       setLoading(false);
     }
@@ -1080,7 +1081,7 @@ export default function ProfilePage() {
     } catch (error: any) {
       console.error('Error changing password:', error);
       // Show the specific error message from backend if available
-      showToast('error', error.message || t('passwordError'));
+      showToast('error', errorText(error.message, locale, t('passwordError')));
     } finally {
       setPasswordLoading(false);
     }
@@ -1343,7 +1344,7 @@ export default function ProfilePage() {
                           value={newAddress.title}
                           onChange={(e) => setNewAddress({ ...newAddress, title: e.target.value })}
                           className={classes.input}
-                          placeholder={locale === 'tr' ? 'Ev, İş, vb.' : 'Home, Work, etc.'}
+                          placeholder={locale === 'tr' ? 'Ev, İş, vb.' : locale === 'ru' ? 'Дом, работа и т. д.' : locale === 'pl' ? 'Dom, praca itp.' : 'Home, Work, etc.'}
                         />
                       </div>
                     </div>
@@ -1387,7 +1388,7 @@ export default function ProfilePage() {
                         value={newAddress.address}
                         onChange={(e) => setNewAddress({ ...newAddress, address: e.target.value })}
                         className={classes.input}
-                        placeholder={locale === 'tr' ? 'Sokak, Mahalle, No' : 'Street, District, No'}
+                        placeholder={locale === 'tr' ? 'Sokak, Mahalle, No' : locale === 'ru' ? 'Улица, район, дом' : locale === 'pl' ? 'Ulica, dzielnica, numer' : 'Street, District, No'}
                       />
                     </div>
 
@@ -1485,7 +1486,7 @@ export default function ProfilePage() {
                               value={newAddress.city}
                               onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })}
                               className={classes.input}
-                              placeholder={locale === 'tr' ? 'İstanbul' : 'City'}
+                              placeholder={locale === 'tr' ? 'İstanbul' : locale === 'ru' ? 'Город' : locale === 'pl' ? 'Miasto' : 'City'}
                             />
                           </div>
 
@@ -1496,7 +1497,7 @@ export default function ProfilePage() {
                               value={newAddress.state}
                               onChange={(e) => setNewAddress({ ...newAddress, state: e.target.value })}
                               className={classes.input}
-                              placeholder={locale === 'tr' ? 'İl/Bölge' : 'State/Province'}
+                              placeholder={locale === 'tr' ? 'İl/Bölge' : locale === 'ru' ? 'Область/регион' : locale === 'pl' ? 'Województwo/region' : 'State/Province'}
                             />
                           </div>
                         </div>
@@ -1966,7 +1967,7 @@ export default function ProfilePage() {
                                     borderRadius: '9999px',
                                     marginBottom: '0.4rem'
                                   }}>
-                                    ✂️ ÖZEL PERDE
+                                    ✂️ {tOrder('customCurtain')}
                                   </span>
                                   {item.custom_attributes && (
                                     <div style={{
@@ -1981,13 +1982,13 @@ export default function ProfilePage() {
                                         <div>📏 {item.custom_attributes.width}cm x {item.custom_attributes.height}cm</div>
                                       )}
                                       {item.custom_attributes.pleat_type && (
-                                        <div>🧵 Pile: {item.custom_attributes.pleat_type}</div>
+                                        <div>🧵 {tOrder('pleatType')}: {tOrder.has(`pleatTypes.${item.custom_attributes.pleat_type}`) ? tOrder(`pleatTypes.${item.custom_attributes.pleat_type}`) : item.custom_attributes.pleat_type}</div>
                                       )}
                                       {item.custom_attributes.pleat_density && (
-                                        <div>📊 Pile Sıklığı: {item.custom_attributes.pleat_density}</div>
+                                        <div>📊 {tOrder('pleatDensity')}: {item.custom_attributes.pleat_density}</div>
                                       )}
                                       {item.custom_attributes.mounting_type && (
-                                        <div>🔧 {item.custom_attributes.mounting_type === 'cornice' ? 'Korniş' : 'Rustik'}</div>
+                                        <div>🔧 {tOrder(item.custom_attributes.mounting_type === 'cornice' ? 'mountingTypes.cornice' : 'mountingTypes.rustic')}</div>
                                       )}
                                       {item.custom_fabric_used_meters && (
                                         <div style={{ fontWeight: 600, color: '#7c3aed' }}>🧶 {item.custom_fabric_used_meters}m</div>

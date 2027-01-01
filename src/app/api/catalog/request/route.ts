@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { buildCatalogProducts } from '@/lib/catalogProducts';
+import { catalogText } from '@/lib/catalogEmail';
 import { resolveCategories } from '@/lib/productCategories';
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_NEJUM_API_URL || 'http://127.0.0.1:8000';
@@ -9,11 +10,13 @@ const BACKEND_URL = process.env.NEXT_PUBLIC_NEJUM_API_URL || 'http://127.0.0.1:8
 // filtered down to; here there is no grid, so we fetch the full curtain range
 // server-side and hand it to the same endpoint. Keeps the lead payload tiny.
 export async function POST(request: NextRequest) {
+    let say = catalogText('en');
     try {
         const { email, name, phone, locale, recaptchaToken } = await request.json();
+        say = catalogText(locale);
 
         if (!email || !name || !phone) {
-            return NextResponse.json({ success: false, error: 'Eksik bilgi' }, { status: 400 });
+            return NextResponse.json({ success: false, error: say.missing }, { status: 400 });
         }
 
         const categories = resolveCategories('curtain');
@@ -47,7 +50,7 @@ export async function POST(request: NextRequest) {
         );
 
         if (products.length === 0) {
-            return NextResponse.json({ success: false, error: 'Katalog oluşturulamadı' }, { status: 502 });
+            return NextResponse.json({ success: false, error: say.failed }, { status: 502 });
         }
 
         // Reuse the existing lead + PDF + email pipeline rather than repeating it.
@@ -65,6 +68,6 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(result, { status: emailResponse.status });
     } catch (error) {
         console.error('[Catalog Request] Unexpected error:', error);
-        return NextResponse.json({ success: false, error: 'Bir hata oluştu' }, { status: 500 });
+        return NextResponse.json({ success: false, error: say.failed }, { status: 500 });
     }
 }

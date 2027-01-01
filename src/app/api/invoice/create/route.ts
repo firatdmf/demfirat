@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: response.ErrorMessage || 'Fatura oluşturulamadı'
+          error: response.ErrorMessage || 'Could not create the invoice'
         },
         { status: 400 }
       );
@@ -103,7 +103,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: false,
-        error: 'Fatura oluşturulamadı',
+        error: 'Could not create the invoice',
         details: error.message
       },
       { status: 500 }

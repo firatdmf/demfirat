@@ -120,8 +120,8 @@ function ProductDetailCardView({
   const valueLabel = (attributeName: string, value: string): string => {
     const sizeMatch = value.match(/(\d+)\s*x\s*(\d+)/i);
     if (sizeMatch && ['size', 'boyut', 'beden', 'ölçü', 'size per panel'].includes(attributeName.toLowerCase())) {
-      const wL = locale === 'tr' ? 'En' : 'W';
-      const hL = locale === 'tr' ? 'Boy' : 'H';
+      const wL = locale === 'tr' ? 'En' : locale === 'ru' ? 'Ш' : locale === 'pl' ? 'Szer.' : 'W';
+      const hL = locale === 'tr' ? 'Boy' : locale === 'ru' ? 'В' : locale === 'pl' ? 'Wys.' : 'H';
       if (sizeUnit === 'in') {
         return `${wL}: ${cmToInch(Number(sizeMatch[1]))}″ × ${hL}: ${cmToInch(Number(sizeMatch[2]))}″`;
       }
@@ -874,7 +874,7 @@ function ProductDetailCardView({
 
     // Check if variant selection is required but missing
     if (product_variants && product_variants.length > 0 && !selectedVariant && !isCustomCurtainIntent) {
-      alert(locale === 'tr' ? 'Lütfen gerekli seçimleri yapınız (kumaş, renk vb.).' : 'Please select the required options (fabric, color, etc.).');
+      alert(locale === 'tr' ? 'Lütfen gerekli seçimleri yapınız (kumaş, renk vb.).' : locale === 'ru' ? 'Выберите необходимые параметры (ткань, цвет и т. д.).' : locale === 'pl' ? 'Wybierz wymagane opcje (tkanina, kolor itp.).' : 'Please select the required options (fabric, color, etc.).');
       return false;
     }
 
@@ -1034,8 +1034,10 @@ function ProductDetailCardView({
     if (totalRequiredFabric > availableQty) {
       alert(
         locale === 'tr'
-          ? `Yetersiz stok! Gerekli: ${totalRequiredFabric.toFixed(2)}m, Mevcut: ${availableQty}cm`
-          : `Insufficient stock! Required: ${totalRequiredFabric.toFixed(2)}m, Available: ${availableQty}cm`
+          ? `Yetersiz stok! Gerekli: ${totalRequiredFabric.toFixed(2)}m, Mevcut: ${availableQty}m`
+          : locale === 'ru' ? `Недостаточно на складе! Требуется: ${totalRequiredFabric.toFixed(2)} м, доступно: ${availableQty} м`
+          : locale === 'pl' ? `Niewystarczające zapasy! Wymagane: ${totalRequiredFabric.toFixed(2)} m, dostępne: ${availableQty} m`
+          : `Insufficient stock! Required: ${totalRequiredFabric.toFixed(2)}m, Available: ${availableQty}m`
       );
       return;
     }
@@ -1690,7 +1692,7 @@ function ProductDetailCardView({
                     {isBed ? (
                       hasBedSizeAttr ? (
                         <div className={classes.sizeGuideLink} onClick={() => setShowBedSizeGuide(true)}>
-                          {locale === 'tr' ? 'Ölçü Rehberi' : 'Size Guide'}
+                          {locale === 'tr' ? 'Ölçü Rehberi' : locale === 'ru' ? 'Таблица размеров' : locale === 'pl' ? 'Przewodnik po rozmiarach' : 'Size Guide'}
                         </div>
                       ) : <span />
                     ) : (
@@ -1831,8 +1833,8 @@ function ProductDetailCardView({
                         {panelWidth && panelHeight && (
                           <p className={classes.panelInfoSize}>
                             {sizeUnit === 'in'
-                              ? (locale === 'tr' ? `Tek panel: En ${cmToInch(Number(panelWidth))}″ × Boy ${cmToInch(Number(panelHeight))}″` : `Each panel: W ${cmToInch(Number(panelWidth))}″ × H ${cmToInch(Number(panelHeight))}″`)
-                              : (locale === 'tr' ? `Tek panel: En ${panelWidth} cm × Boy ${panelHeight} cm` : `Each panel: W ${panelWidth} cm × H ${panelHeight} cm`)
+                              ? (locale === 'tr' ? `Tek panel: En ${cmToInch(Number(panelWidth))}″ × Boy ${cmToInch(Number(panelHeight))}″` : locale === 'ru' ? `Одна панель: Ш ${cmToInch(Number(panelWidth))}″ × В ${cmToInch(Number(panelHeight))}″` : locale === 'pl' ? `Jeden panel: szer. ${cmToInch(Number(panelWidth))}″ × wys. ${cmToInch(Number(panelHeight))}″` : `Each panel: W ${cmToInch(Number(panelWidth))}″ × H ${cmToInch(Number(panelHeight))}″`)
+                              : (locale === 'tr' ? `Tek panel: En ${panelWidth} cm × Boy ${panelHeight} cm` : locale === 'ru' ? `Одна панель: Ш ${panelWidth} см × В ${panelHeight} см` : locale === 'pl' ? `Jeden panel: szer. ${panelWidth} cm × wys. ${panelHeight} cm` : `Each panel: W ${panelWidth} cm × H ${panelHeight} cm`)
                             }
                           </p>
                         )}
@@ -1987,7 +1989,7 @@ function ProductDetailCardView({
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0" />
                     </svg>
-                    {isAdding ? (locale === 'tr' ? 'Ekleniyor...' : 'Adding...') : t(isCurrentOutOfStock ? 'preOrder' : 'addToCart')}
+                    {isAdding ? (locale === 'tr' ? 'Ekleniyor...' : locale === 'ru' ? 'Добавляем...' : locale === 'pl' ? 'Dodawanie...' : 'Adding...') : t(isCurrentOutOfStock ? 'preOrder' : 'addToCart')}
                   </button>
                 </div>
                 <div className={classes.actionRowTop}>
@@ -2049,7 +2051,7 @@ function ProductDetailCardView({
                   {getLocalizedProductField(product, 'description', locale) ? (
                     <div className={classes.descriptionHtml} dangerouslySetInnerHTML={{ __html: getLocalizedProductField(product, 'description', locale) || '' }} />
                   ) : (
-                    <p style={{ margin: 0 }}>{locale === 'tr' ? 'Açıklama bulunmamaktadır.' : 'No description available.'}</p>
+                    <p style={{ margin: 0 }}>{locale === 'tr' ? 'Açıklama bulunmamaktadır.' : locale === 'ru' ? 'Описание отсутствует.' : locale === 'pl' ? 'Brak opisu.' : 'No description available.'}</p>
                   )}
                 </div>
               </div>
@@ -2066,7 +2068,7 @@ function ProductDetailCardView({
                     <tbody>
                       <tr><td className={classes.detailTableLabel}>SKU</td><td className={classes.detailTableValue}>{selectedVariant?.variant_sku ? `${selectedVariant.variant_sku}` : product.sku}</td></tr>
                       {(selectedVariant?.variant_barcode || product.barcode) && (
-                        <tr><td className={classes.detailTableLabel}>{locale === 'tr' ? 'Barkod' : 'Barcode'}</td><td className={classes.detailTableValue}>{selectedVariant?.variant_barcode || product.barcode}</td></tr>
+                        <tr><td className={classes.detailTableLabel}>{locale === 'tr' ? 'Barkod' : locale === 'ru' ? 'Штрихкод' : locale === 'pl' ? 'Kod kreskowy' : 'Barcode'}</td><td className={classes.detailTableValue}>{selectedVariant?.variant_barcode || product.barcode}</td></tr>
                       )}
                       {Object.entries(selectedAttributes).map(([attrName, attrValue]) => (
                         <tr key={attrName}><td className={classes.detailTableLabel}>{translateAttributeName(attrName)}</td><td className={classes.detailTableValue}>{(isWidthAttribute(attrName) && widthLabel(attrValue)) || translateAttributeName(attrValue)}</td></tr>
@@ -2252,7 +2254,7 @@ function ProductDetailCardView({
         className={classes.sizeGuideDrawer}
         style={{ right: showBedSizeGuide ? 0 : '-500px' }}>
         <div className={classes.drawerHeader}>
-          <h3>{locale === 'tr' ? 'Ölçü Rehberi' : 'Size Guide'}</h3>
+          <h3>{locale === 'tr' ? 'Ölçü Rehberi' : locale === 'ru' ? 'Таблица размеров' : locale === 'pl' ? 'Przewodnik po rozmiarach' : 'Size Guide'}</h3>
           <button className={classes.closeDrawerBtn} onClick={() => setShowBedSizeGuide(false)}>×</button>
         </div>
         <div className={classes.drawerContent}>
@@ -2300,7 +2302,7 @@ function ProductDetailCardView({
             const rows: { label: string; quilt: string; sheet: string; pillow: string; oxford: string }[] = [];
             if (hasSingle) {
               rows.push({
-                label: locale === 'tr' ? 'Tek Kişilik' : 'Single',
+                label: locale === 'tr' ? 'Tek Kişilik' : locale === 'ru' ? 'Односпальный' : locale === 'pl' ? 'Pojedynczy' : 'Single',
                 quilt: formatSize(single.quilt),
                 sheet: formatSize(single.sheet),
                 pillow: formatSize(single.pillow),
@@ -2309,7 +2311,7 @@ function ProductDetailCardView({
             }
             if (hasDouble) {
               rows.push({
-                label: locale === 'tr' ? 'Çift Kişilik' : 'Double',
+                label: locale === 'tr' ? 'Çift Kişilik' : locale === 'ru' ? 'Двуспальный' : locale === 'pl' ? 'Podwójny' : 'Double',
                 quilt: formatSize(double.quilt),
                 sheet: formatSize(double.sheet),
                 pillow: formatSize(double.pillow),
@@ -2320,12 +2322,13 @@ function ProductDetailCardView({
             if (rows.length === 0) {
               return (
                 <p style={{ color: 'var(--text-muted)', fontFamily: "'Montserrat', sans-serif", fontSize: '0.9rem' }}>
-                  {locale === 'tr' ? 'Bu ürün için ölçü bilgisi henüz eklenmemiştir.' : 'Size information is not yet available for this product.'}
+                  {locale === 'tr' ? 'Bu ürün için ölçü bilgisi henüz eklenmemiştir.' : locale === 'ru' ? 'Информация о размерах этого товара пока не добавлена.' : locale === 'pl' ? 'Informacje o rozmiarach tego produktu nie są jeszcze dostępne.' : 'Size information is not yet available for this product.'}
                 </p>
               );
             }
 
-            const headerLabel = (en: string, tr: string) => locale === 'tr' ? tr : en;
+            const headerLabel = (en: string, tr: string, ru: string, pl: string) =>
+              locale === 'tr' ? tr : locale === 'ru' ? ru : locale === 'pl' ? pl : en;
             return (
               <div style={{ background: 'var(--primary-beige)', borderRadius: 16, padding: '1.5rem 1rem' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: "'Montserrat', sans-serif" }}>
@@ -2334,26 +2337,26 @@ function ProductDetailCardView({
                       <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-dark)', textAlign: 'center' }}></th>
                       {hasQuilt && (
                         <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center' }}>
-                          {headerLabel('Quilt Cover', 'Nevresim')}<br/>
-                          <span style={{ fontWeight: 500, fontSize: '0.68rem' }}>(W x L)</span>
+                          {headerLabel('Quilt Cover', 'Nevresim', 'Пододеяльник', 'Poszwa na kołdrę')}<br/>
+                          <span style={{ fontWeight: 500, fontSize: '0.68rem' }}>({headerLabel('W x L', 'En x Boy', 'Ш x Д', 'szer. x dł.')})</span>
                         </th>
                       )}
                       {hasSheet && (
                         <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center' }}>
-                          {headerLabel('Sheet', 'Çarşaf')}<br/>
-                          <span style={{ fontWeight: 500, fontSize: '0.68rem' }}>(W x L)</span>
+                          {headerLabel('Sheet', 'Çarşaf', 'Простыня', 'Prześcieradło')}<br/>
+                          <span style={{ fontWeight: 500, fontSize: '0.68rem' }}>({headerLabel('W x L', 'En x Boy', 'Ш x Д', 'szer. x dł.')})</span>
                         </th>
                       )}
                       {hasPillow && (
                         <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center' }}>
-                          {headerLabel('Pillowcase', 'Yastık Kılıfı')}<br/>
-                          <span style={{ fontWeight: 500, fontSize: '0.68rem' }}>(W x L)</span>
+                          {headerLabel('Pillowcase', 'Yastık Kılıfı', 'Наволочка', 'Poszewka')}<br/>
+                          <span style={{ fontWeight: 500, fontSize: '0.68rem' }}>({headerLabel('W x L', 'En x Boy', 'Ш x Д', 'szer. x dł.')})</span>
                         </th>
                       )}
                       {hasOxford && (
                         <th style={{ padding: '0.75rem 0.5rem', fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-dark)', textAlign: 'center' }}>
-                          {headerLabel('Oxford Pillowcase', 'Oxford Yastık Kılıfı')}<br/>
-                          <span style={{ fontWeight: 500, fontSize: '0.68rem' }}>(W x L)</span>
+                          {headerLabel('Oxford Pillowcase', 'Oxford Yastık Kılıfı', 'Наволочка Оксфорд', 'Poszewka Oxford')}<br/>
+                          <span style={{ fontWeight: 500, fontSize: '0.68rem' }}>({headerLabel('W x L', 'En x Boy', 'Ш x Д', 'szer. x dł.')})</span>
                         </th>
                       )}
                     </tr>

@@ -2,10 +2,57 @@
 import BrandLogo from '@/components/BrandLogo';
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useLocale } from 'next-intl';
+import { errorText } from '@/lib/errorText';
 import { FaEnvelope, FaArrowLeft } from 'react-icons/fa';
 import classes from './page.module.css';
 
+const text = {
+    en: {
+        title: "Forgot Password?",
+        subtitle: "Enter your email to reset your password",
+        placeholder: "Enter your email address",
+        sending: "Sending...",
+        submit: "Send Reset Link",
+        sent: "If an account exists for this address, we have sent it a reset link.",
+        back: "← Back to Login",
+        error: "An error occurred. Please try again.",
+    },
+    tr: {
+        title: "Şifrenizi mi Unuttunuz?",
+        subtitle: "Şifrenizi sıfırlamak için e-posta adresinizi girin",
+        placeholder: "E-posta adresinizi girin",
+        sending: "Gönderiliyor...",
+        submit: "Sıfırlama Bağlantısı Gönder",
+        sent: "Bu adrese ait bir hesap varsa sıfırlama bağlantısını gönderdik.",
+        back: "← Girişe Dön",
+        error: "Bir hata oluştu. Lütfen tekrar deneyin.",
+    },
+    ru: {
+        title: "Забыли пароль?",
+        subtitle: "Введите адрес электронной почты, чтобы сбросить пароль",
+        placeholder: "Введите адрес электронной почты",
+        sending: "Отправка...",
+        submit: "Отправить ссылку",
+        sent: "Если для этого адреса есть аккаунт, мы отправили на него ссылку для сброса пароля.",
+        back: "← Вернуться ко входу",
+        error: "Произошла ошибка. Попробуйте ещё раз.",
+    },
+    pl: {
+        title: "Nie pamiętasz hasła?",
+        subtitle: "Podaj swój e-mail, aby zresetować hasło",
+        placeholder: "Podaj swój adres e-mail",
+        sending: "Wysyłanie...",
+        submit: "Wyślij link",
+        sent: "Jeśli istnieje konto z tym adresem, wysłaliśmy na niego link do zresetowania hasła.",
+        back: "← Powrót do logowania",
+        error: "Wystąpił błąd. Spróbuj ponownie.",
+    },
+};
+
 export default function ForgotPasswordPage() {
+    const locale = useLocale();
+    const t = text[locale as keyof typeof text] || text.en;
     const [email, setEmail] = useState('');
     const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
     const [message, setMessage] = useState('');
@@ -19,21 +66,21 @@ export default function ForgotPasswordPage() {
             const res = await fetch('/api/auth/forgot-password', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email }),
+                body: JSON.stringify({ email, locale }),
             });
 
             const data = await res.json();
 
             if (res.ok) {
                 setStatus('success');
-                setMessage(data.message);
+                setMessage(t.sent);
             } else {
                 setStatus('error');
-                setMessage(data.error || 'Something went wrong.');
+                setMessage(errorText(data.error, locale, t.error));
             }
         } catch (error) {
             setStatus('error');
-            setMessage('An error occurred. Please try again.');
+            setMessage(t.error);
         }
     };
 
@@ -43,8 +90,8 @@ export default function ForgotPasswordPage() {
                 {/* Logo Section */}
                 <div className={classes.logoSection}>
                     <span className={classes.logoText}><BrandLogo stacked /></span>
-                    <h1 className={classes.title}>Forgot Password?</h1>
-                    <p className={classes.subtitle}>Enter your email to reset your password</p>
+                    <h1 className={classes.title}>{t.title}</h1>
+                    <p className={classes.subtitle}>{t.subtitle}</p>
                 </div>
 
                 {/* Messages */}
@@ -62,8 +109,8 @@ export default function ForgotPasswordPage() {
 
                 {status === 'success' ? (
                     <div className={classes.footer}>
-                        <Link href="/login" className={classes.backLink}>
-                            ← Back to Login
+                        <Link href={`/${locale}/login`} className={classes.backLink}>
+                            {t.back}
                         </Link>
                     </div>
                 ) : (
@@ -73,7 +120,7 @@ export default function ForgotPasswordPage() {
                                 <FaEnvelope className={classes.inputIcon} />
                                 <input
                                     type="email"
-                                    placeholder="Enter your email address"
+                                    placeholder={t.placeholder}
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     className={classes.input}
@@ -88,12 +135,12 @@ export default function ForgotPasswordPage() {
                             className={classes.submitButton}
                             disabled={status === 'loading'}
                         >
-                            {status === 'loading' ? 'Sending...' : 'Send Reset Link'}
+                            {status === 'loading' ? t.sending : t.submit}
                         </button>
 
                         <div className={classes.footer}>
-                            <Link href="/login" className={classes.backLink}>
-                                ← Back to Login
+                            <Link href={`/${locale}/login`} className={classes.backLink}>
+                                {t.back}
                             </Link>
                         </div>
                     </form>

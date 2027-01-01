@@ -5,6 +5,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useParams } from 'next/navigation';
 import Link from 'next/link';
 import { getLocalizedProductField } from '@/lib/productUtils';
+import { errorText } from '@/lib/errorText';
 import { recaptchaToken } from '@/lib/recaptcha';
 
 function ReviewForm() {
@@ -12,33 +13,34 @@ function ReviewForm() {
     const params = useParams();
     const sku = searchParams.get('sku') || '';
     const locale = (params?.locale as string) || 'tr';
-    const isEn = locale === 'en';
+    const pick = (en: string, tr: string, ru: string, pl: string) =>
+        locale === 'tr' ? tr : locale === 'ru' ? ru : locale === 'pl' ? pl : en;
 
     const t = {
-        title: isEn ? 'Product Review' : 'Ürün Değerlendirmesi',
-        subtitle: isEn ? 'Share your experience with us' : 'Deneyiminizi bizimle paylaşın',
-        firstName: isEn ? 'First Name' : 'Ad',
-        firstNamePh: isEn ? 'Your first name' : 'Adınız',
-        lastName: isEn ? 'Last Name' : 'Soyad',
-        lastNamePh: isEn ? 'Your last name' : 'Soyadınız',
-        hideName: isEn ? "Don't show my full name" : 'Adım ve soyadım gözükmesin',
-        willShow: isEn ? 'Shown as' : 'Görünecek',
-        rating: isEn ? 'Your Rating' : 'Puanınız',
-        comment: isEn ? 'Your Review' : 'Yorumunuz',
-        commentPh: isEn ? 'Share your thoughts about the product...' : 'Ürün hakkındaki düşüncelerinizi paylaşın...',
-        photos: isEn ? 'Add Photos (Max 5)' : 'Fotoğraf Ekleyin (Max 5)',
-        uploading: isEn ? 'Uploading...' : 'Yükleniyor...',
-        submit: isEn ? 'Submit Review' : 'Değerlendirmeyi Gönder',
-        submitting: isEn ? 'Submitting...' : 'Gönderiliyor...',
-        successTitle: isEn ? 'Review Received!' : 'Değerlendirmeniz Alındı!',
-        successDesc: isEn ? 'Your review will be published after moderation. Thank you!' : 'Yorumunuz incelendikten sonra yayınlanacaktır. Teşekkür ederiz!',
-        backHome: isEn ? 'Back to Home' : 'Ana Sayfaya Dön',
-        invalidLink: isEn ? 'Invalid link. Product info missing.' : 'Geçersiz link. Ürün bilgisi eksik.',
-        nameRequired: isEn ? 'First and last name are required' : 'Ad ve soyad zorunludur',
-        ratingRequired: isEn ? 'Please give a rating' : 'Lütfen puan verin',
-        productMissing: isEn ? 'Product information is missing' : 'Ürün bilgisi eksik',
-        connError: isEn ? 'Connection error' : 'Bağlantı hatası',
-        genericError: isEn ? 'An error occurred' : 'Bir hata oluştu',
+        title: pick('Product Review', 'Ürün Değerlendirmesi', 'Отзыв о товаре', 'Opinia o produkcie'),
+        subtitle: pick('Share your experience with us', 'Deneyiminizi bizimle paylaşın', 'Поделитесь своим опытом', 'Podziel się z nami swoją opinią'),
+        firstName: pick('First Name', 'Ad', 'Имя', 'Imię'),
+        firstNamePh: pick('Your first name', 'Adınız', 'Ваше имя', 'Twoje imię'),
+        lastName: pick('Last Name', 'Soyad', 'Фамилия', 'Nazwisko'),
+        lastNamePh: pick('Your last name', 'Soyadınız', 'Ваша фамилия', 'Twoje nazwisko'),
+        hideName: pick("Don't show my full name", 'Adım ve soyadım gözükmesin', 'Не показывать моё полное имя', 'Nie pokazuj mojego pełnego imienia i nazwiska'),
+        willShow: pick('Shown as', 'Görünecek', 'Будет показано как', 'Widoczne jako'),
+        rating: pick('Your Rating', 'Puanınız', 'Ваша оценка', 'Twoja ocena'),
+        comment: pick('Your Review', 'Yorumunuz', 'Ваш отзыв', 'Twoja opinia'),
+        commentPh: pick('Share your thoughts about the product...', 'Ürün hakkındaki düşüncelerinizi paylaşın...', 'Поделитесь впечатлениями о товаре...', 'Napisz, co myślisz o produkcie...'),
+        photos: pick('Add Photos (Max 5)', 'Fotoğraf Ekleyin (Max 5)', 'Добавить фото (макс. 5)', 'Dodaj zdjęcia (maks. 5)'),
+        uploading: pick('Uploading...', 'Yükleniyor...', 'Загрузка...', 'Przesyłanie...'),
+        submit: pick('Submit Review', 'Değerlendirmeyi Gönder', 'Отправить отзыв', 'Wyślij opinię'),
+        submitting: pick('Submitting...', 'Gönderiliyor...', 'Отправка...', 'Wysyłanie...'),
+        successTitle: pick('Review Received!', 'Değerlendirmeniz Alındı!', 'Отзыв получен!', 'Opinia otrzymana!'),
+        successDesc: pick('Your review will be published after moderation. Thank you!', 'Yorumunuz incelendikten sonra yayınlanacaktır. Teşekkür ederiz!', 'Ваш отзыв будет опубликован после проверки. Спасибо!', 'Twoja opinia zostanie opublikowana po weryfikacji. Dziękujemy!'),
+        backHome: pick('Back to Home', 'Ana Sayfaya Dön', 'На главную', 'Wróć na stronę główną'),
+        invalidLink: pick('Invalid link. Product info missing.', 'Geçersiz link. Ürün bilgisi eksik.', 'Неверная ссылка. Нет информации о товаре.', 'Nieprawidłowy link. Brak informacji o produkcie.'),
+        nameRequired: pick('First and last name are required', 'Ad ve soyad zorunludur', 'Укажите имя и фамилию', 'Imię i nazwisko są wymagane'),
+        ratingRequired: pick('Please give a rating', 'Lütfen puan verin', 'Пожалуйста, поставьте оценку', 'Proszę wystawić ocenę'),
+        productMissing: pick('Product information is missing', 'Ürün bilgisi eksik', 'Нет информации о товаре', 'Brak informacji o produkcie'),
+        connError: pick('Connection error', 'Bağlantı hatası', 'Ошибка соединения', 'Błąd połączenia'),
+        genericError: pick('An error occurred', 'Bir hata oluştu', 'Произошла ошибка', 'Wystąpił błąd'),
     };
 
     const [firstName, setFirstName] = useState('');
@@ -136,7 +138,7 @@ function ReviewForm() {
             if (data.success) {
                 setSuccess(true);
             } else {
-                setError(data.error || t.genericError);
+                setError(errorText(data.error, locale, t.genericError));
             }
         } catch {
             setError(t.connError);

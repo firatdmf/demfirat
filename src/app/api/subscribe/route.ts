@@ -5,39 +5,13 @@ import { checkRecaptcha } from '@/lib/recaptcha';
 
 const BACKEND_URL = process.env.NEXT_PUBLIC_NEJUM_API_URL || 'http://127.0.0.1:8000';
 
-// What this route says itself, in the language of the page that called it.
-const messages = {
-    bot: {
-        en: 'This looked like automated activity. Please try again.',
-        tr: 'Bot aktivitesi tespit edildi. Lütfen tekrar deneyin.',
-        ru: 'Запрос похож на автоматический. Пожалуйста, попробуйте ещё раз.',
-    },
-    unverified: {
-        en: 'We could not verify the request. Please refresh the page and try again.',
-        tr: 'Doğrulama başarısız. Sayfayı yenileyip tekrar deneyin.',
-        ru: 'Не удалось проверить запрос. Обновите страницу и попробуйте ещё раз.',
-    },
-    server: {
-        en: 'Something went wrong on our side. Please try again.',
-        tr: 'Sunucu hatası. Lütfen tekrar deneyin.',
-        ru: 'Произошла ошибка на нашей стороне. Пожалуйста, попробуйте ещё раз.',
-    },
-};
-
-function langOf(locale: unknown): 'en' | 'tr' | 'ru' {
-    return locale === 'tr' || locale === 'ru' ? locale : 'en';
-}
-
 export async function POST(request: NextRequest) {
-    let lang: 'en' | 'tr' | 'ru' = 'en';
     try {
         const body = await request.json();
-        lang = langOf(body.locale);
-
         const verdict = await checkRecaptcha(body.recaptchaToken);
         if (verdict !== 'ok') {
             return NextResponse.json(
-                { success: false, error: messages[verdict === 'bot' ? 'bot' : 'unverified'][lang] },
+                { success: false, error: verdict === 'bot' ? 'bot' : 'unverified' },
                 { status: 403 }
             );
         }
@@ -82,7 +56,7 @@ export async function POST(request: NextRequest) {
     } catch (error) {
         console.error('[Subscribe API] Error:', error);
         return NextResponse.json(
-            { success: false, error: messages.server[lang] },
+            { success: false, error: 'server' },
             { status: 500 }
         );
     }

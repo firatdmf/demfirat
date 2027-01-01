@@ -7,9 +7,9 @@ const SITE = 'https://www.demfirat.com';
 
 const text = {
     en: {
-        subject: 'Your Demfirat catalog is here 📖',
+        subject: 'Your DEMFIRAT catalog is here 📖',
         heading: 'Your Catalog Is Ready 📖',
-        body: (name: string) => `Hello ${name}, our Demfirat Karven product catalog is attached to this email.`,
+        body: (name: string) => `Hello ${name}, our DEMFIRAT | Karven product catalog is attached to this email.`,
         button: 'Visit Our Website',
         signoff: 'Warm regards,',
         file: 'Catalog',
@@ -21,7 +21,7 @@ const text = {
     tr: {
         subject: 'İşte Kataloğunuz! 📖',
         heading: 'Kataloğunuz Hazır! 📖',
-        body: (name: string) => `Merhaba ${name}, Demfirat Karven ürün kataloğumuz bu e-postanın ekinde yer almaktadır.`,
+        body: (name: string) => `Merhaba ${name}, DEMFIRAT | Karven ürün kataloğumuz bu e-postanın ekinde yer almaktadır.`,
         button: 'Sitemizi Ziyaret Edin',
         signoff: 'Sevgilerle,',
         file: 'Katalog',
@@ -31,9 +31,9 @@ const text = {
         failed: 'Katalog gönderilemedi. Lütfen tekrar deneyin.',
     },
     ru: {
-        subject: 'Ваш каталог Demfirat 📖',
+        subject: 'Ваш каталог DEMFIRAT 📖',
         heading: 'Ваш каталог готов 📖',
-        body: (name: string) => `Здравствуйте, ${name}! Каталог продукции Demfirat Karven прикреплён к этому письму.`,
+        body: (name: string) => `Здравствуйте, ${name}! Каталог продукции DEMFIRAT | Karven прикреплён к этому письму.`,
         button: 'Перейти на сайт',
         signoff: 'С уважением,',
         file: 'Katalog',
@@ -85,11 +85,11 @@ export function catalogEmail(name: string, locale: unknown) {
 
             <p style="color: #999; font-size: 12px; text-align: center; margin-top: 40px;">
                 ${copy.signoff}<br>
-                <strong>Demfirat Karven</strong><br>
+                <strong>DEMFIRAT | Karven</strong><br>
                 <a href="${home}" style="color: ${BRAND.dark};">www.demfirat.com</a>
             </p>
         </div>
         `;
 
-    return { subject: copy.subject, html, filename: `Demfirat-${copy.file}-${Date.now()}.pdf` };
+    return { subject: copy.subject, html, filename: `DEMFIRAT-${copy.file}-${Date.now()}.pdf` };
 }

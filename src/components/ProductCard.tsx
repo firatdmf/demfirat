@@ -845,7 +845,7 @@ function ProductCard({ product, locale = 'en', variant_price, allVariantPrices, 
 
           {/* Ready Made Curtain Badge - bottom-right of card */}
           {isReadyMadeCurtain && (
-            <div className={classes.readyMadeBadge} title={locale === 'tr' ? 'Hazır Perde' : 'Ready Made'}>
+            <div className={classes.readyMadeBadge} title={locale === 'tr' ? 'Hazır Perde' : locale === 'ru' ? 'Готовая' : locale === 'pl' ? 'Gotowa' : 'Ready Made'}>
               <span className={classes.readyMadeDot} aria-hidden="true" />
               <span className={classes.readyMadeText}>
                 {locale === 'tr' ? 'Hazır Perde' :
@@ -857,7 +857,7 @@ function ProductCard({ product, locale = 'en', variant_price, allVariantPrices, 
 
           {/* Custom Curtain Badge - bottom-right of card */}
           {isCustomCurtain && !isReadyMadeCurtain && (
-            <div className={classes.readyMadeBadge} title={locale === 'tr' ? 'Özel Ölçü' : 'Made to Measure'}>
+            <div className={classes.readyMadeBadge} title={locale === 'tr' ? 'Özel Ölçü' : locale === 'ru' ? 'Пошив на заказ' : locale === 'pl' ? 'Na wymiar' : 'Made to Measure'}>
               <span className={classes.readyMadeDot} aria-hidden="true" />
               <span className={classes.readyMadeText}>
                 {locale === 'tr' ? 'Özel Ölçü' :
