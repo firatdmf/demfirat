@@ -223,10 +223,12 @@
     "SearchBar": "Enter the design number here."
   },
   "ReturnPolicy": {
-    "summary": "For your purchases via DEMFIRAT.com, you can exercise your right of withdrawal within 14 days from the date of delivery without giving any reason. It is sufficient to convey your withdrawal request via e-mail, telephone, or written notification. After the notification, the product must be sent to us within 10 days, unused and undamaged. If the product is faulty or defective, the return shipping fee is covered by us; for returns within the scope of the right of withdrawal, the shipping fee belongs to the customer. The amount you paid will be refunded according to your payment method within 14 days at the latest after the product is received by us.\n\nFor products produced with personalized measurements, returns are not accepted unless the product is faulty. In the case of a defective product, your rights to repair, replacement, discount, or refund are reserved. For detailed information, you can review our relevant return and withdrawal rights page.",
+    "title": "Delivery & Return Policy",
+    "lastUpdate": "Last update: January 2, 2027",
+    "summary": "Orders can't be cancelled once we have accepted them.\n\nWe don't accept returns without our prior written authorization. Please don't send goods back before you have it: write to us first with your order number, the reason and, if something is faulty, photos.",
     "readMore": "Read More",
     "delivery": {
-      "text": "All our products are delivered to the courier within 1-3 business days after order confirmation.",
+      "text": "Products in stock are delivered to the courier within 1-3 business days after order confirmation.",
       "time": "1-3 Business Days",
       "title": "Delivery Information"
     },
@@ -238,117 +240,30 @@
       "noCarrierText": "If you don't already work with a carrier in Istanbul, our team is glad to recommend one based on our experience with international buyers.",
       "disclaimer": "Please note that any such recommendation is offered purely as a courtesy. DEMFIRAT is not a party to the agreement between you and the carrier, and accepts no liability or responsibility for that carrier's pricing, service quality, or performance — whether recommended by us or chosen independently. In line with FCA terms, risk and responsibility for the goods transfer to the buyer once they are handed over to the carrier at the agreed location in Istanbul."
     },
-    "disclaimer": "Consumer Arbitration Committees and Consumer Courts: In case of disputes arising from this contract, you can apply to the Consumer Arbitration Committee or Consumer Court in your place of residence or where the transaction took place, within the monetary limits announced annually by the Ministry of Trade.",
-    "lastUpdate": "Last update: December 10, 2024",
-    "section1": {
-      "text": "This page explains the withdrawal rights and return conditions for consumers shopping on the Karven Homedecor e-commerce site. Our return policy is designed to ensure customer satisfaction while complying with relevant consumer protection regulations.",
-      "title": "1. General Information"
+    "cancellations": {
+      "title": "Cancellations",
+      "text": "Orders can't be cancelled once we have accepted them."
     },
-    "section10": {
-      "contactBox": [
-        "Email: hello@demfirat.com",
-        "Phone: +90 (501) 057-1884",
-        "Address: Vakiflar OSB Mah D100 Cad No 38, Ergene, Tekirdag 59930, Turkey",
-        "Working Hours: Monday - Friday, 09:00 - 18:00"
-      ],
-      "text": "For returns, withdrawal rights, or any questions:",
-      "title": "10. Contact"
-    },
-    "section2": {
-      "days": "14 DAYS",
-      "items": [
-        "The withdrawal period starts from the day you or a third party indicated by you receives the product.",
-        "If the last day falls on a public holiday, the period extends to the end of the next business day.",
-        "As a seller, we may extend this period at our own initiative.",
-        "For multiple product orders, a separate withdrawal period starts for each product."
-      ],
-      "text": "You have the right to withdraw from the contract within 14 days of receiving your product, without giving any reason and without paying any penalty.",
-      "title": "2. Withdrawal Period"
-    },
-    "section3": {
-      "methods": [
-        "Email: Send your withdrawal notification to hello@demfirat.com",
-        "Phone: Call us at +90 (501) 057-1884",
-        "Written Notice: Fill out the withdrawal form and send it to our address"
-      ],
-      "methodsTitle": "Application Methods:",
-      "note": "Important: It is sufficient to notify us that you wish to withdraw. You do not need to state a reason.",
-      "text": "To exercise your right of withdrawal, you can choose one of the following methods:",
-      "title": "3. How to Exercise Your Right of Withdrawal"
-    },
-    "section4": {
-      "packagingItems": [
-        "Place the product in its original box.",
-        "Use additional protective material to prevent damage.",
-        "Keep the shipping tracking number.",
-        "Send via insured shipping if possible."
-      ],
-      "packagingTitle": "Packaging Suggestions:",
-      "steps": [
-        "You must send the product back to us within 10 days.",
-        "The product must be unused, undamaged, and in its original packaging.",
-        "All accessories and documents that came with the product must be included.",
-        "The invoice or delivery note must be sent with the product."
-      ],
-      "text": "After sending us your withdrawal notification:",
-      "title": "4. Returning the Product"
-    },
-    "section5": {
+    "returns": {
+      "title": "Returns",
+      "text": "We don't accept returns without our prior written authorization. Please don't send goods back before you have it: write to us first with your order number, the reason and, if something is faulty, photos.",
+      "addressTitle": "Return address, once authorized:",
       "addressLines": [
         "DEMFIRAT | Karven Home Collection",
         "Vakiflar OSB Mah D100 Cad No 38",
         "Ergene, Tekirdag 59930, Turkey"
-      ],
-      "addressTitle": "Return Address:",
-      "infoItems": [
-        "If the product is defective or incorrect: We cover the shipping cost.",
-        "If exercising the right of withdrawal only: The customer is responsible for return shipping costs.",
-        "For promotional products: Unless we covered the initial shipping, the customer pays for return shipping."
-      ],
-      "infoTitle": "Who Pays for Return Shipping?",
-      "title": "5. Shipping Fees"
+      ]
     },
-    "section6": {
-      "methodItems": [
-        "Credit Card: The refund appears on your card within 2-10 business days (depending on the bank).",
-        "Bank Transfer (EFT): Within 1-3 business days if you provide your account details.",
-        "Cash on Delivery: Refunded via EFT to your bank account."
-      ],
-      "methodTitle": "Refund Method:",
-      "note": "Important: Refunds will not be issued before we receive the product. However, the process starts once your application is accepted, even before the product arrives.",
-      "processSteps": [
-        "Withdrawal Notification: You inform us of your request.",
-        "Product Return: You ship the product within 10 days.",
-        "Product Inspection: The product is inspected in our warehouse (1-2 business days).",
-        "Refund: Your refund is processed according to your payment method."
-      ],
-      "processTitle": "Return Process:",
-      "text": "We will refund the full amount you paid within 14 days of receiving your withdrawal notification.",
-      "title": "6. Refunds"
-    },
-    "section7": {
-      "items": [],
-      "text": "Custom tailored products (curtains made to your specific measurements) cannot be returned if the product is not defective.",
-      "title": "7. Custom Tailored Products",
-      "warning": "Important: Please carefully check your measurements before placing your order to avoid measurement errors."
-    },
-    "section8": {
-      "info": "In case of a defective product, you can choose one of the above and notify us. As the seller, we are obliged to fulfill your chosen request.",
-      "items": [
-        "Request free repair of the product.",
-        "Request replacement with a non-defective equivalent.",
-        "Request a price reduction in proportion to the defect.",
-        "Withdraw from the contract and request a refund."
-      ],
-      "text": "If you detect a defect (fault, error) in your product, you can use your rights regarding defective goods instead of the right of withdrawal:",
-      "title": "8. Defective Products - Warranty Rights"
-    },
-    "section9": {
-      "note": "Direct exchanges may be possible depending on stock status. Please contact our customer service to evaluate your situation.",
-      "text": "If you only want to exchange a product (different size, color, etc.), please first return the current product using your right of withdrawal, then create a new order.",
-      "title": "9. Exchanges"
-    },
-    "title": "Delivery & Return Policy"
+    "contact": {
+      "title": "Contact",
+      "text": "For cancellations, returns or any question:",
+      "lines": [
+        "Email: hello@demfirat.com",
+        "Phone: +90 (501) 057-1884",
+        "Address: Vakiflar OSB Mah D100 Cad No 38, Ergene, Tekirdag 59930, Turkey",
+        "Working Hours: Monday - Friday, 09:00 - 18:00"
+      ]
+    }
   },
   "Slider": {
     "desc_1": "Superior quality fabrics through advanced technology and skilled craftsmanship.",
@@ -463,6 +378,14 @@
       {
         "question": "How do I pay?",
         "answer": "No payment is taken on the website: after you order, our team contacts you to confirm the details. Fabric orders are prepaid against a proforma invoice, or Net 30 days if you have approved credit with us. Production starts once we receive a 50% deposit. The balance is due 10 days before shipment; if it arrives later, the ship date moves until we receive it."
+      },
+      {
+        "question": "Can I cancel my order?",
+        "answer": "Orders can't be cancelled once we have accepted them."
+      },
+      {
+        "question": "Can I return goods?",
+        "answer": "Only with our prior written authorization. Write to us first with your order number, the reason and, if something is faulty, photos."
       }
     ],
     "orderItems": [

@@ -223,10 +223,12 @@
     "SearchBar": "Tasarım numarasını buraya girin."
   },
   "ReturnPolicy": {
-    "summary": "DEMFIRAT.com üzerinden yaptığınız alışverişlerde, ürünü teslim aldığınız tarihten itibaren 14 gün içinde, herhangi bir gerekçe göstermeden cayma hakkınızı kullanabilirsiniz. Cayma talebinizi e-posta, telefon veya yazılı bildirim yoluyla iletmeniz yeterlidir. Bildirim sonrası ürünü 10 gün içinde, kullanılmamış ve hasarsız şekilde tarafımıza göndermeniz gerekir. Ürün hatalı veya ayıplı ise iade kargo ücreti tarafımızca karşılanır; cayma hakkı kapsamında yapılan iadelerde kargo ücreti müşteriye aittir. Ödediğiniz tutar, ürün tarafımıza ulaştıktan sonra en geç 14 gün içinde ödeme yönteminize göre iade edilir.\n\nKişiye özel ölçüyle üretilen ürünlerde, ürün hatalı değilse iade kabul edilmemektedir. Ayıplı ürün durumunda ise onarım, değişim, indirim veya ücret iadesi haklarınız saklıdır. Detaylı bilgi için ilgili iade ve cayma hakkı sayfamızı inceleyebilirsiniz.",
+    "title": "Teslimat ve İade Şartları",
+    "lastUpdate": "Son güncelleme: 2 Ocak 2027",
+    "summary": "Kabul ettiğimiz siparişler iptal edilemez.\n\nÖnceden yazılı onayımız olmadan iade kabul etmiyoruz. Onay almadan ürün göndermeyin: önce sipariş numaranızı, iade nedenini ve ürün kusurluysa fotoğraflarını bize yazın.",
     "readMore": "Tümünü Oku",
     "delivery": {
-      "text": "Tüm ürünlerimiz sipariş onayından sonra 1-3 iş günü içinde kargoya teslim edilmektedir.",
+      "text": "Stoktaki ürünler, sipariş onayından sonra 1-3 iş günü içinde kargoya teslim edilir.",
       "time": "1-3 İş Günü",
       "title": "Teslimat Bilgileri"
     },
@@ -238,119 +240,32 @@
       "noCarrierText": "İstanbul'da henüz çalıştığınız bir nakliye firması yoksa, ekibimiz uluslararası alıcılarla olan deneyimimize dayanarak size bir öneri sunmaktan memnuniyet duyar.",
       "disclaimer": "Bu öneri yalnızca bir kolaylık olarak sunulmaktadır. DEMFIRAT, sizinle nakliyeci arasındaki anlaşmanın tarafı değildir ve önerilen ya da bağımsız olarak seçtiğiniz nakliye firmasının fiyatlandırması, hizmet kalitesi veya performansı konusunda herhangi bir sorumluluk ya da mesuliyet kabul etmez. FCA koşulları gereği, ürünler İstanbul'da anlaşılan noktada nakliyeciye teslim edildiği andan itibaren risk ve sorumluluk alıcıya geçer."
     },
-    "disclaimer": "Tüketici Hakem Heyeti ve Tüketici Mahkemeleri: İşbu sözleşmeden doğabilecek uyuşmazlıklarda, her yıl Ticaret Bakanlığı tarafından ilan edilen parasal sınırlar dâhilinde tüketicinin yerleşim yerinin veya tüketici işleminin yapıldığı yerdeki İl/İlçe Tüketici Hakem Heyetine veya Tüketici Mahkemesine başvurabilirsiniz.",
-    "lastUpdate": "Son güncelleme: 10 Aralık 2024",
-    "section1": {
-      "text": "Bu sayfa, demfirat.com e-ticaret sitesi üzerinden gerçekleştirilen alışverişlerde tüketicilerin cayma hakkı ve iade şartlarını açıklamaktadır. İade ve cayma hakkı, 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği kapsamında düzenlenmektedir.",
-      "title": "1. Genel Bilgiler"
+    "cancellations": {
+      "title": "İptal",
+      "text": "Kabul ettiğimiz siparişler iptal edilemez."
     },
-    "section10": {
-      "contactBox": [
+    "returns": {
+      "title": "İade",
+      "text": "Önceden yazılı onayımız olmadan iade kabul etmiyoruz. Onay almadan ürün göndermeyin: önce sipariş numaranızı, iade nedenini ve ürün kusurluysa fotoğraflarını bize yazın.",
+      "addressTitle": "Onaylanan iadeler için adres:",
+      "addressLines": [
+        "DEMFIRAT | Karven Home Collection",
+        "Vakıflar OSB Mah D100 Cad No 38",
+        "Ergene, Tekirdağ 59930, Türkiye"
+      ]
+    },
+    "contact": {
+      "title": "İletişim",
+      "text": "İptal, iade ve diğer sorularınız için:",
+      "lines": [
         "E-posta: hello@demfirat.com",
         "Telefon: +90 (501) 057-1884",
         "Adres: DEMFIRAT | Karven Home Collection",
         "Vakıflar OSB Mah D100 Cad No 38 ",
         "Ergene, Tekirdağ 59930, Türkiye",
         "Çalışma Saatleri: Pazartesi - Cuma, 09:00 - 18:00"
-      ],
-      "text": "İade, cayma hakkı veya herhangi bir sorunuz için:",
-      "title": "10. İletişim"
-    },
-    "section2": {
-      "days": "14 GÜN",
-      "items": [
-        "Cayma hakkı süresi, ürünün size veya belirttiğiniz üçüncü kişiye teslim edildiği tarihten itibaren başlar",
-        "Son günün resmi tatile denk gelmesi durumunda, süre tatili takip eden ilk iş gününün mesai bitimine kadar uzar",
-        "Satıcı olarak bu süreyi kendi inisiyatifimizle uzatabiliriz",
-        "Birden fazla ürün siparişinde, her ürün için ayrı cayma süresi işlemeye başlar"
-      ],
-      "text": "Ürününüzü teslim aldığınız tarihten itibaren 14 gün içinde, herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin sözleşmeden cayma hakkına sahipsiniz.",
-      "title": "2. Cayma Hakkı Süresi"
-    },
-    "section3": {
-      "methods": [
-        "E-posta: hello@demfirat.com adresine cayma bildiriminizi gönderin",
-        "Telefon: +90 (501) 057-1884 numarasından bizi arayın",
-        "Yazılı Bildirim: Cayma bildirim formunu doldurup adresimize gönderin"
-      ],
-      "methodsTitle": "Başvuru Yöntemleri:",
-      "note": "Önemli: Cayma hakkınız kullanırken sadece \"cayacağınızı\" bildirmeniz yeterlidir. Herhangi bir gerekçe belirtmenize gerek yoktur.",
-      "text": "Cayma hakkınızı kullanmak için aşağıdaki yöntemlerden birini seçebilirsiniz:",
-      "title": "3. Cayma Hakkının Kullanılması"
-    },
-    "section4": {
-      "packagingItems": [
-        "Ürünü orijinal kutusuna yerleştirin",
-        "Hasar görmemesi için ek koruyucu malzeme kullanın",
-        "Kargo gönderi numarasını mutlaka saklayın",
-        "Mümkünse sigortalı kargo gönderin"
-      ],
-      "packagingTitle": "Paketleme Önerileri:",
-      "steps": [
-        "10 gün içinde ürünü bize geri göndermeniz gerekir",
-        "Ürün kullanılmamış, hasarsız ve orijinal ambalajında olmalıdır",
-        "Ürünle birlikte gelen tüm aksesuar ve belgeler eksiksiz olmalıdır",
-        "Fatura veya teslimat belgesi ürünle birlikte gönderilmelidir"
-      ],
-      "text": "Cayma bildiriminizi bize ilettikten sonra:",
-      "title": "4. Ürünün İade Edilmesi"
-    },
-    "section5": {
-      "addressLines": [
-        "DEMFIRAT | Karven Home Collection",
-        "Vakıflar OSB Mah D100 Cad No 38",
-        "Ergene, Tekirdağ 59930, Türkiye"
-      ],
-      "addressTitle": "İade Adresi:",
-      "infoItems": [
-        "Ürün ayıplı veya hatalı ise: Kargo ücreti tarafımızca karşılanır",
-        "Sadece cayma hakkı kullanılıyorsa: İade kargo ücreti müşteriye aittir",
-        "Kampanyalı ürünlerde: Gidiş kargosunu üstlendiğimiz durumlar hariç, iade kargo ücreti müşteriye aittir"
-      ],
-      "infoTitle": "İade Kargo Ücreti Kim Tarafından Ödenir?",
-      "title": "5. Kargo Ücretleri"
-    },
-    "section6": {
-      "methodItems": [
-        "Kredi Kartı: İade tutarı, kartınıza 2-10 iş günü içinde yansır (banka sürecine bağlı)",
-        "Banka Havalesi (EFT): Hesap bilgilerinizi bildirmeniz durumunda 1-3 iş günü içinde",
-        "Kapıda Ödeme: Banka hesabınıza EFT ile yatırılır"
-      ],
-      "methodTitle": "İade Yöntemi:",
-      "note": "Önemli: Ürünü teslim almadan önce para iadeniz yapılmayacaktır. Ancak, ürün bize ulaşmadan başvurunuz kabul edilir ve süreç başlatılır.",
-      "processSteps": [
-        "Cayma Bildirimi: Talebinizi bize iletiyorsunuz",
-        "Ürün İadesi: 10 gün içinde ürünü kargoya veriyorsunuz",
-        "Ürün Kontrolü: Ürün depomuzda kontrol ediliyor (1-2 iş günü)",
-        "Para İadesi: Ödeme şeklinize göre iadeniz gerçekleştiriliyor"
-      ],
-      "processTitle": "İade Süreci:",
-      "text": "Cayma bildiriminizin tarafımıza ulaşmasından itibaren 14 gün içinde, ödediğiniz tutarın tamamını size iade ederiz.",
-      "title": "6. Para İadesi"
-    },
-    "section7": {
-      "items": [],
-      "text": "Özel dikim ürünlerde (kişiye özel ölçülerde hazırlanan perdeler) ürün ayıplı değilse iade kabul edilmemektedir.",
-      "title": "7. Özel Dikim Ürünlerde İade",
-      "warning": "Önemli: Özel dikim siparişlerde ölçü hatası yapılmaması için lütfen siparişinizi vermeden önce ölçülerinizi dikkatli bir şekilde kontrol ediniz."
-    },
-    "section8": {
-      "info": "Ayıplı ürün durumunda, yukarıdakilerden birini seçerek tarafımıza bildirebilirsiniz. Satıcı olarak seçtiğiniz talebi yerine getirmekle yükümlüyüz.",
-      "items": [
-        "Ürünün ücretsiz onarılmasını isteme",
-        "Ürünün ayıpsız misli ile değiştirilmesini isteme",
-        "Satış bedelinden uygun oranda indirim yapılmasını isteme",
-        "Sözleşmeden dönüp ödediğiniz bedelin iadesini isteme"
-      ],
-      "text": "Ürününüzde bir ayıp (kusur, hata) tespit ederseniz, cayma hakkı yerine Tüketicinin Korunması Hakkında Kanun'un ayıplı mallara ilişkin haklarınızı kullanabilirsiniz:",
-      "title": "8. Ayıplı Ürün - Garanti Hakları"
-    },
-    "section9": {
-      "note": "Stok durumuna göre doğrudan değişim de yapılabilir. Müşteri hizmetlerimizle iletişime geçerek durumunuzu değerlendirebilirsiniz.",
-      "text": "Sadece ürün değişimi yapmak istiyorsanız lütfen önce mevcut ürünü cayma hakkınızı kullanarak iade edin, ardından yeni siparişinizi oluşturun.",
-      "title": "9. Değişim İşlemleri"
-    },
-    "title": "Teslimat ve İade Şartları"
+      ]
+    }
   },
   "Slider": {
     "desc_1": "İleri teknoloji ve yetenekli işçilik sayesinde üstün kaliteli kumaşlar.",
@@ -465,6 +380,14 @@
       {
         "question": "Ödemeyi nasıl yapıyorum?",
         "answer": "Sitede ödeme alınmaz; siparişinizden sonra ekibimiz ayrıntıları teyit etmek için sizinle iletişime geçer. Kumaş siparişlerinde ödeme proforma fatura ile peşin, onaylı krediniz varsa 30 gün vadelidir. Üretim, %50 kapora alındıktan sonra başlar. Kalan tutar sevkiyattan 10 gün önce ödenir; gecikirse sevkiyat, ödeme bize ulaşana kadar ertelenir."
+      },
+      {
+        "question": "Siparişimi iptal edebilir miyim?",
+        "answer": "Kabul ettiğimiz siparişler iptal edilemez."
+      },
+      {
+        "question": "Ürün iade edebilir miyim?",
+        "answer": "Yalnızca önceden alınmış yazılı onayımızla. Önce sipariş numaranızı, iade nedenini ve ürün kusurluysa fotoğraflarını bize yazın."
       }
     ],
     "orderItems": [
