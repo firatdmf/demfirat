@@ -352,5 +352,56 @@
     "heading_1": "Zanurz się w doskonałości operacyjnej",
     "heading_2": "Haft Schiffliego",
     "heading_3": "Haft płaski"
+  },
+  "SupplyFaq": {
+    "title": "Jak zaopatrujemy kupujących hurtowo",
+    "more": "Masz inne pytanie?",
+    "contact": "Skontaktuj się z nami",
+    "items": [
+      {
+        "question": "Jak zobaczyć ceny i złożyć zamówienie?",
+        "answer": "Załóż bezpłatne konto firmowe. Po zalogowaniu zobaczysz ceny produktów i zamówisz przez stronę."
+      },
+      {
+        "question": "Czy ceny obejmują transport?",
+        "answer": "Transport krajowy w Turcji jest wliczony: ceny podane są na warunkach FCA Stambuł, więc przy zamówieniach hurtowych powyżej 500 USD dostarczamy towar do Twojego przewoźnika w Stambule bez dopłaty. Transport międzynarodowy nie jest wliczony. Ceny mogą się zmienić bez uprzedzenia."
+      },
+      {
+        "question": "Czy jest minimalne zamówienie?",
+        "answer": "To zależy od produktu. Jeśli obowiązuje minimum, jest podane obok ilości na stronie produktu."
+      },
+      {
+        "question": "Czy mogę najpierw dostać próbkę?",
+        "answer": "Tak. Na stronie każdej tkaniny wybierz „Zamów próbkę”, aby dodać ją do koszyka."
+      },
+      {
+        "question": "Co jeśli potrzebnej ilości nie ma w magazynie?",
+        "answer": "Nadal możesz zamówić. To, co mamy, wysyłamy z magazynu, a resztę przyjmujemy jako zamówienie w przedsprzedaży."
+      },
+      {
+        "question": "Ile trwa przedsprzedaż lub produkcja?",
+        "answer": "Zwykle około 3 tygodni. Zależy to od produktu i ilości, dlatego termin potwierdzi nasz zespół."
+      },
+      {
+        "question": "Czy cała tkanina będzie w tym samym odcieniu?",
+        "answer": "Rolki z jednej partii mają ten sam odcień. Przy zamówieniu z magazynu wybieramy w miarę możliwości jedną partię, a partię każdej rolki widać przed zakupem."
+      },
+      {
+        "question": "Czy wykonujecie własne wzory, kolory lub produkty pod marką klienta?",
+        "answer": "Tak, wszystkie trzy. Napisz nam, czego potrzebujesz."
+      },
+      {
+        "question": "Jak wysyłacie za granicę?",
+        "answer": "Dostarczamy na warunkach FCA Stambuł (Incoterms® 2020): przekazujemy towar wybranemu przez Ciebie przewoźnikowi, spedytorowi lub magazynowi w Stambule, bezpłatnie przy zamówieniach hurtowych powyżej 500 USD. Dalszy transport organizujesz Ty. Jeśli nie masz przewoźnika, możemy go polecić."
+      },
+      {
+        "question": "Czy mogę odebrać zamówienie w Moskwie lub Ałmaty?",
+        "answer": "Tak, oczywiście. Gdy nasz zespół skontaktuje się w sprawie zamówienia, podaj dogodną lokalizację."
+      },
+      {
+        "question": "Jak zapłacić?",
+        "answer": "Na stronie nie pobieramy płatności: po złożeniu zamówienia nasz zespół skontaktuje się z Tobą, aby potwierdzić szczegóły. Tkaniny opłaca się z góry na podstawie faktury proforma lub w terminie 30 dni, jeśli masz przyznany kredyt kupiecki. Produkcja rusza po otrzymaniu zaliczki 50%. Resztę należy zapłacić 10 dni przed wysyłką; jeśli wpłata się opóźni, wysyłka zostanie przesunięta do czasu jej otrzymania."
+      }
+    ]
   }
 }

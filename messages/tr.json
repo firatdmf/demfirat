@@ -416,5 +416,56 @@
   },
   "Checkout": {
     "itemUnknown": "Sepetinizdeki bazı ürünler seçildiği haliyle artık mevcut değil. Çıkarıp yeniden ekleyin."
+  },
+  "SupplyFaq": {
+    "title": "Toptan alıcılara nasıl tedarik ediyoruz?",
+    "more": "Başka bir sorunuz mu var?",
+    "contact": "Bize ulaşın",
+    "items": [
+      {
+        "question": "Fiyatları nasıl görür, nasıl sipariş veririm?",
+        "answer": "Ücretsiz bir işletme hesabı oluşturun. Giriş yaptığınızda ürünlerin fiyatlarını görür ve siparişinizi siteden verirsiniz."
+      },
+      {
+        "question": "Fiyatlara nakliye dahil mi?",
+        "answer": "Yurt içi nakliye dahildir: fiyatlar FCA İstanbul'dur, yani 500 $ üzeri toptan siparişlerde ürünleri İstanbul'daki nakliyecinize ek ücret almadan teslim ederiz. Uluslararası nakliye dahil değildir. Fiyatlar önceden haber verilmeden değişebilir."
+      },
+      {
+        "question": "Minimum sipariş miktarı var mı?",
+        "answer": "Ürüne göre değişir. Minimum miktar varsa ürün sayfasında adet/metre alanının yanında yazar."
+      },
+      {
+        "question": "Önce numune alabilir miyim?",
+        "answer": "Evet. Kumaş sayfalarındaki “Numune isteyin” düğmesiyle sepetinize numune ekleyebilirsiniz."
+      },
+      {
+        "question": "İhtiyacım olan miktar stokta yoksa ne olur?",
+        "answer": "Yine de sipariş verebilirsiniz. Elimizdeki miktar stoktan gönderilir, kalanı ön sipariş olarak alınır."
+      },
+      {
+        "question": "Ön sipariş veya üretim ne kadar sürer?",
+        "answer": "Genellikle 3 hafta civarında. Ürüne ve miktara göre değiştiği için ekibimiz tarihi sizinle netleştirir."
+      },
+      {
+        "question": "Kumaşın tamamı aynı tonda mı gelir?",
+        "answer": "Aynı lottan çıkan toplar aynı tondadır. Stoktan siparişlerde mümkün olduğunca tek lottan seçeriz; satın almadan önce her topun lotunu görebilirsiniz."
+      },
+      {
+        "question": "Özel desen, özel renk veya kendi markamızla üretim yapıyor musunuz?",
+        "answer": "Evet, üçünü de yapıyoruz. Aklınızdakini bize yazın."
+      },
+      {
+        "question": "Yurt dışına nasıl gönderiyorsunuz?",
+        "answer": "FCA İstanbul (Incoterms® 2020) ile teslim ediyoruz: ürünlerinizi İstanbul'da seçtiğiniz nakliyeciye, kargo şirketine veya depoya teslim ederiz; 500 $ üzeri toptan siparişlerde bu teslimat ücretsizdir. Sonraki taşımayı siz ayarlarsınız. Nakliyeciniz yoksa bir firma önerebiliriz."
+      },
+      {
+        "question": "Siparişimi Moskova veya Almatı'dan teslim alabilir miyim?",
+        "answer": "Evet, elbette. Ekibimiz siparişiniz için sizinle iletişime geçtiğinde size uygun lokasyonu söylemeniz yeterli."
+      },
+      {
+        "question": "Ödemeyi nasıl yapıyorum?",
+        "answer": "Sitede ödeme alınmaz; siparişinizden sonra ekibimiz ayrıntıları teyit etmek için sizinle iletişime geçer. Kumaş siparişlerinde ödeme proforma fatura ile peşin, onaylı krediniz varsa 30 gün vadelidir. Üretim, %50 kapora alındıktan sonra başlar. Kalan tutar sevkiyattan 10 gün önce ödenir; gecikirse sevkiyat, ödeme bize ulaşana kadar ertelenir."
+      }
+    ]
   }
 }

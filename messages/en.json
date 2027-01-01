@@ -414,5 +414,56 @@
   },
   "Checkout": {
     "itemUnknown": "Some items in your cart are no longer available as chosen. Remove them and add them again."
+  },
+  "SupplyFaq": {
+    "title": "How we supply trade buyers",
+    "more": "Something else?",
+    "contact": "Contact us",
+    "items": [
+      {
+        "question": "How do I see prices and place an order?",
+        "answer": "Create a free business account. Once you log in, prices show on the products and you can order online."
+      },
+      {
+        "question": "Do prices include shipping?",
+        "answer": "Inland shipping is included: prices are FCA Istanbul, so on wholesale orders over $500 we bring the goods to your carrier in Istanbul at no extra cost. International freight is not included. Prices can change without notice."
+      },
+      {
+        "question": "Is there a minimum order?",
+        "answer": "It depends on the product. Where there is a minimum, it is shown next to the quantity on the product's page."
+      },
+      {
+        "question": "Can I get a sample first?",
+        "answer": "Yes. On any fabric's page, choose “Request a sample” to add one to your cart."
+      },
+      {
+        "question": "What if the quantity I need isn't in stock?",
+        "answer": "You can still order it. What we hold ships from stock, and the rest is taken as a pre-order."
+      },
+      {
+        "question": "How long does a pre-order or production take?",
+        "answer": "Usually around 3 weeks. It depends on the product and the quantity, so our team confirms the date with you."
+      },
+      {
+        "question": "Will all my fabric be the same shade?",
+        "answer": "Rolls from one lot match in shade. When you order from stock, we pick from a single lot where we can, and you can see the lot of each roll before you buy."
+      },
+      {
+        "question": "Do you make custom designs, colours or private label?",
+        "answer": "Yes, we do all three. Contact us with what you have in mind."
+      },
+      {
+        "question": "How do you ship abroad?",
+        "answer": "We deliver FCA Istanbul (Incoterms® 2020): we hand your goods to the carrier, forwarder or warehouse you choose in Istanbul, free of charge on wholesale orders over $500. You arrange the onward journey. If you don't have a carrier yet, we can recommend one."
+      },
+      {
+        "question": "Can I collect my order from Moscow or Almaty?",
+        "answer": "Yes, of course. Tell our team which location suits you when they contact you about your order."
+      },
+      {
+        "question": "How do I pay?",
+        "answer": "No payment is taken on the website: after you order, our team contacts you to confirm the details. Fabric orders are prepaid against a proforma invoice, or Net 30 days if you have approved credit with us. Production starts once we receive a 50% deposit. The balance is due 10 days before shipment; if it arrives later, the ship date moves until we receive it."
+      }
+    ]
   }
 }
