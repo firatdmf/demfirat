@@ -9,8 +9,6 @@ import Link from 'next/link';
 import classes from './page.module.css';
 import { useCart } from '@/contexts/CartContext';
 import { useCurrency } from '@/contexts/CurrencyContext';
-import PreInformationForm from '@/components/PreInformationForm';
-import DistanceSalesContract from '@/components/DistanceSalesContract';
 import CountryPicker from '@/components/CountryPicker';
 import PhoneInput, { formatPhone } from '@/components/PhoneInput';
 import { countryName } from '@/lib/countries';
@@ -141,11 +139,7 @@ export default function CheckoutPage() {
   const [userPhone, setUserPhone] = useState('');
 
   // Legal documents state
-  const [agreedToTerms, setAgreedToTerms] = useState(false);
-  const [agreedToPreInfo, setAgreedToPreInfo] = useState(false);
   const [agreedToMarketing, setAgreedToMarketing] = useState(false);
-  const [showTermsModal, setShowTermsModal] = useState(false);
-  const [showPreInfoModal, setShowPreInfoModal] = useState(false);
 
   // User info state
   const [userInfo, setUserInfo] = useState({
@@ -213,10 +207,9 @@ export default function CheckoutPage() {
       selectDistrict: { en: 'Select District', tr: 'İlçe Seçin', ru: 'Выберите район', pl: 'Wybierz dzielnicę' },
       save: { en: 'Save', tr: 'Kaydet', ru: 'Сохранить', pl: 'Zapisz' },
       cancel: { en: 'Cancel', tr: 'İptal', ru: 'Отмена', pl: 'Anuluj' },
-      agreeToPreInfo: { en: 'I have read and accept the Preliminary Information Form', tr: 'Ön Bilgilendirme Formunu okudum ve kabul ediyorum', ru: 'Я прочитал и принимаю предварительную информационную форму', pl: 'Przeczytałem i akceptuję wstępny formularz informacyjny' },
-      agreeToTerms: { en: 'I have read and accept the Distance Sales Agreement', tr: 'Mesafeli Satış Sözleşmesini okudum ve kabul ediyorum', ru: 'Я прочитал и принимаю договор дистанционной продажи', pl: 'Przeczytałem i akceptuję umowę sprzedaży na odległość' },
-      pleaseAgreeToPreInfo: { en: 'Please accept the Preliminary Information Form', tr: 'Lütfen Ön Bilgilendirme Formunu kabul edin', ru: 'Пожалуйста, примите предварительную информационную форму', pl: 'Proszę zaakceptować wstępny formularz informacyjny' },
-      pleaseAgreeToTerms: { en: 'Please accept the Distance Sales Agreement', tr: 'Lütfen Mesafeli Satış Sözleşmesini kabul edin', ru: 'Пожалуйста, примите договор дистанционной продажи', pl: 'Proszę zaakceptować umowę sprzedaży na odległość' },
+      orderTermsBefore: { en: 'By placing this order you accept our ', tr: 'Sipariş vererek ', ru: 'Оформляя заказ, вы принимаете наши ', pl: 'Składając zamówienie, akceptujesz nasze ' },
+      orderTermsLink: { en: 'Delivery & Return Policy', tr: 'Teslimat ve İade Şartlarımızı', ru: 'условия доставки и возврата', pl: 'warunki dostawy i zwrotów' },
+      orderTermsAfter: { en: '.', tr: ' kabul etmiş olursunuz.', ru: '.', pl: '.' },
       agreeToMarketing: { en: 'I want to be informed about campaigns and news.', tr: 'Kampanyalardan ve haberlerden haberdar olmak istiyorum.', ru: 'Я хочу получать информацию об акциях и новостях.', pl: 'Chcę otrzymywać informacje o kampaniach i nowościach.' },
       legalDocuments: { en: 'Legal Documents', tr: 'Yasal Belgeler', ru: 'Юридические документы', pl: 'Dokumenty prawne' },
       discountCode: { en: 'Discount Code', tr: 'İndirim Kodu', ru: 'Код скидки', pl: 'Kod rabatowy' },
@@ -644,16 +637,6 @@ export default function CheckoutPage() {
         return;
       }
       setEmailError('');
-    }
-
-    // Validate legal document agreements
-    if (!agreedToPreInfo) {
-      showToast(t('pleaseAgreeToPreInfo'));
-      return;
-    }
-    if (!agreedToTerms) {
-      showToast(t('pleaseAgreeToTerms'));
-      return;
     }
 
     // Validate address - for guests, check inline form; for users, check selected address
@@ -1723,48 +1706,12 @@ export default function CheckoutPage() {
               </label>
             </div>
 
-            {/* Legal Documents Section */}
-            <div className={classes.legalDocumentsSection}>
-              <label className={classes.combinedLegalCheckbox}>
-                <input
-                  type="checkbox"
-                  checked={agreedToPreInfo && agreedToTerms}
-                  onChange={(e) => {
-                    const val = e.target.checked;
-                    setAgreedToPreInfo(val);
-                    setAgreedToTerms(val);
-                  }}
-                  className={classes.hiddenCheckbox}
-                />
-                <span className={classes.customCheckbox}>
-                  <FaCheck />
-                </span>
-                <span className={classes.legalText}>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setShowPreInfoModal(true);
-                    }}
-                    className={classes.legalLink}
-                  >
-                    {locale === 'tr' ? 'Ön bilgilendirme formu' : locale === 'ru' ? 'Предварительную информационную форму' : locale === 'pl' ? 'Formularz informacji wstępnych' : 'Preliminary Information Form'}
-                  </button>
-                  {locale === 'tr' ? "'nu ve " : locale === 'ru' ? ' и ' : locale === 'pl' ? ' i ' : ' and '}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setShowTermsModal(true);
-                    }}
-                    className={classes.legalLink}
-                  >
-                    {locale === 'tr' ? 'Mesafeli satış sözleşmesi' : locale === 'ru' ? 'Договор дистанционной продажи' : locale === 'pl' ? 'Umowę sprzedaży na odległość' : 'Distance Sales Agreement'}
-                  </button>
-                  {locale === 'tr' ? "'ni onaylıyorum." : locale === 'ru' ? ' принимаю.' : locale === 'pl' ? ' akceptuję.' : ' I approve.'}
-                </span>
-              </label>
-            </div>
+            {/* Terms the order is placed on */}
+            <p className={classes.orderTerms}>
+              {t('orderTermsBefore')}
+              <a href={`/${locale}/iade-sartlari`} target="_blank" rel="noopener noreferrer">{t('orderTermsLink')}</a>
+              {t('orderTermsAfter')}
+            </p>
 
             {/* Complete Order Button */}
             <button
@@ -1790,23 +1737,6 @@ export default function CheckoutPage() {
           </div>
         </div>
       </div>
-
-      {/* Legal Document Modals */}
-      <PreInformationForm
-        isOpen={showPreInfoModal}
-        onClose={() => setShowPreInfoModal(false)}
-        locale={locale}
-        userInfo={userInfo}
-      />
-
-      <DistanceSalesContract
-        isOpen={showTermsModal}
-        onClose={() => setShowTermsModal(false)}
-        locale={locale}
-        userInfo={userInfo}
-        deliveryAddress={addresses.find(addr => addr.id === selectedDeliveryAddressId)}
-        cartItems={cartItems}
-      />
 
     </div>
   );

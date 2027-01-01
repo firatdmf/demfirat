@@ -162,6 +162,19 @@ const nextConfig = {
         destination: '/product/:category/:sku',
         permanent: true,
       },
+      // The retail distance sales contract is gone: the site sells to trade
+      // buyers, on the terms of the policy page. Temporary, in case a trade
+      // contract takes its place.
+      {
+        source: '/:locale(en|tr|ru)/legal/mesafeli-satis-sozlesmesi',
+        destination: '/:locale/iade-sartlari',
+        permanent: false,
+      },
+      {
+        source: '/legal/mesafeli-satis-sozlesmesi',
+        destination: '/iade-sartlari',
+        permanent: false,
+      },
       // One product per embroidery design (ERP catalog cleanup C139,
       // 2026-11-20): the crystal (T) and pearl (İ) versions became variants
       // of the plain design code. Kept 2026-11-21, so permanent (308).

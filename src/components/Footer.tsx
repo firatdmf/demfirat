@@ -65,7 +65,6 @@ function Footer({ StayConnected, OurStory, ContactUs, AllRightsReserved, locale 
       ourLocations: { en: 'Our locations', tr: 'Lokasyonlarımız', ru: 'Наши адреса' },
       aboutUs: { en: 'About Us', tr: 'Hakkımızda', ru: 'О нас', pl: 'O nas' },
       deliveryReturns: { en: 'Delivery & Returns', tr: 'Teslimat ve İade Şartları', ru: 'Доставка и возврат', pl: 'Dostawa i zwroty' },
-      distanceSales: { en: 'Distance Sales Agreement', tr: 'Mesafeli Satış Sözleşmesi', ru: 'Договор дистанционной продажи', pl: 'Umowa sprzedaży na odległość' },
       trackOrder: { en: 'Order Tracking', tr: 'Sipariş Takibi', ru: 'Отслеживание заказов', pl: 'Śledzenie zamówienia' },
       blog: { en: 'Blog', tr: 'Blog', ru: 'Блог', pl: 'Blog' },
       helpSupport: { en: 'Help & Support', tr: 'Yardım & Destek', ru: 'Помощь', pl: 'Pomoc' },
@@ -92,7 +91,6 @@ function Footer({ StayConnected, OurStory, ContactUs, AllRightsReserved, locale 
               <li><Link href={`/${locale}/about`}>{t('aboutUs')}</Link></li>
               <li><Link href={`/${locale}/contact`}>{t('contactUs')}</Link></li>
               <li><Link href={`/${locale}/blog`}>{t('blog')}</Link></li>
-              <li><Link href={`/${locale}/legal/mesafeli-satis-sozlesmesi`}>{t('distanceSales')}</Link></li>
             </ul>
           </div>
 
@@ -150,7 +148,6 @@ function Footer({ StayConnected, OurStory, ContactUs, AllRightsReserved, locale 
               <li><Link href={`/${locale}/order-tracking`}>{t('trackOrder')}</Link></li>
               <li><Link href={`/${locale}/help`}>{t('helpSupport')}</Link></li>
               <li><Link href={`/${locale}/iade-sartlari`}>{t('deliveryReturns')}</Link></li>
-              <li><Link href={`/${locale}/legal/mesafeli-satis-sozlesmesi`}>{t('distanceSales')}</Link></li>
             </ul>
           </div>
 
