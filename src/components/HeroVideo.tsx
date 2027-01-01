@@ -17,6 +17,26 @@ interface HeroVideoProps {
    *  region as a swappable image. */
 }
 
+/** A fabric swatch's zigzag cut, with the teeth of the logo's own swatch: each
+ *  0.355 as deep as it is wide, and the corners left whole. `across` and `down` count
+ *  them on each side. */
+function pinkedEdge(across: number, down: number) {
+  const deepX = 35.5 / across;
+  const deepY = 35.5 / down;
+  const side = (teeth: number, point: (along: number, isTip: boolean) => [number, number]) =>
+    Array.from({ length: teeth * 2 }, (_, i) => point((i * 50) / teeth, i === 0 || i % 2 === 1));
+  const points = [
+    ...side(across, (along, tip) => [along, tip ? 0 : deepY]),
+    ...side(down, (along, tip) => [tip ? 100 : 100 - deepX, along]),
+    ...side(across, (along, tip) => [100 - along, tip ? 100 : 100 - deepY]),
+    ...side(down, (along, tip) => [tip ? 0 : deepX, 100 - along]),
+  ];
+  return `polygon(${points.map(([x, y]) => `${x.toFixed(2)}% ${y.toFixed(2)}%`).join(', ')})`;
+}
+
+// 12vw by 10vw in the stylesheet, so the teeth are the same size on every side.
+const LABEL_EDGE = pinkedEdge(12, 10);
+
 export default function HeroVideo({ videoSrc, title, subtitle, locale = 'en', showCatalogButton = false, primaryCta, secondaryCta }: HeroVideoProps) {
   return (
     <div className={classes.heroVideoContainer}>
@@ -31,20 +51,18 @@ export default function HeroVideo({ videoSrc, title, subtitle, locale = 'en', sh
         Your browser does not support the video tag.
       </video>
 
-      {/* Floating brand CTA to cover watermarks */}
-      <Link href={`/${locale}/contact`} className={classes.watermarkCover}>
-        <span className={classes.coverIcon}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          </svg>
-        </span>
-        <span>
-          {locale === 'tr' ? 'BİZE ULAŞIN' :
-           locale === 'ru' ? 'СВЯЗАТЬСЯ' :
-           locale === 'pl' ? 'KONTAKT' :
-           'CONTACT US'}
-        </span>
-      </Link>
+      {/* A sewn-in label, over the patch a removed watermark left in this video */}
+      <p className={classes.label}>
+        <i className={classes.labelFabric} style={{ clipPath: LABEL_EDGE }} aria-hidden="true" />
+        <span>{locale === 'tr' ? "Türkiye'de üretim" :
+          locale === 'ru' ? 'Сделано в Турции' :
+          locale === 'pl' ? 'Wyprodukowano w Turcji' :
+          'MADE IN TÜRKİYE'}</span>
+        <strong>{locale === 'tr' ? "1991'den beri" :
+          locale === 'ru' ? 'с 1991 года' :
+          locale === 'pl' ? 'od 1991 roku' :
+          'since 1991'}</strong>
+      </p>
 
       {(title || subtitle) && (
         <div className={classes.heroOverlay}>

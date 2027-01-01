@@ -17,6 +17,8 @@ const IMG_SIZES = '(max-width: 768px) 45vw, 290px';
 const srcSet = (base: string, ext: 'avif' | 'webp') =>
   [640, 1280].map((w) => `/media/brand-section/${base}-${w}.${ext} ${w}w`).join(', ');
 
+const CAT_IMAGE = 'white-sheer-curtains-cat-sleeping-on-windowsill';
+
 export default function BrandHistoryPromo({ locale }: BrandHistoryPromoProps) {
   const subtitle = locale === 'tr' ? "1991'DEN BERİ ÖZENLE" :
     locale === 'ru' ? 'С ЗАБОТОЙ С 1991 ГОДА' :
@@ -37,6 +39,11 @@ export default function BrandHistoryPromo({ locale }: BrandHistoryPromoProps) {
     locale === 'ru' ? 'Наша история' :
       locale === 'pl' ? 'Nasza historia' :
         'Explore Our Story';
+
+  const catImageAlt = locale === 'tr' ? 'Bahçeye bakan pencerede beyaz tül perdeler ve ahşap pervazda uyuyan sarman kedi' :
+    locale === 'ru' ? 'Белые тюлевые шторы на окне с видом на сад и рыжий кот, спящий на деревянном подоконнике' :
+      locale === 'pl' ? 'Białe firany w oknie z widokiem na ogród i rudy kot śpiący na drewnianym parapecie' :
+        'White sheer curtains on a garden window with a ginger cat sleeping on the wooden windowsill';
 
   // Factual anchors only — founding year and years in production.
   const yearsInBusiness = new Date().getFullYear() - 1991;
@@ -98,17 +105,17 @@ export default function BrandHistoryPromo({ locale }: BrandHistoryPromoProps) {
             </div>
             <div className={classes.imageContainerRight}>
               <picture>
-                <source type="image/avif" sizes={IMG_SIZES} srcSet={srcSet('image-2', 'avif')} />
-                <source type="image/webp" sizes={IMG_SIZES} srcSet={srcSet('image-2', 'webp')} />
+                <source type="image/avif" sizes={IMG_SIZES} srcSet={srcSet(CAT_IMAGE, 'avif')} />
+                <source type="image/webp" sizes={IMG_SIZES} srcSet={srcSet(CAT_IMAGE, 'webp')} />
                 <img
-                  src="/media/brand-section/image-2-1280.jpg"
+                  src={`/media/brand-section/${CAT_IMAGE}-1280.jpg`}
                   onError={(e) => {
                     (e.target as HTMLImageElement).src = "/media/oldStoreFrontPic.jpg";
                   }}
-                  alt="A woman smiling as she draws back a white sheer curtain panel at a sunlit window"
+                  alt={catImageAlt}
                   className={classes.img}
                   width={1280}
-                  height={698}
+                  height={1280}
                   loading="lazy"
                   decoding="async"
                 />

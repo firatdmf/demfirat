@@ -216,62 +216,62 @@
   justify-content: center;
 }
 
-.watermarkCover {
+/* Sized and placed in parts of the video's width, which fills the banner, so it
+   stays on the patch at every screen size: 92.7% across, 19.8% of the width
+   below the middle. It never runs into the scallops at the bottom. */
+.label {
+  --label-h: 10vw;
   position: absolute;
-  bottom: 6.5rem;
-  right: 2.5rem;
-  z-index: 5;
-  background: color-mix(in srgb, var(--ink) 72%, transparent);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  padding: 0.85rem 1.75rem;
-  border-radius: 6px;
-  color: var(--ivory);
-  font-family: var(--font-body, 'Montserrat', sans-serif);
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-decoration: none;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  left: 92.7%;
+  top: min(50% + 19.8vw, 100% - var(--label-h) / 2 - 0.9vw);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 12vw;
+  height: var(--label-h);
+  margin: 0;
   display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  cursor: pointer;
-}
-
-.watermarkCover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
-  background: color-mix(in srgb, var(--ink) 88%, transparent);
-  color: var(--white);
-}
-
-.watermarkCover:active {
-  transform: translateY(-1px) scale(1);
-}
-
-.coverIcon {
-  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--ivory);
+  gap: 0.35vw;
+  text-align: center;
+  color: var(--brand-dark);
+  /* On the label, not the fabric: the zigzag cut would cut the shadow off too */
+  filter: drop-shadow(0 0.15vw 0.4vw rgba(0, 0, 0, 0.35));
+}
+
+.labelFabric {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #e9e2d5;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(90, 65, 40, 0.07) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(90, 65, 40, 0.07) 0 1px, transparent 1px 3px);
+  outline: 1px dashed color-mix(in srgb, var(--brand-dark) 40%, transparent);
+  outline-offset: -0.85vw;
+}
+
+.label span {
+  font-family: var(--font-body, 'Montserrat', sans-serif);
+  font-size: 0.72vw;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.label strong {
+  font-family: var(--font-heading, 'Cormorant Garamond', serif);
+  font-size: 1.65vw;
+  font-weight: 600;
+  line-height: 1;
 }
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
-  .watermarkCover {
-    bottom: 3.8rem;
-    right: 1.5rem;
-    padding: 0.75rem 1.5rem;
-    font-size: 0.85rem;
-  }
-
-  .coverIcon svg {
-    width: 16px;
-    height: 16px;
+  /* Here the video's sides are cut off, and the patch with them */
+  .label {
+    display: none;
   }
 
   .heroTitle {
@@ -332,13 +332,6 @@
   .secondaryCta {
     padding: 0.7rem 0.85rem;
     letter-spacing: 0.08em;
-  }
-}
-
-/* The narrowest phones: Contact moves down, clear of the two buttons above it. */
-@media (max-width: 350px) {
-  .watermarkCover {
-    bottom: 1.25rem;
   }
 }
 
